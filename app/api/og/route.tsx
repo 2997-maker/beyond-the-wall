@@ -8,10 +8,10 @@ import type { CategoryView, ItemView } from '@/lib/types';
 
 export const runtime = 'nodejs';
 
-const BG = '#131311';
+const BG = '#141412';
 const INK = '#ede8dd';
 const DIM = '#9a9488';
-const AMBER = '#e3a63a';
+const AMBER = '#e6a93c';
 const SLAB = '#2c2a27';
 
 type LoadedFont = { name: string; data: ArrayBuffer; weight: 400 | 700; style: 'normal' };

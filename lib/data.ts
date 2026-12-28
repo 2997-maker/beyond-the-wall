@@ -72,14 +72,27 @@ export function getQuestion(slug: string): QuestionView | undefined {
   return getAllQuestions().find((q) => q.slug === slug);
 }
 
-export function homeHref(params: { c?: string; i?: number; w?: string; t?: number }): string {
+/** 계측기 화면(/meter) 링크 — 상태 쿼리(c·i·w·t)를 그대로 붙인다 */
+export function meterHref(params: { c?: string; i?: number; w?: string; t?: number }): string {
   const q = new URLSearchParams();
   if (params.c) q.set('c', params.c);
   if (params.i) q.set('i', String(params.i));
   if (params.w) q.set('w', params.w);
   if (params.t) q.set('t', String(params.t));
   const s = q.toString();
-  return s ? `/?${s}` : '/';
+  return s ? `/meter?${s}` : '/meter';
+}
+
+/** 옛 홈 공유 링크(/?c=…&i=…&w=…&t=…)를 계측기 화면(/meter?…)으로 잇는다. 해당 쿼리가 없으면 null. */
+export function legacyMeterPath(params: RawSearchParams): string | null {
+  if (!params) return null;
+  const q = new URLSearchParams();
+  for (const key of ['c', 'i', 'w', 't'] as const) {
+    const v = first(params[key]);
+    if (v !== undefined && v !== '') q.set(key, v);
+  }
+  const s = q.toString();
+  return s ? `/meter?${s}` : null;
 }
 
 export function throughDbFor(item: ItemView, wallId: WallId, cm?: number): number {

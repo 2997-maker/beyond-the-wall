@@ -8,6 +8,7 @@ import {
   getQuestion,
   getSnapshot,
   itemHref,
+  meterHref,
   nightOrder,
   questionHref,
   throughDbFor,
@@ -102,7 +103,7 @@ export default async function QuestionPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="item-page">
         <nav className="crumbs" aria-label="위치">
-          <Link href="/">측정기</Link>
+          <Link href="/">홈</Link>
           <span aria-hidden="true">/</span>
           <Link href={categoryHref(cat.id)}>{cat.name}</Link>
           <span aria-hidden="true">/</span>
@@ -132,7 +133,7 @@ export default async function QuestionPage({ params }: PageProps) {
             <Link href={categoryHref(cat.id)} className="link-line">
               {cat.name} 카테고리 페이지 →
             </Link>
-            <Link href={`/?c=${cat.id}`} className="link-line">
+            <Link href={meterHref({ c: cat.id })} className="link-line">
               측정기에서 이 카테고리로 열기 →
             </Link>
           </p>

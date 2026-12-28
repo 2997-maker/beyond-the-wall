@@ -17,7 +17,7 @@ import {
   getCategories,
   getItemBySlug,
   getSnapshot,
-  homeHref,
+  meterHref,
   itemHref,
   nightOrder,
   questionHref,
@@ -115,7 +115,7 @@ export default async function ItemPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="item-page">
         <nav className="crumbs" aria-label="위치">
-          <Link href="/">측정기</Link>
+          <Link href="/">홈</Link>
           <span aria-hidden="true">/</span>
           <Link href={categoryHref(cat.id)}>{cat.name}</Link>
           <span aria-hidden="true">/</span>
@@ -147,7 +147,7 @@ export default async function ItemPage({ params }: PageProps) {
             <a href={genrankCategoryUrl(cat.key)} target="_blank" rel="noreferrer noopener" className="link-line">
               {cat.name} 카테고리 랭킹 ↗
             </a>
-            <Link href={homeHref({ c: cat.id, i: item.rank, w: 'gypsum', t: 10 })} className="link-line">
+            <Link href={meterHref({ c: cat.id, i: item.rank, w: 'gypsum', t: 10 })} className="link-line">
               측정기에서 이 제품으로 보기 →
             </Link>
           </p>

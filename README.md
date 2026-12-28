@@ -6,31 +6,48 @@
 - 저장소: https://github.com/2997-maker/beyond-the-wall
 - 데이터: **출처: GenRank.com** — 2026-12-27 측정 · 2026-W52 (GenRank 화면 표기 2026-53 회차) · 방법론 7.3 · 국내 지수(`language=ko`)
 
-첫 화면에서 폰 마이크로 벽을 두 번 두드리면 울림(공진 주파수·잔향 감쇠·저역 비율)으로 **석고보드 / ALC / 철근콘크리트**를 추정(실험적)하고, 그 벽에 GenRank.com API v2의 실제 가전 5개 카테고리 상위 50개 제품을 질량법칙 근사로 통과시켜 **밤 11시 야간 소음 dB(A)** 를 계산합니다. 숫자 옆에 항상 근거 한 줄과 GenRank.com 원문 링크, 측정 주를 붙입니다.
+화면은 **한 화면 = 한 역할**의 멀티스크린 구조입니다. 첫 화면 `/`에서 폰 마이크로 벽을 두 번 두드리면 울림(공진 주파수·잔향 감쇠·저역 비율)으로 **석고보드 / ALC / 철근콘크리트**를 추정(실험적)하고, 이어지는 계측기 화면 `/meter`에서 GenRank.com API v2의 실제 가전 5개 카테고리 상위 50개 제품을 질량법칙 근사로 통과시켜 **밤 11시 야간 소음 dB(A)** 를 계산합니다. 발견·순위 뒤집기·50개 목록은 `/items`로 분리했습니다. 숫자 옆에 항상 근거 한 줄과 GenRank.com 원문 링크, 측정 주를 붙입니다.
 
-## 화면
+## 화면 — 한 화면 = 한 역할 (멀티스크린)
 
-| 모바일 첫 화면 — 벽 두드림 (390×844) | 두드림 감지 중 | 두드림 결과 (추정) |
+이전의 단일 세로 스크롤 페이지를 화면·라우트·모달로 분리했습니다. `/`는 두드림 진단만, `/meter`는 계측기만, `/items`는 발견·순위 뒤집기·50개 목록만 담당하고, 벽 변경·숫자 근거·판정 카드는 시트/모달로 띄웁니다.
+
+| 경로 | 역할 | 첫 화면 주인공 |
+| --- | --- | --- |
+| `/` | 풀스크린 두드림 진단 — 390×844·1280×720 모두 문서 높이 **100.4%** (스크롤 없는 한 장) | 거대한 콘크리트 두드림 패드 |
+| `/meter` | 야간 벽 너머 dB 계측기 — `벽 바꾸기` 시트, 두께 슬라이더, 소리 듣기, 40 dB 이하만 보기, 판정 카드, 상위 10개 선택 | 큰 dB(A) 숫자 + 벽 단면·두께 슬라이더 |
+| `/items` | 발견 한 줄 · AI 1위→밤 순위 뒤집기 표 · 이번 주 오른 제품 · 5개 카테고리 상위 50개 전체 목록 | 발견 문장 + 순위 뒤집기 표 |
+| `/category/[id]` (5) · `/item/[slug]` (50) · `/question/[slug]` (25) · `/method` | 카테고리·제품·질문·계산 방법 페이지 (그대로 유지) | — |
+
+- **모달/바텀시트**: **판정 카드**(모바일 바텀시트·데스크톱 중앙 모달, Canvas PNG 저장·공유·링크 복사) · **`벽 바꾸기` 시트**(프리셋 3종·두께 슬라이더·`다시 두드리기 → /`) · **`이 숫자를 읽는 법` 시트**(야간 기준 40 dB(A)·질량법칙·소음원 dB 근거·5분 등가·공동 순위 설명).
+- **옛 공유 링크 호환**: `/?c=…&i=…&w=…&t=…`로 들어오면 서버에서 `/meter?c=…&i=…&w=…&t=…`로 307 리다이렉트합니다.
+- **홈 푸터 한 줄 링크(SSR)**: 측정기 · 상위 50 · 커피머신 · 스피커 · 청소기 · 공기청정 · 대형 가전 · 계산 방법 · GenRank.com. 50개 목록·순위 뒤집기 표·법정 기준표·방법론 문단은 홈에 두지 않습니다(CSS 숨김 SEO 텍스트 없음).
+
+| 모바일 홈 `/` — 두드림 전용 (390×844) | 두드림 감지 중 | 두드림 결과 (추정) |
 | --- | --- | --- |
 | ![모바일 홈](docs/screenshots/mobile-home.png) | ![두드림 감지 중](docs/screenshots/mobile-knock-listening.png) | ![두드림 결과](docs/screenshots/mobile-knock-result.png) |
 
-| 모바일 계측기 | 판정 카드 (Canvas PNG) | 모바일 제품 페이지 |
+| 모바일 계측기 `/meter` | 판정 카드 (바텀시트) | 모바일 상위 50 `/items` |
 | --- | --- | --- |
-| ![모바일 계측기](docs/screenshots/mobile-meter.png) | ![판정 카드](docs/screenshots/mobile-card.png) | ![모바일 제품](docs/screenshots/mobile-item.png) |
+| ![모바일 계측기](docs/screenshots/mobile-meter.png) | ![판정 카드](docs/screenshots/mobile-card.png) | ![모바일 목록](docs/screenshots/mobile-items.png) |
 
-| 데스크톱 홈 (1280×800) | 데스크톱 계측기 | 계산 방법·한계 |
+| 데스크톱 홈 (1280×720) | 데스크톱 계측기 `/meter` | 데스크톱 상위 50 `/items` |
 | --- | --- | --- |
-| ![데스크톱 홈](docs/screenshots/desktop-home.png) | ![데스크톱 계측기](docs/screenshots/desktop-meter.png) | ![계산 방법](docs/screenshots/desktop-method.png) |
+| ![데스크톱 홈](docs/screenshots/desktop-home.png) | ![데스크톱 계측기](docs/screenshots/desktop-meter.png) | ![데스크톱 목록](docs/screenshots/desktop-items.png) |
 
-그 밖의 캡처(`docs/screenshots/`): `mobile-knock-fallback`(마이크 거부 시 폴백) · `mobile-home-saved`(저장된 벽으로 재방문) · `mobile-zero-floor`(0 dB 미만 표기) · `mobile-brand`(브랜드 항목 대표 모델 근거) · `mobile-item-meter` · `mobile-meter-view` · `desktop-finding`(발견 한 줄) · `desktop-week`(이번 주 바뀐 AI 순위) · `desktop-flip`(순위 뒤집기) · `desktop-filter`(기준 이하만 보기) · `desktop-index`(50개) · `desktop-item` · `desktop-item-turn`(턴테이블 자체 무음) · `desktop-item-brand`(LG전자 대표 모델) · `desktop-category` · `mobile320-home` 등.
+| 벽 바꾸기 시트 | 이 숫자를 읽는 법 시트 | 카테고리 페이지 |
+| --- | --- | --- |
+| ![벽 바꾸기](docs/screenshots/desktop-wallsheet.png) | ![숫자 읽는 법](docs/screenshots/desktop-infosheet.png) | ![카테고리](docs/screenshots/desktop-category.png) |
+
+그 밖의 캡처(`docs/screenshots/`): `mobile-knock-fallback`(마이크 거부 시 폴백) · `mobile-home-saved`(저장된 벽 한 줄) · `mobile-zero-floor`(0 dB 미만 표기) · `mobile-brand`(브랜드 항목 대표 모델 근거) · `mobile-item` · `mobile-item-meter` · `mobile320-home` · `desktop-flip`(순위 뒤집기 표) · `desktop-week`(이번 주 바뀐 AI 순위) · `desktop-index`(50개 목록) · `desktop-filter`(40 dB 이하만 보기) · `desktop-card`(판정 카드) · `desktop-item` · `desktop-item-turn`(턴테이블 자체 무음) · `desktop-item-brand`(LG전자 대표 모델) · `desktop-question` · `desktop-method`.
 
 ## 첫 화면 — 벽 두드림 진단 (실험적 추정)
 
 1. 제목 한 줄 아래 **큰 조작 대상 하나**: “폰을 벽에 대고 톡, 톡 두드려 보세요”. 누르면 `getUserMedia` 마이크 요청 →
 2. **듣는 중**: 두드림마다 화면 펄스 + `1/2`, `2/2` 카운터, 지원 기기 `navigator.vibrate` 햅틱. 두드림 최소 간격 0.45초, 최대 대기 약 5초. 너무 작게 두드리면 한 번만 “벽에 더 세게 대고 두드려 보세요”.
-3. **결과**: 추정 벽(속 빈 경량벽 석고보드 / 단단한 ALC / 단단한 RC) + 확률(%) + “추정” 배지 + 공진 Hz·잔향 ms·저역 %·두드림 횟수. **“이 벽으로 계산 →”** 한 번으로 그 벽 프리셋·두께가 계측기에 적용되고 계측기로 스크롤됩니다. “다른 벽으로 바꾸기”로 즉시 정정 가능.
-4. **폴백(막다른 화면 없음)**: 마이크 미지원·권한 거부·두드림 미감지 → “소리를 못 들었어요. 벽을 골라 주세요” 한 줄 + 프리셋 3종(`구축 원룸`·`신축 오피스텔`·`아파트`)으로 자동 전환. 첫 화면에는 항상 작은 보조 경로 “두드리기 어렵거나 원하면 벽 고르기”가 있습니다.
-5. **내 벽 저장**: 두드림 결과·프리셋·두께를 `localStorage`(`btw.wall.v1`)에 저장해 다시 열면 첫 화면·계측기가 그 벽으로 바로 계산됩니다. (URL에 `w`·`t`가 있으면 URL을 우선)
+3. **결과**: 추정 벽(속 빈 경량벽 석고보드 / 단단한 ALC / 단단한 RC) + **정성 표현(높음/보통/낮음 · 경계면 다시 두드려 보기)** + “추정” 배지 + 공진 Hz·잔향 ms·저역 %·두드림 횟수. **“이 벽으로 계측기 열기 →”** 한 번으로 그 벽을 저장하고 `/meter?w=…&t=…`로 이동합니다. “다른 벽으로 바꾸기” 프리셋으로 즉시 정정 가능.
+4. **폴백(막다른 화면 없음)**: 마이크 미지원·권한 거부·두드림 미감지 → “소리를 못 들었어요. 아래에서 벽을 골라 주세요” 한 줄 + 프리셋 3종(`구축 원룸`·`신축 오피스텔`·`아파트`). 프리셋은 누르면 즉시 `/meter?w=…`로 이동합니다. 첫 화면에는 항상 작은 보조 경로 “두드리기 어렵다면”이 있습니다.
+5. **내 벽 저장**: 두드림 결과·프리셋·두께를 `localStorage`(`btw.wall.v1`)에 저장합니다. 저장된 벽이 있으면 홈에 “저장된 벽: 구축 원룸 10 cm · 바로 열기 →” 한 줄이 뜨고, `/meter`는 URL에 `w`·`t`가 없을 때 저장된 벽으로 계산합니다. (URL에 `w`·`t`가 있으면 URL 우선)
 
 원리와 한계는 [`/method`](https://beyond-the-wall-eta.vercel.app/method) 1장에 공개: 55–700 Hz 피크(공진), 피크→−30 dB 시간(잔향, 최대 620 ms), ≤350 Hz 에너지 비율(저역)로 점수 `0.5·잔향 + 0.3·주파수 + 0.2·저역`, `≥0.55 석고 / ≤0.25 RC / 그 사이 ALC`. **정확한 계측기가 아닌 실험적 보조**이며 실제 벽 임계값은 실기기 보정 중입니다. 마이크 소리는 서버로 보내지 않고 브라우저 안에서만 분석합니다.
 
@@ -45,15 +62,16 @@
 - **AI 1위 → 밤 순위**: 5개 카테고리 중 AI 1위가 밤에도 1위를 지킨 곳은 1곳(스피커, 47.2 dB 3종 공동 1위)뿐. 대형 가전 AI 1위 LG전자는 37.0 dB로 밤 9위(공동)까지 내려갑니다(LG전자 · 트롬 건조기 조용조용 56.6 dB 인터텍 시험 기준 — 브랜드 항목은 대표 모델 근거를 숫자 옆에 표시). 같은 dB는 공동 순위로 묶고, 공동 순위에 의한 이동은 변동 수에서 제외했습니다. 변동: 스피커 1/10 · 청소기 4/10 · 커피머신 5/10 · 공기청정·냉난방 3/10 · 대형 가전 1/10.
 - **이번 주 바뀐 AI 순위**(2026-12-20 → 2026-12-27): 청소기 삼성 23→9위 ▲14 · 한경희 UV 침구청소기 16→10위 ▲6 · 삼성 인버터 6평형 12→8위 ▲4 · LG 디오스 식기세척기 14→10위 ▲4 · Sony SRS-XB100 10→6위 ▲4. 매주 월요일 09:00 새 측정 주로 자동 갱신됩니다.
 
-## 화면 구성 (설명은 `/method`로, 화면에는 숫자·데이터·조작만)
+## 화면 구성 (설명은 `/method`·시트로, 화면에는 숫자·데이터·조작만)
 
-- **계측기**: 카테고리 5탭(모바일에서도 5개 모두 보임) → 벽 단면 시각화 → 큰 dB 숫자(+0 dB 미만은 “0 dB(A) 미만”) → **숫자 옆 한 줄 근거** → 40 dB 기준선 게이지 → `AI n위 → 밤 m위(공동)` → 짧게 작동하는 소음은 **1회 작동 시간·5분 등가 환산**(예: 그라인딩 17초 48.3 → 5분 등가 35.8 dB) → **`이 벽에서 40 dB 이하만 보기 (N/10)`**·**`판정 카드 저장`** → 벽 너머 미리 듣기(원본↔벽 통과, 합성음) → 옥타브 밴드 막대 → `제품 상세`·`GenRank 원문 ↗`. 오른쪽(모바일 아래): 벽 프리셋·두께 슬라이더·휴대폰 마이크 두드림·상위 10개 목록(각 행에 `↗` GenRank 원문 링크, 측정 주 표기, 같은 dB는 공동 순위).
-- **50개 항목 목록**: 모델·시리즈·브랜드 항목을 포함한 GenRank 상위 50개 항목. 모든 항목에 이름·유형·**근거 한 줄**·석고 10 cm dB·측정 주·`↗` GenRank.com 원문 링크. 카테고리마다 GenRank 카테고리 원문 링크.
-- **제품 페이지 `/item/[slug]`(50개 SSG)**: 고유 title·description·OG·JSON-LD(`Product`+`BreadcrumbList`)·canonical. 요약 + 벽 3종 미니 계측기 + AI 6곳 언급 행렬 + 질문(각 질문 → 자체 `/question/{slug}` 페이지 + `genrank.com/ko-kr/q/{slug}`) + 제조사 스펙·dB 근거 + 벽별 dB 표 + 같은 카테고리 밤 순위 표 + GenRank 원문(제품·카테고리).
+- **홈 `/` (풀스크린 두드림)**: 얇은 상단 네비(`옆집 벽 너머` | `계측기` `목록` `방법`) → 제목 한 줄 → **거대한 콘크리트 두드림 패드**(390×844에서 467 px, 1280×720에서 402 px) → “두드리기 어렵다면” 프리셋 3종(`구축 원룸` 10 cm · `신축 오피스텔` 12 cm · `아파트` 20 cm) → 저장된 벽 한 줄 → 발견 한 줄(`/items` 링크) → 푸터 링크 한 줄.
+- **계측기 `/meter`**: 헤더(`AI 순위 2026-12-27 측정 · 2026-W52`, **`벽 바꾸기`** 버튼) → 카테고리 5탭(스피커·청소기·커피머신·공기청정·대형 가전, 모바일에서도 5개 모두 보임) → 벽 단면 시각화(옆집→벽→내 방) → **벽 두께 슬라이더**(단면 두께와 직결) → **큰 dB(A) 숫자**(+0 dB 미만은 “0 dB(A) 미만”)·판정 배지 → **숫자 옆 한 줄 근거**와 `이 숫자를 읽는 법`(시트) → 40 dB 기준선 게이지 → `AI n위 → 밤 m위(공동)` → 짧게 작동하는 소음의 **1회 작동 시간·5분 등가 환산**(예: 그라인딩 17초 48.3 → 5분 등가 35.8 dB) → 옆(모바일 아래): **벽 너머 미리 듣기**(`소리 듣기`, 원본↔벽 통과, 합성음)·옥타브 밴드 막대·**`40 dB 이하만 보기 (N/10)`**·**`판정 카드`**·`제품 상세`·`GenRank 원문 ↗`·`출처: GenRank.com (2026-W52, 2026-12-27 측정)` → 아래: 선택한 카테고리 상위 10개 목록(AI 순위/밤 통과 순위 정렬, 각 행 `↗` GenRank 원문, 같은 dB 공동 순위, 측정 주 표기). URL 쿼리 `?c=…&i=…&w=…&t=…`를 주소창에 동기화합니다.
+- **상위 50 `/items`**: 발견 h1·한 줄 문장·근거(→`/method`) → 카테고리별 AI 1위 5칸(→`/meter?c=…`) → **AI 1위→밤 순위 뒤집기 표**(GenRank 제품·카테고리 원문 링크 10개) → **이번 주 AI 순위가 오른 제품** → **5개 카테고리 상위 50개 전체 목록**(각 항목 `상세`=제품 페이지 + `↗` GenRank.com 원문, 근거 한 줄, 석고 10 cm dB, 측정 주).
+- **제품 페이지 `/item/[slug]`(50개 SSG)**: 고유 title·description·OG·JSON-LD(`Product`+`BreadcrumbList`)·canonical. 요약 + 벽 3종 미니 계측기 + AI 6곳 언급 행렬 + 질문(각 질문 → 자체 `/question/{slug}` 페이지 + `genrank.com/ko-kr/q/{slug}`) + 제조사 스펙·dB 근거 + 벽별 dB 표 + 같은 카테고리 밤 순위 표 + GenRank 원문(제품·카테고리) + `측정기에서 이 제품으로 보기 →`(`/meter?c=…&i=…&w=gypsum&t=10`).
 - **질문 페이지 `/question/[slug]`(25개 SSG)**: GenRank가 실제 AI 답변에서 모은 카테고리별 질문 5개씩. 고유 title·description·OG·canonical·JSON-LD(WebPage·Question·ItemList·Breadcrumb), 그 카테고리 상위 10개의 밤 dB 표, GenRank 질문 원문 링크, 같은 카테고리 다른 질문 링크.
-- **카테고리 페이지 `/category/[id]`(5개 SSG)**: 상위 10개 표(석고·ALC·RC dB, 밤 순위, 근거 줄, 제품별 GenRank 원문 링크), 질문 5개(자체 질문 페이지 + 질문 원문 링크), GenRank 카테고리 원문 링크.
+- **카테고리 페이지 `/category/[id]`(5개 SSG)**: 상위 10개 표(석고·ALC·RC dB, 밤 순위, 근거 줄, 제품별 GenRank 원문 링크), 질문 5개(자체 질문 페이지 + 질문 원문 링크), GenRank 카테고리 원문 링크, `이 카테고리로 측정기 열기 →`(`/meter?c=…`).
 - **계산 방법 `/method`**: 두드림 진단 원리, API 경로, 법정 기준, 질량법칙 모델·스펙트럼 7종, **제품 50개 소음원 dB·근거·가정 표**, 한계, 주간 자동 갱신.
-- **검색 노출**: 첫 HTML에 SSR 본문(JS 꺼도 홈 5,553자 — 50개 항목 링크·근거·발견 문장·측정 주 노출), `sitemap.xml` 82 URL(홈·방법·카테고리 5·질문 25·제품 50), `robots.txt`, JSON-LD, **홈 첫 HTML에 GenRank.com 링크 76개**(제품 `/ko-kr/e/` 66 · 카테고리 `/ko-kr/c/` 10; 질문 `/ko-kr/q/` 링크는 카테고리·제품·질문 페이지에).
+- **검색 노출**: `sitemap.xml` **84 URL**(홈·`/meter`·`/items`·방법·카테고리 5·질문 25·제품 50), `robots.txt`, JSON-LD(홈 WebSite·SoftwareApplication·ItemList 5, `/meter` WebPage·BreadcrumbList, `/items` WebPage·ItemList 50·BreadcrumbList, 제품 Product·BreadcrumbList 등). JS를 꺼도 보이는 SSR 본문: **홈 304자**(두드림·프리셋·발견 한 줄·푸터 링크), **`/meter` 1,048자**(큰 dB·근거·10개 목록·출처), **`/items` 4,561자**(발견·뒤집기·주간·50개 목록·근거). `/items` 첫 HTML에 **GenRank.com 링크 65개**(제품 `/ko-kr/e/` 55 · 카테고리 `/ko-kr/c/` 10), `/meter` 첫 HTML에 GenRank 제품 링크 11개. 질문 `/ko-kr/q/` 링크는 카테고리·제품·질문 페이지에 있습니다.
 
 ## 데이터 — GenRank.com API v2
 
@@ -141,27 +159,29 @@
 
 ## 폭별 측정표 (Playwright 실측, 2026-12-28)
 
-`docs/verification-prod.json`의 `measurements.widths` (홈 `/` 기준. 카테고리·제품 페이지도 가로 넘침 0 px):
+`docs/verification-prod.json`의 `measurements.widths` — 홈 `/` 높이 비율(문서 높이 ÷ 뷰포트 높이, 1.00 = 스크롤 없는 한 장)과 각 화면 가로 넘침. 카테고리·제품 페이지도 가로 넘침 0 px:
 
-| 폭 (px) | 홈 가로 넘침 (px) | 카테고리 넘침 (px) | 제품 넘침 (px) | 주요 조작 대상 최소 높이 (px) | 본문 최소 글자 (px) | 입력 최소 글자 (px) |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 320 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
-| 360 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
-| 390 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
-| 768 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
-| 1024 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
-| 1280 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 폭 (px) | 홈 높이 비율 | 홈 가로 넘침 (px) | 계측기 `/meter` 넘침 (px) | 목록 `/items` 넘침 (px) | 카테고리 넘침 (px) | 제품 넘침 (px) | 주요 조작 대상 최소 높이 (px) | 본문 최소 글자 (px) | 입력 최소 글자 (px) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 320 | 1.004 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 360 | 1.004 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 390 | 1.004 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 768 | 1.003 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 1024 | 1.004 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 1280 | 1.004 | 0 | 0 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
 
-- 측정 대상 조작 요소: `.khero-pad`(두드림 패드) · `.khero-alt`(프리셋) · `.act-btn` · `.playbtn` · `.seg button` · `.preset` · `.knock-btn` · `.prow` · `.index-row` · `.khero-apply` · `input[type=range]`.
-- 최소 글자 10 px는 표·목록의 보조 캡션(예: `턴테이블 · AI 1위`), 9.5 px는 장식 라벨(단위 `dB`, `OVER` 스탬프 등)입니다. 본문 문단은 11~13.5 px, 입력은 13.3 px.
-- **390×844 첫 화면에 보이는 것**(2026-12-28 실측): 상단 바(0–54) · 제목 `AI가 1위로 부른 가전, 밤 11시 벽 너머엔 몇 dB?`(129–196) · **두드림 패드 “폰을 벽에 대고 톡, 톡 두드려 보세요”**(222–508, 286 px) · 저장/실험 안내 한 줄(518–535) · “두드리기 어렵거나 원하면 벽 고르기” 프리셋 3개(549–629) · 계측기 시작(651, 화면 아래로 이어짐). 가로 넘침 0.
+- 측정 대상 조작 요소(`/meter` 기준): `.wall-btn`(벽 바꾸기) · `.rail-tab`(카테고리 5탭) · `.act-btn` · `.playbtn` · `.seg button` · `.prow` · `input[type=range]`. 홈은 `.gate-pad`(두드림 패드, 높이 307~592 px) · `.gate-preset`(48 px) · `.gate-cta`(48 px)입니다.
+- 최소 글자 10 px는 목록·표의 보조 캡션(예: `턴테이블 · AI 1위`), 9.5 px는 장식 라벨(단위 `dB`, `OVER` 스탬프 등)입니다. 본문 문단은 11~13.5 px, 입력은 13.3 px.
+- **390×844 홈 `/` 첫 화면에 보이는 것**(프로덕션 실측): 상단 바(0–52) · 제목 `AI가 1위로 부른 가전, 밤 11시 벽 너머에선 몇 dB?`(89–140) · **두드림 패드**(150–617, **467 px**) · 실험 안내 한 줄(625–643) · “두드리기 어렵다면” 프리셋 3개(651–722) · 푸터(732–837). 문서 높이 847 / 844 = **100.4%**. 두드림 결과 화면도 100.4%(CTA 하단 643).
+- **1280×720 홈 `/` 첫 화면**: 제목(95–137) · 두드림 패드(149–551, **402 px**) · 안내 한 줄(559–577) · 프리셋 3개 가로 배치(585–633) · 푸터(645–709). 문서 높이 723 / 720 = **100.4%**.
+- **390×844 `/meter` 첫 화면**: 헤더·`벽 바꾸기` 버튼 · 카테고리 5탭 · 벽 단면 · **벽 두께 슬라이더** · **47.2 dB(A) 큰 숫자** · 판정 배지 · 근거 한 줄 · 게이지 · `AI 1위 → 밤 1위(공동)`까지 844 px 안에 들어옵니다(읽기 시작점 727, 목록은 아래로).
 
 ## 검증 결과 (2026-12-28)
 
-- **단위 테스트**: Vitest **40/40** (`tests/acoustics.test.ts` 9 · `tests/data.test.ts` 13 · `tests/review.test.ts` 18). 구조 계약(카테고리 5키·제품 50·표면 6곳·질문 슬러그) + 황금값 + 전수 검수(턴테이블 자체 무음 근거·브랜드 대표 모델 근거·0 dB “0 미만”·고데기 없음·커피머신 10개·온수매트 정정) + 발견 문장 일치(50개 중 21개, 벽별 21/2/0) + 주간 상승 목록 + `localStorage` 내 벽 + 공동 순위·5분 등가·질문 25개 검증.
-- **타입·린트·빌드**: `tsc --noEmit` 0 · `eslint .` 0 errors · `next build` 성공(정적 90페이지: `/item/[slug]` 50 · `/category/[id]` 5 · `/question/[slug]` 25 · `/method` · `/` SSR · `/api/og`).
-- **Playwright 검증**: 로컬 `next start` **159/159** · 프로덕션 **159/159**, 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0 (`docs/verification-local.json` · `docs/verification-prod.json`). 항목: 첫 화면 두드림 패널 위치(390×844에서 패드·프리셋 모두 844 안) · 마이크 거부 시 폴백 · 프리셋 저장→재방문 시 저장된 벽(ALC 32.9 dB) 복원 · 카테고리 전환(커피머신 26.5 · Barista Express 48.3 · 5분 등가 35.8 · RC 20 cm 16.5 · 30 cm 13.5) · 기준 이하 필터(커피머신 7/10) · URL 동기화 · 소리 재생·정지 · 판정 카드 캔버스·PNG · 턴테이블 근거 · 0 dB 미만 표기(위닉스) · 브랜드 대표 모델 근거(LG전자) · 제품 메타·JSON-LD·질문 링크 5(자체+GenRank) · 질문 페이지(/question/…) 10행·질문 원문 링크·이웃 질문 4 · 카테고리 10행·엔티티 링크 10·질문 링크 5 · `/method` 50개 표 · 404·옛 `/category/hair` 404 · JS 꺼진 SSR(홈 5,553자·제품 1,872자·카테고리 1,496자·방법 9,750자, 홈 GenRank 링크 76개) · `/api/health` · sitemap 82 · robots · `/api/og` 4종.
-- **가상 마이크 두드림 파이프라인**: Chrome headless `--use-fake-device-for-media-stream` + `--use-file-for-fake-audio-capture`(합성 두드림 WAV 2회, 175 Hz·잔향 약 280 ms)로 클릭 → “듣는 중 0/2” → 결과 “속이 빈 경량벽(석고보드 계열) · 높음 · 공진 173 Hz · 잔향 283 ms · 저역 99%” → “이 벽으로 계산” 저장·스크롤까지 확인. **가상 입력이며 실제 폰 마이크·실제 벽은 아직 검증하지 않았습니다.**
+- **단위 테스트**: Vitest **42/42** (`tests/acoustics.test.ts` 9 · `tests/data.test.ts` 15 · `tests/review.test.ts` 18). 구조 계약(카테고리 5키·제품 50·표면 6곳·질문 슬러그) + 황금값 + 전수 검수(턴테이블 자체 무음 근거·브랜드 대표 모델 근거·0 dB “0 미만”·고데기 없음·커피머신 10개·온수매트 정정) + 발견 문장 일치(50개 중 21개, 벽별 21/2/0) + 주간 상승 목록 + `localStorage` 내 벽 + 공동 순위·5분 등가·질문 25개 + **`/meter` 링크 헬퍼·옛 `/?c=…` → `/meter?…` 변환·sitemap 84 URL** 검증.
+- **타입·린트·빌드**: `tsc --noEmit` 0 · `eslint .` 0 errors · `next build` 성공(**92 페이지 생성**: `/item/[slug]` 50 · `/category/[id]` 5 · `/question/[slug]` 25 · `/items` · `/method` · `/api/health` · `/robots.txt` · `/sitemap.xml` 정적, `/`·`/meter`·`/api/og` 동적 SSR).
+- **Playwright 검증**: 로컬 `next start` **199/199** · 프로덕션 **199/199**, 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0 (`docs/verification-local.json` · `docs/verification-prod.json`). 주요 항목: `/` 첫 화면 높이 100.4%(390×844·1280×720)·패드·프리셋·푸터가 뷰포트 안 · 홈에 50개 목록·표 없음 · 프리셋 클릭 → 즉시 `/meter?w=…&t=…` + `localStorage` 저장 · 저장된 벽 한 줄 → 바로 열기 · 마이크 거부 시 폴백 · 옛 `/?c=coffee&i=2&w=alc&t=12` → 307 `/meter?…` 리다이렉트 · `/meter` 기본 47.2(턴테이블 자체 무음)·커피머신 탭 26.5 · Barista Express 48.3·5분 등가 35.8 · `벽 바꾸기` 시트(아파트 20 cm·두께 24 cm 15.1·30 cm 13.5) · 메인 두께 슬라이더 · URL `?c=&i=&w=&t=` 동기화 · `소리 듣기` 재생·원본/벽 통과·정지 · `40 dB 이하만 보기` 커피머신 7/10 · 밤 통과 순위 정렬(필립스 1200 1위) · `이 숫자를 읽는 법` 시트(법령·질량법칙·소스 근거·5분 등가) · 판정 카드 캔버스·PNG 다운로드·`/meter` 공유 링크 · `/items` h1 21/50·발견 문장·뒤집기 5행·GenRank 링크 10·주간 5·50개 `상세` 링크·GenRank 원문 50 · 턴테이블 근거 · 0 dB 미만(위닉스) · 브랜드 대표 모델(LG전자) · 카테고리·제품·질문 페이지 회귀 · 404·옛 `/category/hair` 404 · `/api/health` · **sitemap 84** · robots · `/api/og` 4종 · **JS 꺼진 SSR**(홈 304자·`/meter` 1,048자·`/items` 4,561자·제품 1,868자·카테고리 1,492자·질문 1,344자·방법 9,746자, `/items` GenRank 링크 65개·`/meter` 11개).
+- **가상 마이크 두드림 파이프라인**: Chrome headless `--use-fake-device-for-media-stream` + `--use-file-for-fake-audio-capture`(합성 두드림 WAV 2회)로 `/` 클릭 → “듣는 중 0/2” → 결과 “속이 빈 경량벽(석고보드 계열) · 높음 · 추정”(공진 157 Hz·잔향 267 ms·저역 99%·두드림 2회 평균) → **`이 벽으로 계측기 열기 →`** 클릭 → `/meter?c=speakers&i=1&w=gypsum&t=10`(47.2 dB) + `localStorage` 저장까지 확인. **가상 입력이며 실제 폰 마이크·실제 벽은 아직 검증하지 않았습니다.**
 - 안전: 저장소 추적 파일·화면에 `GENRANK_API_KEY` 값 없음(`grk_`/`vcp_`/`ghp_` 패턴 0건). API 키는 `scripts/fetch-genrank.mjs`(GitHub Actions secret)에서만 환경변수로 읽습니다.
 
 ## 한계 (정직하게)
@@ -183,17 +203,19 @@ Next.js 15.5(App Router) · React 19 · TypeScript · Web Audio API · Canvas 2D
 
 ```text
 app/
-  layout.tsx · page.tsx (SSR, searchParams c/i/w/t) · globals.css
+  layout.tsx · page.tsx (홈 `/` — 풀스크린 두드림, 옛 ?c·i·w·t는 /meter로 307) · globals.css
+  meter/page.tsx (`/meter` 계측기) · items/page.tsx (`/items` 발견·뒤집기·50개)
   item/[slug]/page.tsx (50 SSG) · category/[id]/page.tsx (5 SSG) · question/[slug]/page.tsx (25 SSG) · method/page.tsx
   api/og/route.tsx · api/health/route.ts · sitemap.ts · robots.ts · not-found.tsx · error.tsx
 components/
-  HomeExperience.tsx (첫 화면·계측기 공유 상태 + localStorage) · KnockHero.tsx (첫 화면 두드림)
-  WallLab.tsx (계측기) · ItemMeter.tsx · KnockDiagnosis.tsx · VerdictCard.tsx · SpectrumBars.tsx · TopBar.tsx
+  KnockGate.tsx (홈 두드림 패드 → /meter 이동 + localStorage) · MeterApp.tsx (계측기)
+  Sheet.tsx (바텀시트/다이얼로그) · VerdictCard.tsx (판정 카드 Canvas) · SiteFoot.tsx · TopBar.tsx (활성 탭)
+  ItemMeter.tsx (제품 페이지 미니 계측기) · SpectrumBars.tsx
 lib/
   acoustics.ts · insights.ts (발견 문장 계산) · prefs.ts (내 벽 저장) · audio.ts · specs.ts (50개 스펙·EVIDENCE)
-  data.ts · data/snapshot.json (GenRank 2026-W52) · site.ts · types.ts
+  data.ts (parseLabState · meterHref · legacyMeterPath · nightOrder) · data/snapshot.json (GenRank 2026-W52) · site.ts · types.ts
 scripts/fetch-genrank.mjs (주간 갱신) · .github/workflows/refresh-genrank.yml
-tests/ acoustics.test.ts · data.test.ts · review.test.ts (40 tests)
+tests/ acoustics.test.ts · data.test.ts · review.test.ts (42 tests)
 docs/screenshots/ · docs/verification-local.json · docs/verification-prod.json · docs/genrank-submission.md
 ```
 
@@ -206,8 +228,8 @@ npm install
 #   GENRANK_API_KEY=...                                (주간 갱신 스크립트 전용, 런타임에는 불필요)
 
 npm run dev        # http://localhost:3000
-npm test           # vitest 40개
-npm run build      # next build (50 item + 5 category + 25 question + method + api)
+npm test           # vitest 42개
+npm run build      # next build (홈·/meter·/items + 50 item + 5 category + 25 question + method + api)
 npm run data:fetch # GenRank API v2 → lib/data/snapshot.json 주간 갱신 (GENRANK_API_KEY 필요)
 ```
 

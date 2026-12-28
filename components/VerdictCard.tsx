@@ -66,8 +66,8 @@ function drawCard(
   const wall = WALLS[d.wallId];
   const INK = '#ede8dd';
   const DIM = '#9a9488';
-  const AMBER = '#e3a63a';
-  const BG = '#131311';
+  const AMBER = '#e6a93c';
+  const BG = '#141412';
   const F_COND = '"Barlow Condensed", "Arial Narrow", "Pretendard", sans-serif';
   const F_SANS = '"Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
   const F_MONO = '"JetBrains Mono", "SFMono-Regular", Menlo, monospace';
@@ -129,68 +129,74 @@ function drawCard(
 
   // 제품명
   ctx.fillStyle = INK;
-  ctx.font = `800 78px ${F_SANS}`;
+  ctx.font = `800 72px ${F_SANS}`;
   const nameLines = wrapText(ctx, d.item.name, W - M * 2, 2);
-  let y = 232;
+  let y = 226;
   for (const line of nameLines) {
     ctx.fillText(line, M, y);
-    y += 88;
+    y += 82;
   }
 
   ctx.fillStyle = DIM;
   ctx.font = `500 32px ${F_SANS}`;
-  ctx.fillText(`${d.category.name}  ·  GenRank AI ${d.item.rank}위  ·  점수 ${d.item.score.toFixed(1)}`, M, y + 12);
+  ctx.fillText(`${d.category.name}  ·  GenRank AI ${d.item.rank}위  ·  점수 ${d.item.score.toFixed(1)}`, M, y + 6);
 
   // 큰 dB 숫자 (0은 계산 하한 아래라 "0 미만"으로 쓴다)
-  const numTop = y + 90;
+  const numTop = y + 46;
   ctx.fillStyle = d.verdict.id === 'silent' || d.verdict.id === 'below' ? '#f0d9a8' : AMBER;
-  ctx.font = `700 300px ${F_COND}`;
+  ctx.font = `700 250px ${F_COND}`;
   const numText = d.db <= 0 ? '0' : d.db.toFixed(1);
-  ctx.fillText(numText, M - 8, numTop + 250);
+  ctx.fillText(numText, M - 8, numTop + 206);
   const numWidth = ctx.measureText(numText).width;
   ctx.fillStyle = DIM;
-  ctx.font = `600 54px ${F_COND}`;
-  ctx.fillText(d.db <= 0 ? 'dB(A) 미만' : 'dB(A)', M + numWidth + 10, numTop + 250);
+  ctx.font = `600 52px ${F_COND}`;
+  ctx.fillText(d.db <= 0 ? 'dB(A) 미만' : 'dB(A)', M + numWidth + 10, numTop + 206);
 
   // 판정 스탬프
   const stampText = d.verdict.label;
-  ctx.font = `800 44px ${F_SANS}`;
+  ctx.font = `800 42px ${F_SANS}`;
   const stampW = ctx.measureText(stampText).width + 56;
-  const stampY = numTop + 292;
+  const stampY = numTop + 234;
   if (d.verdict.id === 'over') {
     ctx.fillStyle = AMBER;
-    roundRect(ctx, M, stampY, stampW, 76, 6);
+    roundRect(ctx, M, stampY, stampW, 72, 6);
     ctx.fill();
     ctx.fillStyle = BG;
   } else {
     ctx.strokeStyle = d.verdict.id === 'edge' ? AMBER : 'rgba(237,232,221,0.55)';
     ctx.lineWidth = 3;
-    roundRect(ctx, M, stampY, stampW, 76, 6);
+    roundRect(ctx, M, stampY, stampW, 72, 6);
     ctx.stroke();
     ctx.fillStyle = d.verdict.id === 'edge' ? AMBER : INK;
   }
-  ctx.fillText(stampText, M + 28, stampY + 53);
+  ctx.fillText(stampText, M + 28, stampY + 50);
 
-  // 측정 조건
-  let infoY = stampY + 74 + 86;
+  // 측정 조건 — 값이 길면 글자를 줄여 오른쪽 여백을 넘지 않게 한다
+  let infoY = stampY + 72 + 56;
   const rows: [string, string][] = [
     ['벽', `${wall.name} · ${wall.material} ${d.cm} cm`],
     ['밤 순위', d.nightRank === d.item.rank ? `AI ${d.item.rank}위 = 밤 ${d.nightRank}위` : `AI ${d.item.rank}위 → 밤 11시 벽 너머 ${d.nightRank}위 (10개 중)`],
     ['소음원', `${d.item.spec.sourceDb} dB(A) @1m · ${d.item.spec.kind} · ${BASIS_LABEL[d.item.spec.basis]}`],
   ];
+  const maxV = W - M - (M + 170);
   for (const [k, v] of rows) {
     ctx.fillStyle = DIM;
-    ctx.font = `600 26px ${F_MONO}`;
+    ctx.font = `600 25px ${F_MONO}`;
     ctx.fillText(k.toUpperCase(), M, infoY);
+    let vFont = 36;
+    ctx.font = `600 ${vFont}px ${F_SANS}`;
+    while (ctx.measureText(v).width > maxV && vFont > 24) {
+      vFont -= 2;
+      ctx.font = `600 ${vFont}px ${F_SANS}`;
+    }
     ctx.fillStyle = INK;
-    ctx.font = `600 38px ${F_SANS}`;
     ctx.fillText(v, M + 170, infoY + 2);
-    infoY += 66;
+    infoY += 56;
   }
 
-  // 게이지 20~60 dB, 기준선 40
+  // 게이지 20~60 dB, 기준선 40 — 하단 영역(근거·푸터)과 겹치지 않게 아래쪽 기준으로 고정
   const gx = M;
-  const gy = infoY + 26;
+  const gy = 992;
   const gw = W - M * 2;
   ctx.fillStyle = 'rgba(237,232,221,0.16)';
   ctx.fillRect(gx, gy, gw, 14);
@@ -202,38 +208,39 @@ function drawCard(
   ctx.fillRect(limitX - 2, gy - 16, 4, 46);
   ctx.font = `600 24px ${F_MONO}`;
   ctx.fillStyle = DIM;
-  ctx.fillText('20', gx, gy + 52);
-  ctx.fillText('60', gx + gw - 30, gy + 52);
+  ctx.fillText('20', gx, gy + 46);
+  ctx.fillText('60', gx + gw - 30, gy + 46);
   ctx.fillStyle = INK;
-  ctx.fillText('야간 기준 40', limitX - 78, gy - 26);
+  ctx.fillText('야간 기준 40', limitX - 78, gy - 24);
 
   // 숫자 옆 근거 한 줄 — 브랜드·턴테이블·그라인더 등 무엇이 소리를 냈는지
   ctx.fillStyle = INK;
   ctx.font = `500 25px ${F_SANS}`;
   const evLines = wrapText(ctx, d.item.evidence, W - M * 2, 2);
-  let evY = gy + 108;
+  let evY = gy + 92;
   for (const line of evLines) {
     ctx.fillText(line, M, evY);
     evY += 32;
   }
 
-  // 푸터
+  // 푸터 (하단 벽 단면 위)
   ctx.fillStyle = DIM;
-  ctx.font = `500 26px ${F_SANS}`;
-  ctx.fillText(`출처: GenRank.com · ${d.weekLabel} (${d.weekStart} 측정) · 질량법칙 근사 추정치`, M, H - 104);
-  ctx.font = `500 24px ${F_MONO}`;
+  ctx.font = `500 25px ${F_SANS}`;
+  ctx.fillText(`출처: GenRank.com · ${d.weekLabel} (${d.weekStart} 측정) · 질량법칙 근사 추정치`, M, H - 88);
+  ctx.font = `500 23px ${F_MONO}`;
+  let host = 'beyond-the-wall-eta.vercel.app';
   try {
-    const host = new URL(d.shareUrl).host;
-    ctx.fillText(host, M, H - 64);
+    host = new URL(d.shareUrl).host;
   } catch {
     try {
-      ctx.fillText(new URL(getSiteUrl()).host, M, H - 64);
+      host = new URL(getSiteUrl()).host;
     } catch {
-      ctx.fillText('beyond-the-wall-eta.vercel.app', M, H - 64);
+      /* keep default */
     }
   }
+  ctx.fillText(host, M, H - 52);
   ctx.textAlign = 'right';
-  ctx.fillText('오늘의 벽 상태를 측정해 보세요', W - M, H - 64);
+  ctx.fillText('오늘의 벽 상태를 측정해 보세요', W - M, H - 52);
   ctx.textAlign = 'left';
 }
 
@@ -270,6 +277,16 @@ export function VerdictCard(props: Props) {
     const t = setTimeout(() => setToast(null), 2200);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // 카드가 열려 있는 동안 배경 스크롤을 잠근다
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
 
   const download = useCallback(() => {
     const canvas = canvasRef.current;

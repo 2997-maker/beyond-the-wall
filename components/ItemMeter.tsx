@@ -19,7 +19,7 @@ import {
   type WallId,
 } from '@/lib/acoustics';
 import { WallAudioEngine, type AudioMode, type AudioSettings } from '@/lib/audio';
-import { homeHref, nightOrder } from '@/lib/data';
+import { meterHref, nightOrder } from '@/lib/data';
 import { genrankEntityUrl } from '@/lib/site';
 import type { CategoryView, ItemView } from '@/lib/types';
 import { SpectrumBars } from './SpectrumBars';
@@ -215,7 +215,7 @@ export function ItemMeter({ item, category }: Props) {
           소음원 <b>{item.spec.sourceDb} dB(A)</b> · 밤 11시 · 옆집 1 m 기준
         </p>
         <p className="imini-links">
-          <Link href={homeHref({ c: item.categoryId, i: item.rank, w: wallId, t: cm })} className="link-line">
+          <Link href={meterHref({ c: item.categoryId, i: item.rank, w: wallId, t: cm })} className="link-line">
             측정기에서 이 제품으로 보기 →
           </Link>
           <a href={genrankEntityUrl(item.entityId)} target="_blank" rel="noreferrer noopener" className="link-line">

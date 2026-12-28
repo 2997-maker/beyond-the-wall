@@ -8,12 +8,14 @@ import {
   getCategory,
   getItemBySlug,
   getSnapshot,
-  homeHref,
   itemHref,
+  legacyMeterPath,
+  meterHref,
   nightOrder,
   parseLabState,
   throughDbFor,
 } from '@/lib/data';
+import sitemap from '@/app/sitemap';
 import { SPECS, resolveSpec } from '@/lib/specs';
 import { WALLS } from '@/lib/acoustics';
 
@@ -187,7 +189,32 @@ describe('data — URL 상태 파싱', () => {
   it('링크 헬퍼는 인코딩된 경로와 쿼리를 만든다', () => {
     expect(itemHref('speakers--jbl-플립-7')).toBe('/item/speakers--jbl-%ED%94%8C%EB%A6%BD-7');
     expect(categoryHref('speakers')).toBe('/category/speakers');
-    expect(homeHref({ c: 'air', i: 2, w: 'gypsum', t: 10 })).toBe('/?c=air&i=2&w=gypsum&t=10');
-    expect(homeHref({})).toBe('/');
+    expect(meterHref({ c: 'air', i: 2, w: 'gypsum', t: 10 })).toBe('/meter?c=air&i=2&w=gypsum&t=10');
+    expect(meterHref({ w: 'alc', t: 12 })).toBe('/meter?w=alc&t=12');
+    expect(meterHref({})).toBe('/meter');
+  });
+
+  it('옛 홈 공유 링크(?c·i·w·t)는 /meter 경로로 잇고, 상태 쿼리가 없으면 null이다', () => {
+    expect(legacyMeterPath({ c: 'air', i: '2', w: 'gypsum', t: '10' })).toBe('/meter?c=air&i=2&w=gypsum&t=10');
+    expect(legacyMeterPath({ w: 'rc' })).toBe('/meter?w=rc');
+    expect(legacyMeterPath({ c: ['coffee', 'air'] })).toBe('/meter?c=coffee');
+    expect(legacyMeterPath({})).toBeNull();
+    expect(legacyMeterPath(undefined)).toBeNull();
+    expect(legacyMeterPath({ utm_source: 'share' })).toBeNull();
+    expect(legacyMeterPath({ w: '', t: '' })).toBeNull();
+  });
+});
+
+describe('화면 분리 — 라우트와 sitemap', () => {
+  it('sitemap은 홈·계측기·목록·방법·카테고리 5·질문 25·제품 50 = 84 URL이다', () => {
+    const entries = sitemap();
+    expect(entries).toHaveLength(84);
+    const urls = entries.map((e) => e.url);
+    expect(urls.some((u) => /\/meter$/.test(u))).toBe(true);
+    expect(urls.some((u) => /\/items$/.test(u))).toBe(true);
+    expect(urls.filter((u) => u.includes('/category/'))).toHaveLength(5);
+    expect(urls.filter((u) => u.includes('/question/'))).toHaveLength(25);
+    expect(urls.filter((u) => u.includes('/item/'))).toHaveLength(50);
+    expect(urls.some((u) => u.includes('/category/hair'))).toBe(false);
   });
 });

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { WALLS, formatDb, verdictOf } from '@/lib/acoustics';
-import { CATEGORY_IDS, flipCount, getCategories, getCategory, getSnapshot, itemHref, nightOrder, questionHref, throughDbFor } from '@/lib/data';
+import { CATEGORY_IDS, flipCount, getCategories, getCategory, getSnapshot, itemHref, meterHref, nightOrder, questionHref, throughDbFor } from '@/lib/data';
 import { genrankCategoryUrl, genrankEntityUrl, genrankQuestionUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const dynamicParams = false;
@@ -75,7 +75,7 @@ export default async function CategoryPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <main className="item-page">
         <nav className="crumbs" aria-label="위치">
-          <Link href="/">측정기</Link>
+          <Link href="/">홈</Link>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{cat.name}</span>
         </nav>
@@ -101,7 +101,7 @@ export default async function CategoryPage({ params }: PageProps) {
           </p>
           <p className="cat-desc">{cat.description}</p>
           <p className="item-links">
-            <Link href={`/?c=${cat.id}`} className="link-line">
+            <Link href={meterHref({ c: cat.id })} className="link-line">
               이 카테고리로 측정기 열기 →
             </Link>
             <a href={genrankCategoryUrl(cat.key)} target="_blank" rel="noreferrer noopener" className="link-line">

@@ -52,7 +52,7 @@ export default function MethodPage() {
   return (
     <main className="item-page method-page">
       <nav className="crumbs" aria-label="위치">
-        <Link href="/">측정기</Link>
+        <Link href="/">홈</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">계산 방법</span>
       </nav>
@@ -502,7 +502,7 @@ export default function MethodPage() {
         </p>
         <p className="item-p">
           이번 스냅샷: {meta.weekLabel} · {meta.weekStart} 측정 · 방법론 {meta.methodologyVersion} · 생성 {meta.generatedAt ?? '-'} · 50개 제품 ·{' '}
-          <Link href="/#index">전체 제품 보기</Link>
+          <Link href="/items">전체 제품 보기</Link>
         </p>
       </section>
 

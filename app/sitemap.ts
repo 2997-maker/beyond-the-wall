@@ -4,12 +4,14 @@ import { getSiteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-/** `/` + `/method` + 카테고리 5개 + 질문 25개 + 제품 50개 (`/item/[slug]`) = 82 URL */
+/** `/` + `/meter` + `/items` + `/method` + 카테고리 5개 + 질문 25개 + 제품 50개 (`/item/[slug]`) = 84 URL */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const lastModified = new Date('2026-12-28T00:00:00.000Z');
   const entries: MetadataRoute.Sitemap = [
     { url: `${base}/`, lastModified, changeFrequency: 'daily', priority: 1 },
+    { url: `${base}/meter`, lastModified, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${base}/items`, lastModified, changeFrequency: 'daily', priority: 0.9 },
     { url: `${base}/method`, lastModified, changeFrequency: 'weekly', priority: 0.7 },
   ];
   for (const c of getCategories()) {

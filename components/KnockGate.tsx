@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WALLS, WALL_ORDER, type WallId } from '@/lib/acoustics';
-import type { SavedWall } from '@/lib/prefs';
+import { loadSavedWall, storeSavedWall, type SavedWall } from '@/lib/prefs';
 
 type Phase = 'idle' | 'requesting' | 'listening' | 'analyzing' | 'result' | 'error';
 
@@ -25,11 +27,6 @@ interface KnockResult {
   decayMs: number;
   lowRatio: number;
   knocks: number;
-}
-
-interface Props {
-  onApplyWall: (wallId: WallId, cm: number) => void;
-  saved: SavedWall | null;
 }
 
 interface Runtime {
@@ -60,20 +57,46 @@ function vibrate(ms: number) {
   }
 }
 
+function meterUrl(wallId: WallId, cm: number): string {
+  return `/meter?w=${wallId}&t=${cm}`;
+}
+
 /**
- * 첫 화면 — 폰 마이크로 벽을 두 번 두드려 벽 종류(석고/ALC/RC)를 추정한다.
- * 실험적 추정(공진 주파수·잔향 감쇠·저역 비율 근거)이며, 마이크를 못 쓰거나 두드림을
- * 못 잡으면 프리셋 선택으로 자연스럽게 넘어간다. 마이크 소리는 브라우저 밖으로 나가지 않는다.
+ * 첫 화면(`/`) — 풀스크린 두드림 진단 전용.
+ * 폰 마이크로 벽을 두 번 두드려 벽 종류(석고/ALC/RC)를 추정하고,
+ * 결과를 기기에 저장한 뒤 계측기 화면(/meter)으로 넘긴다.
+ * 마이크 소리는 브라우저 밖으로 나가지 않는다.
  */
-export function KnockHero({ onApplyWall, saved }: Props) {
+export function KnockGate() {
+  const router = useRouter();
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<string | null>(null);
   const [knockCount, setKnockCount] = useState(0);
   const [pulse, setPulse] = useState(0);
   const [weakWarn, setWeakWarn] = useState(false);
   const [result, setResult] = useState<KnockResult | null>(null);
-  const [applied, setApplied] = useState(false);
+  const [saved, setSaved] = useState<SavedWall | null>(null);
   const runtimeRef = useRef<Runtime | null>(null);
+
+  const persist = useCallback((wallId: WallId, cm: number) => {
+    const storage = typeof window !== 'undefined' ? window.localStorage : null;
+    setSaved(storeSavedWall(storage, wallId, cm));
+  }, []);
+
+  // 저장된 벽 읽기 — 계측기에서 바꾸고 돌아왔을 때도 최신값을 보여 준다
+  useEffect(() => {
+    const refresh = () => {
+      const storage = typeof window !== 'undefined' ? window.localStorage : null;
+      setSaved(loadSavedWall(storage));
+    };
+    refresh();
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   const release = useCallback(() => {
     const rt = runtimeRef.current;
@@ -132,14 +155,13 @@ export function KnockHero({ onApplyWall, saved }: Props) {
   const start = useCallback(async () => {
     setError(null);
     setResult(null);
-    setApplied(false);
     setKnockCount(0);
     setWeakWarn(false);
     setPulse((p) => p + 1);
 
     const md = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined;
     if (!md || typeof md.getUserMedia !== 'function') {
-      setError('이 브라우저에서는 마이크를 쓸 수 없어요. 벽을 골라 주세요.');
+      setError('이 브라우저에서는 마이크를 쓸 수 없어요. 아래에서 벽을 골라 주세요.');
       setPhase('error');
       return;
     }
@@ -155,8 +177,8 @@ export function KnockHero({ onApplyWall, saved }: Props) {
       const msg = e instanceof Error ? e.message : '';
       setError(
         msg === 'timeout'
-          ? '마이크 응답이 없어요. 권한 창을 허용했는지 확인하거나, 벽을 골라 주세요.'
-          : '마이크 권한이 없거나 마이크를 찾지 못했어요. 벽을 골라 주세요.',
+          ? '마이크 응답이 없어요. 권한 창을 허용했는지 확인하거나, 아래에서 벽을 골라 주세요.'
+          : '마이크 권한이 없거나 마이크를 찾지 못했어요. 아래에서 벽을 골라 주세요.',
       );
       setPhase('error');
       return;
@@ -166,7 +188,7 @@ export function KnockHero({ onApplyWall, saved }: Props) {
     const Ctor = w.AudioContext ?? w.webkitAudioContext;
     if (!Ctor) {
       stream.getTracks().forEach((t) => t.stop());
-      setError('이 브라우저는 마이크 분석을 지원하지 않아요. 벽을 골라 주세요.');
+      setError('이 브라우저는 마이크 분석을 지원하지 않아요. 아래에서 벽을 골라 주세요.');
       setPhase('error');
       return;
     }
@@ -351,8 +373,8 @@ export function KnockHero({ onApplyWall, saved }: Props) {
           } else {
             setError(
               warnedWeak
-                ? '소리가 너무 작았어요. 벽을 골라 주세요.'
-                : '소리를 못 들었어요. 벽을 골라 주세요.',
+                ? '소리가 너무 작았어요. 아래에서 벽을 골라 주세요.'
+                : '소리를 못 들었어요. 아래에서 벽을 골라 주세요.',
             );
             setPhase('error');
           }
@@ -365,7 +387,7 @@ export function KnockHero({ onApplyWall, saved }: Props) {
       rt.raf = requestAnimationFrame(loop);
     } catch {
       stream.getTracks().forEach((t) => t.stop());
-      setError('마이크를 여는 중 문제가 생겼어요. 벽을 골라 주세요.');
+      setError('마이크를 여는 중 문제가 생겼어요. 아래에서 벽을 골라 주세요.');
       setPhase('error');
     }
   }, [analyze, release]);
@@ -376,74 +398,85 @@ export function KnockHero({ onApplyWall, saved }: Props) {
     setKnockCount(0);
   }, [release]);
 
-  const pickWall = useCallback(
-    (wallId: WallId, cm?: number, scroll = true) => {
-      onApplyWall(wallId, cm ?? WALLS[wallId].defaultCm);
-      if (scroll) {
-        requestAnimationFrame(() => {
-          document.getElementById('meter')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
+  const openMeter = useCallback(
+    (wallId: WallId, cm: number) => {
+      persist(wallId, cm);
+      router.push(meterUrl(wallId, cm));
     },
-    [onApplyWall],
+    [persist, router],
   );
 
   const applyResult = useCallback(() => {
     if (!result) return;
-    setApplied(true);
-    pickWall(result.wallId, result.cm, true);
-  }, [pickWall, result]);
+    openMeter(result.wallId, result.cm);
+  }, [openMeter, result]);
+
+  const presetLink = (id: WallId) => (
+    <Link
+      key={id}
+      href={meterUrl(id, WALLS[id].defaultCm)}
+      className="gate-preset"
+      onClick={() => persist(id, WALLS[id].defaultCm)}
+    >
+      <span>{WALLS[id].name}</span>
+      <small>
+        {WALLS[id].short} {WALLS[id].defaultCm} cm
+      </small>
+    </Link>
+  );
 
   return (
-    <section className={`khero khero--${phase}`} aria-label="폰으로 벽 두드려 진단">
-      <div className="khero-pad-wrap">
+    <section className={`gate-knock gate-knock--${phase}`} aria-label="폰으로 벽 두드려 진단">
+      <div className="gate-pad-wrap">
         <button
           type="button"
-          className="khero-pad"
+          className="gate-pad"
           onClick={() => void start()}
           aria-label="폰을 벽에 대고 두 번 두드려 벽 종류 진단 시작"
         >
-          <span key={pulse} className={`khero-pulse ${phase === 'listening' ? 'is-on' : ''}`} aria-hidden="true" />
+          <span key={pulse} className={`gate-pulse ${phase === 'listening' ? 'is-on' : ''}`} aria-hidden="true" />
           {phase === 'idle' && (
             <>
-              <span className="khero-pad-title">눌러서 마이크를 켠 뒤, 폰을 벽에 대고 톡, 톡 두드려 보세요</span>
-              <span className="khero-pad-sub">폰을 벽에 붙인 채 두 번 두드리면 울림으로 벽을 추정합니다</span>
+              <span className="gate-pad-kicker">TAP · TAP</span>
+              <span className="gate-pad-title">눌러서 마이크를 켠 뒤, 폰을 벽에 대고 톡, 톡 두드려 보세요</span>
+              <span className="gate-pad-sub">두 번 두드리면 울림으로 벽을 추정합니다</span>
             </>
           )}
-          {phase === 'requesting' && <span className="khero-pad-title">마이크 권한을 기다리는 중…</span>}
+          {phase === 'requesting' && <span className="gate-pad-title">마이크 권한을 기다리는 중…</span>}
           {phase === 'listening' && (
             <>
-              <span className="khero-pad-count" aria-live="polite">
+              <span className="gate-pad-count" aria-live="polite">
                 {knockCount}/2
               </span>
-              <span className="khero-pad-title">듣는 중… 폰을 벽에 대고 톡 두드리세요</span>
-              <span className="khero-pad-sub">두 번 두드리면 바로 분석합니다</span>
+              <span className="gate-pad-title">듣는 중… 폰을 벽에 대고 톡 두드리세요</span>
+              <span className="gate-pad-sub">두 번 두드리면 바로 분석합니다</span>
             </>
           )}
-          {phase === 'analyzing' && <span className="khero-pad-title">벽 울림을 분석하는 중…</span>}
+          {phase === 'analyzing' && <span className="gate-pad-title">벽 울림을 분석하는 중…</span>}
           {phase === 'result' && result && (
             <>
-              <span className="khero-badge">추정</span>
-              <span className="khero-pad-title khero-pad-title--result">{result.label}</span>
-              <span className="khero-pad-conf">{result.level}</span>
+              <span className="gate-badge">추정</span>
+              <span className="gate-pad-title gate-pad-title--result">{result.label}</span>
+              <span className="gate-pad-conf">{result.level}</span>
             </>
           )}
           {phase === 'error' && (
             <>
-              <span className="khero-pad-title">소리를 못 들었어요</span>
-              <span className="khero-pad-sub">아래에서 벽을 골라 주세요 · 다시 두드리려면 여기를 누르세요</span>
+              <span className="gate-pad-title">소리를 못 들었어요</span>
+              <span className="gate-pad-sub">아래에서 벽을 골라 주세요 · 다시 두드리려면 여기를 누르세요</span>
             </>
           )}
         </button>
-        {weakWarn && phase === 'listening' && (
-          <p className="khero-warn" role="status">
-            벽에 더 세게 대고 두드려 보세요
-          </p>
-        )}
       </div>
 
+      {weakWarn && phase === 'listening' && (
+        <p className="gate-warn" role="status">
+          벽에 더 세게 대고 두드려 보세요
+        </p>
+      )}
+
       {phase === 'listening' && (
-        <div className="khero-actions">
+        <div className="gate-row-center">
           <button type="button" className="link-line link-btn" onClick={cancel}>
             그만두기
           </button>
@@ -451,68 +484,50 @@ export function KnockHero({ onApplyWall, saved }: Props) {
       )}
 
       {phase === 'result' && result && (
-        <div className="khero-result" role="status">
-          <p className="khero-result-label">
-            <b>재질 추정 · {WALLS[result.wallId].name}</b> ({result.material}) — 두께는 기본값 {result.cm} cm로 계산합니다. 두께는 계측기 슬라이더에서 바꾸세요.
+        <div className="gate-result" role="status">
+          <p className="gate-result-label">
+            <b>
+              {WALLS[result.wallId].name} · {result.material}
+            </b>{' '}
+            — 두께는 기본값 {result.cm} cm로 계산합니다. 두께는 계측기 슬라이더에서 바꾸세요.
           </p>
-          <p className="khero-stats">
-            공진 {result.freqHz} Hz · 잔향 {result.decayMs} ms · 저역 {Math.round(result.lowRatio * 100)}% · 두드림 {result.knocks}회 평균
+          <p className="gate-stats">
+            공진 {result.freqHz} Hz · 잔향 {result.decayMs} ms · 저역 {Math.round(result.lowRatio * 100)}% · 두드림{' '}
+            {result.knocks}회 평균
           </p>
-          <div className="khero-actions">
-            <button type="button" className="khero-apply" onClick={applyResult}>
-              {applied ? '적용됨 · 계측기 보기 ↓' : '이 벽으로 계산 →'}
+          <div className="gate-actions">
+            <button type="button" className="gate-cta" onClick={applyResult}>
+              이 벽으로 계측기 열기 →
             </button>
             <button type="button" className="link-line link-btn" onClick={() => void start()}>
               다시 두드리기
             </button>
           </div>
-          <div className="khero-alts">
-            <span className="khero-alts-label">다른 벽으로 바꾸기</span>
-            {WALL_ORDER.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`khero-alt ${id === result.wallId ? 'on' : ''}`}
-                aria-pressed={id === result.wallId}
-                onClick={() => pickWall(id)}
-              >
-                {WALLS[id].name}
-              </button>
-            ))}
-          </div>
         </div>
       )}
 
       {phase === 'error' && error && (
-        <div className="khero-result khero-result--error" role="alert">
-          <p className="khero-result-label">{error}</p>
+        <div className="gate-result gate-result--error" role="alert">
+          <p className="gate-result-label">{error}</p>
         </div>
       )}
 
-      {phase === 'idle' && (
-        <p className="khero-saved">
-          {saved
-            ? `저장된 벽: ${WALLS[saved.wallId].name} · ${WALLS[saved.wallId].material} ${saved.cm} cm — 계측기에 적용됨`
-            : '실험적 추정 · 마이크 소리는 기기 밖으로 나가지 않습니다'}
-        </p>
-      )}
+      {phase === 'idle' &&
+        (saved ? (
+          <p className="gate-saved">
+            <Link href={meterUrl(saved.wallId, saved.cm)} onClick={() => persist(saved.wallId, saved.cm)}>
+              저장된 벽: {WALLS[saved.wallId].name} {saved.cm} cm · 바로 열기 →
+            </Link>
+          </p>
+        ) : (
+          <p className="gate-saved">실험적 추정 · 마이크 소리는 기기 밖으로 나가지 않습니다</p>
+        ))}
 
-      {(phase === 'idle' || phase === 'error') && (
-        <div className="khero-presets">
-          <span className="khero-presets-label">두드리기 어렵거나 {phase === 'error' ? '안 되면' : '원하면'} 벽 고르기</span>
-          <div className="khero-preset-row" role="group" aria-label="벽 프리셋">
-            {WALL_ORDER.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`khero-alt ${saved?.wallId === id ? 'on' : ''}`}
-                aria-pressed={saved?.wallId === id}
-                onClick={() => pickWall(id, saved?.wallId === id ? saved.cm : undefined)}
-              >
-                {WALLS[id].name}
-                <small>{WALLS[id].short} {WALLS[id].defaultCm} cm</small>
-              </button>
-            ))}
+      {(phase === 'idle' || phase === 'error' || phase === 'result') && (
+        <div className="gate-presets">
+          <span className="gate-presets-label">{phase === 'result' ? '다른 벽으로 바꾸기' : '두드리기 어렵다면'}</span>
+          <div className="gate-preset-row" role="group" aria-label="벽 프리셋">
+            {WALL_ORDER.map((id) => presetLink(id))}
           </div>
         </div>
       )}
