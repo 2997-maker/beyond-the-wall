@@ -14,24 +14,30 @@ import {
 import { getDiscovery, getFlipHighlights, topKeptCount } from '@/lib/insights';
 import { genrankCategoryUrl, genrankEntityUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: '상위 50개 — AI 순위와 밤 11시 벽 너머 순위',
-  description:
-    'GenRank.com AI가 부른 가전 5개 카테고리 상위 50개 항목. 석고보드 10 cm 벽 너머 밤 11시 기준 상위 50개 중 21개가 야간 기준 40 dB(A) 초과 — 카테고리별 AI 1위→밤 순위 뒤집기 표, 이번 주 오른 제품, 50개 전체 목록과 근거·GenRank 원문 링크.',
-  alternates: { canonical: '/items' },
-  openGraph: {
-    title: '상위 50개 — AI 순위와 밤 11시 벽 너머 순위 · 옆집 벽 너머',
-    description: '석고보드 10 cm 벽 너머, 상위 50개 중 21개가 야간 기준 초과. AI 1위가 밤에도 1위인 카테고리는 5곳 중 1곳뿐.',
-    url: '/items',
-    images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 상위 50개와 밤 11시 벽 너머 순위' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: '상위 50개 — AI 순위와 밤 11시 벽 너머 순위 · 옆집 벽 너머',
-    description: '석고보드 10 cm 벽 너머, 상위 50개 중 21개가 야간 기준 초과.',
-    images: ['/api/og'],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = getSnapshot().meta;
+  const discovery = getDiscovery(getCategories());
+  const title = `상위 ${discovery.total}개 — AI 순위와 밤 11시 벽 너머 순위`;
+  const description = `GenRank.com ${meta.weekLabel}(${meta.weekStart} 측정) AI가 부른 가전 5개 카테고리 상위 ${discovery.total}개 항목. 석고보드 10 cm 벽 너머 밤 11시 기준 상위 ${discovery.total}개 중 ${discovery.over}개가 야간 기준 40 dB(A) 초과 — 카테고리별 AI 1위→밤 순위 뒤집기 표, 이번 주 오른 제품, ${discovery.total}개 전체 목록과 근거·GenRank 원문 링크.`;
+  const ogDesc = `석고보드 10 cm 벽 너머, 상위 ${discovery.total}개 중 ${discovery.over}개가 야간 기준 초과. AI 1위가 밤에도 1위인 카테고리는 5곳 중 1곳뿐.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: '/items' },
+    openGraph: {
+      title: `${title} · 옆집 벽 너머`,
+      description: ogDesc,
+      url: '/items',
+      images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 상위 50개와 밤 11시 벽 너머 순위' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} · 옆집 벽 너머`,
+      description: ogDesc,
+      images: ['/api/og'],
+    },
+  };
+}
 
 const DEFAULT_WALL = WALLS.gypsum;
 const DEFAULT_CM = DEFAULT_WALL.defaultCm;
@@ -124,7 +130,10 @@ export default function ItemsPage() {
         </div>
         <p className="hero-footnote">
           기준: 구축 원룸 · 석고보드 {DEFAULT_CM} cm · 밤 11시 · 옆집 1 m → 내 방 1 m · 음향 숫자는 제조사·제3자 실측과 가정으로 계산한 벽 통과 예상값(질량법칙
-          근사)
+          근사) ·{' '}
+          <Link href="/compare" className="link-line">
+            AI 1위와 이 벽을 통과하는 대안 나란히 비교 →
+          </Link>
         </p>
 
         <section className="sec flip-sec" aria-labelledby="flip-title">

@@ -496,10 +496,13 @@ export const SPECS: Record<string, ItemSpec> = {
   'major--삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보': {
     kind: '세탁기 + 건조기 세트',
     spectrum: 'rumble',
-    sourceDb: 55,
-    basis: 'estimate',
-    specLine: 'Bespoke AI 콤보(세탁 24 kg·건조 15 kg급) · 인버터 DD 모터 · 히트펌프 건조',
-    specNote: '제조사 공식 dB 미공개. 탈수 최고 구간 55 dB 수준으로 추정(제3자 비교 기준 수면 세탁 39 dB 안내).',
+    sourceDb: 51.7,
+    basis: 'official',
+    specLine: 'Bespoke AI 콤보(세탁 25 kg·건조 15 kg급) · AI 진동소음 저감 시스템 · 표준 코스 51.7 dB (삼성전자 발표)',
+    specNote:
+      '삼성전자 비스포크 AI 콤보 발표 수치 51.7 dB(표준 코스 · AI 진동 저감 시스템 적용, 보급형은 54.9 dB). AI 진동센서로 “50 dB 정도”라고 밝힌 브리핑 보도와 같은 값. 세탁·탈수·건조 구간별 값은 공개되지 않아 표준 코스 단일값으로 계산.',
+    specUrl: 'https://www.pointdaily.co.kr/news/articleView.html?idxno=193364',
+    specUrlLabel: '삼성전자 브리핑 보도(포인트데일리)',
   },
   'major--삼성-인버터-6평형-ar06d1150hz': {
     kind: '벽걸이 에어컨',
@@ -637,7 +640,7 @@ export const EVIDENCE: Record<string, string> = {
   'major--삼성-에어드레서': '한국소비자원 시험 · 표준 코스 48 dB 이하 (DF90H24R4D)',
   'major--삼성-비스포크-dw80f71y1uew': '추정 · 식기세척기 저소음 코스 36 dB',
   'major--speed-queen-2': '제조사 공식 · 세탁(교반) 43 dB (탈수는 더 큼)',
-  'major--삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보': '추정 · 탈수 최고 구간 55 dB',
+  'major--삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보': '제조사 발표 · 표준 코스 51.7 dB (AI 진동 저감 · 세탁 25 kg·건조 15 kg급)',
   'major--삼성-인버터-6평형-ar06d1150hz': '추정 · 벽걸이 에어컨 실내기 표준 운전 36 dB (실외기 별도)',
   'major--lg-트롬-오브제컬렉션-워시콤보': '추정 · 세탁·건조 표준 57 dB (LG 건조기 실측 56.6 dB 참고)',
   'major--lg-디오스-오브제컬렉션-1등급-스팀-due4bgl1e': '추정 · 식기세척기 저소음 코스 38 dB',

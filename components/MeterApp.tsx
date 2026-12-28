@@ -20,10 +20,20 @@ import {
   type WallId,
 } from '@/lib/acoustics';
 import { WallAudioEngine, type AudioMode, type AudioSettings } from '@/lib/audio';
-import { categoryHref, itemHref, nightOrder, type LabState } from '@/lib/data';
+import {
+  closestInCategory,
+  itemSearchLinks,
+  otherCategoryPasses,
+  passRequirement,
+  passingAlternatives,
+  sameCategoryPassingCount,
+} from '@/lib/alternatives';
+import { categoryHref, compareHref, itemHref, meterHref, nightOrder, type LabState } from '@/lib/data';
 import { clampWallCm, loadSavedWall, storeSavedWall } from '@/lib/prefs';
-import { genrankEntityUrl, getSiteUrl } from '@/lib/site';
+import { genrankCategoryUrl, genrankEntityUrl, getSiteUrl } from '@/lib/site';
 import type { CategoryView } from '@/lib/types';
+import { CompareTrayBar, TrayButton } from './CompareTray';
+import { ConnectionStatus } from './ConnectionStatus';
 import { Sheet } from './Sheet';
 import { SpectrumBars } from './SpectrumBars';
 import { VerdictCard } from './VerdictCard';
@@ -71,6 +81,34 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
   const currentRow = nightRows.find((r) => r.item.slug === item.slug) ?? nightRows[0];
   const flips = nightRows.filter((r) => r.delta !== 0 && !r.tied).length;
   const passRows = nightRows.filter((r) => r.db <= NIGHT_AIR_LEQ_DB);
+  // 결과를 보고 바로 할 일 — 이 벽을 통과하는 대안(같은 카테고리 우선)과 외부 검색 링크
+  const alternatives = useMemo(
+    () => passingAlternatives(categories, item, wallId, cm, 3),
+    [categories, item, wallId, cm],
+  );
+  const samePassCount = useMemo(
+    () => sameCategoryPassingCount(categories, item, wallId, cm),
+    [categories, item, wallId, cm],
+  );
+  // 같은 카테고리 통과 제품이 없을 때: 기준에 가장 가까운 같은 용도 제품과 '통과하려면 필요한 조건'
+  const closest = useMemo(
+    () => (samePassCount === 0 ? closestInCategory(categories, item, wallId, cm, 2) : []),
+    [categories, item, wallId, cm, samePassCount],
+  );
+  const closestReq = useMemo(
+    () => closest.map((c) => ({ ...c, req: passRequirement(c.item, wallId, cm) })),
+    [closest, wallId, cm],
+  );
+  const otherPassCount = useMemo(
+    () => otherCategoryPasses(categories, item, wallId, cm).length,
+    [categories, item, wallId, cm],
+  );
+  const shortCat = category.shortName.replace(/·.*$/, '');
+  const searchLinks = useMemo(() => itemSearchLinks(item), [item]);
+  const allProducts = useMemo(
+    () => categories.flatMap((c) => c.items.map((it) => ({ slug: it.slug, name: it.name }))),
+    [categories],
+  );
 
   const sortedRows = useMemo(() => {
     const rows = nightRows.map((r) => ({
@@ -366,8 +404,127 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
             <b>
               {item.mentions}/{item.trials}
             </b>
-            회 언급
+            회 언급 ·{' '}
+            <a href={genrankCategoryUrl(category.key)} target="_blank" rel="noreferrer noopener" className="inst-genrank">
+              GenRank.com {category.shortName} 랭킹 ↗
+            </a>
           </p>
+
+          <section className="next-step" aria-labelledby="next-title">
+            <header className="next-head">
+              <p className="eyebrow">결과를 보고 할 일</p>
+              <h2 id="next-title" className="next-title">
+                이 벽({wall.name} {wall.short} {cm} cm) 기준 다음 행동
+              </h2>
+            </header>
+            <div className="next-primary-row">
+              <Link
+                href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })}
+                className="next-primary"
+                data-testid="compare-cta"
+              >
+                {samePassCount > 0
+                  ? `지금 선택 vs 40 dB 이하 ${shortCat} 대안 ${samePassCount}개 비교 →`
+                  : `이 벽 통과 ${shortCat} 0개 — 가장 조용한 ${shortCat}와 비교 →`}
+              </Link>
+              <button type="button" className="act-btn" onClick={() => setCardOpen(true)} aria-haspopup="dialog">
+                판정 카드 저장·공유
+              </button>
+            </div>
+
+            <div className="next-alts">
+              <p className="next-sub">
+                {samePassCount > 0
+                  ? `같은 카테고리에서 이 벽을 통과하는 제품 (${samePassCount}개 중 AI 순위순)`
+                  : `같은 카테고리(${shortCat}) 통과 0개 — 기준에 가장 가까운 제품과 필요한 조건`}
+              </p>
+              {alternatives.length > 0 ? (
+                <ol className="next-alt-list">
+                  {alternatives.map((a) => (
+                    <li key={a.item.slug} className="next-alt">
+                      <span className="next-alt-flag">같은 카테고리</span>
+                      <Link
+                        href={compareHref({ c: a.item.categoryId, i: a.item.rank, w: wallId, t: cm })}
+                        className="next-alt-name"
+                      >
+                        {a.item.name}
+                      </Link>
+                      <span className="next-alt-db" data-verdict={a.db <= 0 ? 'silent' : 'below'}>
+                        {formatDb(a.db)} dB
+                      </span>
+                      <span className="next-alt-meta">
+                        AI {a.item.rank}위 → 밤 {a.nightRank}위{a.tied ? '(공동)' : ''} · {a.item.evidence}
+                      </span>
+                      <span className="next-alt-links">
+                        <Link href={meterHref({ c: a.item.categoryId, i: a.item.rank, w: wallId, t: cm })}>측정기에서 보기</Link>
+                        <a href={genrankEntityUrl(a.item.entityId)} target="_blank" rel="noreferrer noopener">
+                          GenRank 원문 ↗
+                        </a>
+                        <TrayButton slug={a.item.slug} name={a.item.name} />
+                        <a href={itemSearchLinks(a.item).danawa} target="_blank" rel="noreferrer noopener">
+                          다나와 가격 ↗
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <ul className="next-alt-list">
+                  {closestReq.map((c) => (
+                    <li key={c.item.slug} className="next-alt next-alt--closest">
+                      <span className="next-alt-flag">같은 카테고리 · 최근접</span>
+                      <Link
+                        href={compareHref({ c: c.item.categoryId, i: c.item.rank, w: wallId, t: cm })}
+                        className="next-alt-name"
+                      >
+                        {c.item.name}
+                      </Link>
+                      <span className="next-alt-db" data-verdict="over">
+                        {formatDb(c.db)} dB
+                      </span>
+                      <span className="next-alt-meta">
+                        기준까지 −{c.needReduceDb.toFixed(1)} dB 부족 ·{' '}
+                        {c.req
+                          ? c.req.kind === 'thicker'
+                            ? `이 벽 두께를 ${c.req.cm} cm로 늘리면 ${formatDb(c.req.db)} dB로 통과`
+                            : `${WALLS[c.req.wallId].name} ${WALLS[c.req.wallId].short} ${c.req.cm} cm면 ${formatDb(c.req.db)} dB로 통과`
+                          : '이 벽 범위에서는 통과하지 못합니다'}
+                      </span>
+                      <span className="next-alt-links">
+                        <Link href={meterHref({ c: c.item.categoryId, i: c.item.rank, w: wallId, t: cm })}>측정기에서 보기</Link>
+                        <a href={genrankEntityUrl(c.item.entityId)} target="_blank" rel="noreferrer noopener">
+                          GenRank 원문 ↗
+                        </a>
+                        <TrayButton slug={c.item.slug} name={c.item.name} />
+                        <a href={itemSearchLinks(c.item).danawa} target="_blank" rel="noreferrer noopener">
+                          다나와 가격 ↗
+                        </a>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {samePassCount === 0 && otherPassCount > 0 && (
+                <p className="next-other">
+                  다른 카테고리(용도가 다른 제품) 중 이 벽을 통과하는 제품 {otherPassCount}개는{' '}
+                  <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })}>비교 페이지</Link>에 참고로 따로 모았습니다.
+                </p>
+              )}
+            </div>
+
+            <div className="next-shop">
+              <p className="next-sub">공식 스펙·가격 검색 · 비교함</p>
+              <div className="next-shop-links">
+                <a className="shop-link" href={searchLinks.naver} target="_blank" rel="noreferrer noopener">
+                  네이버에서 {item.name} 가격·스펙 검색 ↗
+                </a>
+                <a className="shop-link" href={searchLinks.danawa} target="_blank" rel="noreferrer noopener">
+                  다나와에서 {item.name} 가격·스펙 검색 ↗
+                </a>
+                <TrayButton slug={item.slug} name={item.name} className="tray-btn--inline" />
+              </div>
+            </div>
+          </section>
         </div>
 
         <aside className="meter-col meter-col--side" aria-label="소리 듣기와 동작">
@@ -452,7 +609,10 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
         <header className="pick-head">
           <div>
             <p className="eyebrow">
-              {category.name} · GENRANK AI 상위 {nightRows.length}개
+              {category.name} · GENRANK AI 상위 {nightRows.length}개 ·{' '}
+              <a href={genrankCategoryUrl(category.key)} target="_blank" rel="noreferrer noopener" className="pick-srclink">
+                GenRank.com 카테고리 원문 ↗
+              </a>
             </p>
             <h2 id="pick-title" className="pick-title">
               {category.shortName} 상위 10개
@@ -488,9 +648,19 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
         </p>
         <div className="pick-body">
           {listRows.length === 0 ? (
-            <p className="plist-empty">
-              이 벽에서 40 dB 이하로 들리는 제품이 없습니다 ({passRows.length}/{nightRows.length}). 벽 구조를 바꿔 보세요.
-            </p>
+            <div className="plist-empty" role="status">
+              <p>
+                이 벽에서 40 dB 이하로 들리는 제품이 없습니다 ({passRows.length}/{nightRows.length}). 벽 구조를 바꾸거나 더 두껍게 해 보세요.
+              </p>
+              <div className="next-primary-row">
+                <button type="button" className="act-btn" onClick={() => setWallOpen(true)} aria-haspopup="dialog">
+                  벽 바꾸기
+                </button>
+                <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })} className="link-line">
+                  전체 50개 중 통과 대안 보기 →
+                </Link>
+              </div>
+            </div>
           ) : (
             <ol className="plist">
               {listRows.map((row) => (
@@ -536,6 +706,14 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
           <Link href="/items">상위 50 전체 →</Link>
         </p>
       </section>
+
+      <CompareTrayBar
+        wallId={wallId}
+        cm={cm}
+        products={allProducts}
+        current={{ catId, rank: item.rank }}
+      />
+      <ConnectionStatus weekLabel={weekLabel} weekStart={weekStart} />
 
       <Sheet
         open={wallOpen}

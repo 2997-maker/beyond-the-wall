@@ -43,6 +43,51 @@ export function loadSavedWall(storage: ReadableStorage | null | undefined): Save
   }
 }
 
+/** 비교함(내 벽 기준으로 나란히 비교할 제품) — 최대 3개, slug만 저장 */
+export const TRAY_STORAGE_KEY = 'btw.compare.v1';
+export const TRAY_MAX = 3;
+
+export function parseTray(raw: string | null | undefined): string[] {
+  if (!raw) return [];
+  try {
+    const arr = JSON.parse(raw) as unknown;
+    if (!Array.isArray(arr)) return [];
+    const out: string[] = [];
+    for (const v of arr) {
+      if (typeof v !== 'string' || v.length === 0 || v.length > 120) continue;
+      if (!out.includes(v)) out.push(v);
+      if (out.length >= TRAY_MAX) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+export function loadTray(storage: ReadableStorage | null | undefined): string[] {
+  if (!storage) return [];
+  try {
+    return parseTray(storage.getItem(TRAY_STORAGE_KEY));
+  } catch {
+    return [];
+  }
+}
+
+export function toggleTray(storage: Pick<Storage, 'getItem' | 'setItem'> | null | undefined, slug: string): string[] {
+  const cur = loadTray(storage);
+  let next: string[];
+  if (cur.includes(slug)) next = cur.filter((s) => s !== slug);
+  else next = [...cur, slug].slice(-TRAY_MAX);
+  if (storage) {
+    try {
+      storage.setItem(TRAY_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      /* 저장 실패해도 화면 상태는 유지 */
+    }
+  }
+  return next;
+}
+
 export function storeSavedWall(storage: WritableStorage | null | undefined, wallId: WallId, cm: number): SavedWall | null {
   const next: SavedWall = { wallId, cm: clampWallCm(wallId, cm) };
   if (!storage) return next;

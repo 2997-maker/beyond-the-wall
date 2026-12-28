@@ -84,7 +84,7 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(new Set(items.map((i) => i.slug)).size).toBe(50);
   });
 
-  it('dB 근거 배지는 세 종류가 모두 있고 합이 50이다 (2026-W52: 공식 7 · 제3자 15 · 추정 28)', () => {
+  it('dB 근거 배지는 세 종류가 모두 있고 합이 50이다 (2026-W52 v3: 공식 8 · 제3자 15 · 추정 27)', () => {
     const counts = { official: 0, thirdparty: 0, estimate: 0 };
     for (const it of getAllItems()) counts[it.spec.basis] += 1;
     expect(counts.official + counts.thirdparty + counts.estimate).toBe(50);
@@ -92,7 +92,7 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(counts.thirdparty).toBeGreaterThanOrEqual(4);
     expect(counts.estimate).toBeGreaterThanOrEqual(20);
     // 2026-W52 기준값 (스펙 표는 lib/specs.ts에서 사람이 관리하므로 다음 주에도 유지된다)
-    expect(counts).toEqual({ official: 7, thirdparty: 15, estimate: 28 });
+    expect(counts).toEqual({ official: 8, thirdparty: 15, estimate: 27 });
   });
 
   it('제조사 공식·제3자 dB 스펙이 lib/specs.ts에 고정되어 있다', () => {
@@ -206,11 +206,12 @@ describe('data — URL 상태 파싱', () => {
 });
 
 describe('화면 분리 — 라우트와 sitemap', () => {
-  it('sitemap은 홈·계측기·목록·방법·카테고리 5·질문 25·제품 50 = 84 URL이다', () => {
+  it('sitemap은 홈·계측기·비교·목록·방법·카테고리 5·질문 25·제품 50 = 85 URL이다', () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(84);
+    expect(entries).toHaveLength(85);
     const urls = entries.map((e) => e.url);
     expect(urls.some((u) => /\/meter$/.test(u))).toBe(true);
+    expect(urls.some((u) => /\/compare$/.test(u))).toBe(true);
     expect(urls.some((u) => /\/items$/.test(u))).toBe(true);
     expect(urls.filter((u) => u.includes('/category/'))).toHaveLength(5);
     expect(urls.filter((u) => u.includes('/question/'))).toHaveLength(25);

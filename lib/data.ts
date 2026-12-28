@@ -83,6 +83,21 @@ export function meterHref(params: { c?: string; i?: number; w?: string; t?: numb
   return s ? `/meter?${s}` : '/meter';
 }
 
+/** 비교 화면(/compare) 링크 — 지금 선택(c·i)과 벽(w·t), 또는 비교함 제품 목록(items) */
+export function compareHref(params: { c?: string; i?: number; w?: string; t?: number; items?: string[] }): string {
+  const q = new URLSearchParams();
+  if (params.items && params.items.length > 0) {
+    q.set('items', params.items.join(','));
+  } else {
+    if (params.c) q.set('c', params.c);
+    if (params.i) q.set('i', String(params.i));
+  }
+  if (params.w) q.set('w', params.w);
+  if (params.t) q.set('t', String(params.t));
+  const s = q.toString();
+  return s ? `/compare?${s}` : '/compare';
+}
+
 /** 옛 홈 공유 링크(/?c=…&i=…&w=…&t=…)를 계측기 화면(/meter?…)으로 잇는다. 해당 쿼리가 없으면 null. */
 export function legacyMeterPath(params: RawSearchParams): string | null {
   if (!params) return null;

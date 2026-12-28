@@ -14,20 +14,33 @@ import {
   formatDb,
 } from '@/lib/acoustics';
 import { getAllItems, getCategories, getSnapshot, itemHref } from '@/lib/data';
-import { genrankCategoryUrl } from '@/lib/site';
+import { getQuestionNoiseGap, getSensitivity, getSurfaceSplit } from '@/lib/insights';
+import { genrankCategoryUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 import type { SpecBasis, SpectrumId } from '@/lib/types';
 
-export const metadata: Metadata = {
-  title: '계산 방법과 출처 — 어떻게 계산했고 무엇이 한계인가',
-  description:
-    '옆집 벽 너머의 계산 방식: GenRank API v2 실측 데이터, 법정 야간 소음 기준(공기전달 40 dB(A)), 질량법칙 투과손실 모델, 옥타브 밴드 스펙트럼, 50개 항목의 소음원 dB 근거와 가정, 폰 두드림 진단 원리, 한계와 출처를 모두 공개합니다.',
-  alternates: { canonical: '/method' },
-  openGraph: {
-    title: '계산 방법과 출처 · 옆집 벽 너머',
-    description: 'GenRank 2026-W52 실측 + 질량법칙 벽 통과 근사 + 공동주택 야간 기준 40 dB(A). 제품별 dB 근거와 한계, 두드림 진단 원리 전체 공개.',
-    url: '/method',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = getSnapshot().meta;
+  const title = '계산 방법과 출처 — 어떻게 계산했고 무엇이 한계인가';
+  const description = `옆집 벽 너머의 계산 방식: GenRank.com API v2 ${meta.weekLabel}(${meta.weekStart} 측정) 실측 데이터, 법정 야간 소음 기준(공기전달 40 dB(A)), 질량법칙 투과손실 모델, 50개 항목의 소음원 dB 근거와 가정, 오차 민감도, 질문 분석, 폰 두드림 진단 원리, 한계와 출처를 모두 공개합니다.`;
+  const ogDesc = `GenRank ${meta.weekLabel} 실측 + 질량법칙 벽 통과 근사 + 공동주택 야간 기준 40 dB(A). 제품별 dB 근거와 한계, 두드림 진단 원리 전체 공개.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: '/method' },
+    openGraph: {
+      title: '계산 방법과 출처 · 옆집 벽 너머',
+      description: ogDesc,
+      url: '/method',
+      images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 계산 방법과 출처' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: '계산 방법과 출처 · 옆집 벽 너머',
+      description: ogDesc,
+      images: ['/api/og'],
+    },
+  };
+}
 
 const SPECTRUM_ROWS: SpectrumId[] = ['music', 'motor', 'grind', 'air', 'fan', 'rumble', 'quiet'];
 
@@ -48,9 +61,36 @@ export default function MethodPage() {
     sourceMap.get(key)!.items.push(it.name);
   }
   const sources = Array.from(sourceMap.values());
+  const splits = getSurfaceSplit(categories);
+  const qgap = getQuestionNoiseGap(categories);
+  const sens = getSensitivity(categories);
+  const base = getSiteUrl();
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${base}/method#page`,
+        url: `${base}/method`,
+        name: '계산 방법과 출처 — 옆집 벽 너머',
+        description:
+          'GenRank.com API v2 데이터, 공동주택 야간 소음 기준 40 dB(A), 질량법칙 벽 통과 모델, 50개 항목의 소음원 dB 근거와 가정, 오차 민감도, 질문 분석, 한계와 출처.',
+        inLanguage: 'ko-KR',
+        isPartOf: { '@id': `${base}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: base },
+          { '@type': 'ListItem', position: 2, name: '계산 방법', item: `${base}/method` },
+        ],
+      },
+    ],
+  };
 
   return (
     <main className="item-page method-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="crumbs" aria-label="위치">
         <Link href="/">홈</Link>
         <span aria-hidden="true">/</span>
@@ -219,6 +259,46 @@ export default function MethodPage() {
         <p className="spec-foot">
           AI 표면 6곳: {categories[0].surfaces.map((s) => `${s.name}(${s.weight}%)`).join(' · ')} — 가중 합으로 GenRank 점수가 정해집니다.
         </p>
+
+        <h3 className="item-h3">같은 주, AI 표면 6곳의 최다 언급 제품이 갈렸다 — 그리고 수집 상위 질문 {qgap.total}개 중 소음 관련 키워드 {qgap.noise}개</h3>
+        <p className="item-p">
+          이번 주 5개 카테고리 각각의 상위 10개 중 <b>표면별 언급 수가 가장 많은 제품</b>을 비교하면, 카테고리마다{' '}
+          {splits.map((s) => `${s.shortName} ${s.distinctTops}가지`).join(' · ')}로 1순위가 갈렸습니다.
+        </p>
+        <div className="table-wrap">
+          <table className="matrix-table">
+            <caption>AI 표면별 최다 언급 제품(4주 합산 · 공동 1위 포함) · {meta.weekLabel} ({meta.weekStart} 측정)</caption>
+            <thead>
+              <tr>
+                <th scope="col">카테고리</th>
+                <th scope="col">AI 표면 → 최다 언급 제품 (언급 수)</th>
+                <th scope="col">서로 다른 제품(공동 1위 포함)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {splits.map((s) => (
+                <tr key={s.id}>
+                  <th scope="row">{s.shortName}</th>
+                  <td>
+                    {s.leaders.map((l) => (
+                      <span key={l.surface} className="split-cell">
+                        <b>{l.surface}</b> — {l.items.map((it) => `${it.name}(${it.mentions})`).join(', ') || '—'}
+                      </span>
+                    ))}
+                  </td>
+                  <td>
+                    <b>{s.distinctTops}</b>가지 / {s.surfaceCount}곳
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="spec-foot">
+          GenRank.com이 실제 AI 답변에서 모은 카테고리별 상위 질문 {qgap.total}개(질문 풀 {qgap.categoryQuestions}개) 중 ‘소음·조용·데시벨·dB·방음’ 키워드를 언급한 질문은{' '}
+          <b>{qgap.noise}개</b>입니다. 이는 수집한 상위 질문 기준이며 모든 사용자 질문을 대표하지는 않습니다. AI 순위는 “얼마나 추천받았나”이고, “밤 11시 내 벽 너머로 몇 dB”는 이 질문들에도 답변에도 없습니다 — 이 앱이 GenRank.com
+          데이터 위에 붙이는 이유입니다.
+        </p>
       </section>
 
       <section className="item-panel" aria-labelledby="m-law">
@@ -373,6 +453,11 @@ export default function MethodPage() {
           50개 제품의 소음원 dB는 <b>제조사 공식 {basisCount.official}개</b>, <b>제3자 측정 {basisCount.thirdparty}개</b>, <b>추정 {basisCount.estimate}개</b>입니다. 각 숫자 옆에 한 줄
           근거(모드·거리·대표 모델)를 붙였습니다.
         </p>
+        <p className="item-p">
+          <b>오차 민감도</b> — 추정 {sens.estimateTotal}개 제품의 소음원 dB에 일괄 −{sens.deltaDb} dB를 적용해 다시 계산해도, 석고보드 10 cm 기준 상위{' '}
+          {sens.over}개 중 <b>{sens.overWithMargins}개</b>가 여전히 야간 기준 {NIGHT_AIR_LEQ_DB} dB(A)를 넘습니다(추정 항목만: {sens.estimateOver}개 →{' '}
+          {sens.estimateOverWithMargins}개). “추정치라 결론이 흔들린다”는 우려를 숫자로 밝혀 두기 위해, 추정 항목만 값을 낮춰 본 값을 함께 적습니다.
+        </p>
         <ul className="law-notes-list">
           <li>
             <b>0 dB 미만 표기</b>: 위닉스 수면모드 25 dB처럼 벽을 통과하면 계산 하한 아래가 되는 값은 “0.0 dB”가 아니라 “0 dB 미만”으로 씁니다.
@@ -500,10 +585,60 @@ export default function MethodPage() {
           <code>.github/workflows/refresh-genrank.yml</code>이 매주 월요일 09:00 KST에 실행해 바뀐 게 있으면 PR을 엽니다(저장소 secret <code>GENRANK_API_KEY</code> 필요 · 키는
           코드·로그에 남지 않음). 스펙 표에 없는 신제품이 10위 안에 들어오면 유형별 기본 추정값으로 자동 표시됩니다.
         </p>
+        <ul className="law-notes-list">
+          <li>
+            <b>자동 수집 일정과 반영</b>: <code>cron: &apos;0 0 * * 1&apos;</code> = 매주 월요일 00:00 UTC = <b>09:00 KST</b>. 회차가 새로 시작되는 일요일(week_start) 다음 날에
+            지난주 회차를 마감한 최신 랭킹을 받습니다. 워크플로는 바뀐 스냅샷을 <b>PR로 열고</b>, 단위 테스트(구조·계산 규칙)를 통과하면 사람이 검토 후 병합해 공개 반영합니다 — 수집과 공개 반영은 이렇게 분리됩니다. 수동 실행(workflow_dispatch)으로
+            대상 주를 지정할 수 있습니다.
+          </li>
+          <li>
+            <b>워크플로 파일</b>:{' '}
+            <a
+              href="https://github.com/2997-maker/beyond-the-wall/blob/main/.github/workflows/refresh-genrank.yml"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              .github/workflows/refresh-genrank.yml ↗
+            </a>
+          </li>
+          <li>
+            <b>실패·지연 시</b>: 갱신이 실패하거나 늦어져도 사이트는 마지막 스냅샷({meta.weekStart} 측정 · {meta.weekLabel})으로 계속 동작합니다. 화면 하단의 ‘저장 데이터 상태’는 <b>저장된 스냅샷
+            상태</b>(정상·느림·확인 실패)를 알려 주는 것이며 GenRank.com API의 실시간 상태가 아닙니다. 실패하면 스냅샷 숫자로 표시 중임을 명시합니다.
+          </li>
+        </ul>
         <p className="item-p">
           이번 스냅샷: {meta.weekLabel} · {meta.weekStart} 측정 · 방법론 {meta.methodologyVersion} · 생성 {meta.generatedAt ?? '-'} · 50개 제품 ·{' '}
           <Link href="/items">전체 제품 보기</Link>
         </p>
+      </section>
+
+      <section className="item-panel" aria-labelledby="m-next">
+        <h2 id="m-next">8. 결과를 본 다음 행동 · 상태 처리</h2>
+        <ul className="law-notes-list">
+          <li>
+            <b>결과 → 대안 비교</b>: 계측기 결과 아래 ‘지금 선택 vs 40 dB 이하 대안 비교’가 같은 벽 기준 통과 제품(같은 카테고리 우선, 없으면 다른 카테고리)을 보여 줍니다.{' '}
+            <Link href="/compare">/compare</Link>에서 나란히 비교합니다.
+          </li>
+          <li>
+            <b>공식 스펙·가격 검색</b>: 제품마다 네이버 검색 · 다나와 검색 링크로 이어집니다.
+          </li>
+          <li>
+            <b>비교함</b>: 최대 3개 제품을 <code>localStorage</code>(<code>btw.compare.v1</code>)에 담아 같은 벽 기준으로 나란히 비교합니다.
+          </li>
+          <li>
+            <b>빈 결과</b>: ‘40 dB 이하만 보기’에서 해당 벽에 통과 제품이 없으면 안내와 함께 ‘벽 바꾸기’·‘전체 50개 중 통과 대안 보기’를 제공합니다.
+          </li>
+          <li>
+            <b>느린 응답 · 연결 실패</b>: 데이터 연결 상태가 1.8초 넘게 확인 중이면 “응답이 느립니다”, 실패하면 “연결 실패 — 마지막 스냅샷 값으로 표시 중”과 ‘다시 확인’ 버튼을 띄웁니다.
+            숫자는 스냅샷으로 즉시 렌더되므로 연결 오류로 화면이 비지 않습니다.
+          </li>
+          <li>
+            <b>마이크 권한 거부 · 미지원 브라우저 · 무응답</b>: 첫 화면이 벽 프리셋 3종으로 바로 열려 막다른 화면이 없습니다.
+          </li>
+          <li>
+            <b>소리 재생 실패</b>: Web Audio를 열지 못하면 “이 브라우저에서는 소리를 재생할 수 없습니다”를 띄우고 dB 값으로 계속합니다.
+          </li>
+        </ul>
       </section>
 
       <p className="item-p">

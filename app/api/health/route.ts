@@ -15,6 +15,10 @@ export function GET() {
       categories: getCategories().length,
       items: getAllItems().length,
       generatedAt: snapshot.meta.generatedAt,
+      fetchedAt: snapshot.meta.fetchedAt,
+      source: snapshot.meta.source,
+      schedule: 'weekly-mon-09:00-KST',
+      note: '저장된 스냅샷 상태 (GenRank API 실시간 상태 아님 · 주간 수집 스크립트 전용)',
     },
     { headers: { 'Cache-Control': 'no-store' } },
   );

@@ -48,10 +48,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const item = getItemBySlug(safeDecode(raw)) ?? getItemBySlug(raw);
   if (!item) return {};
   const cat = getCategories().find((c) => c.id === item.categoryId)!;
+  const meta = getSnapshot().meta;
   const db = throughDbFor(item, 'gypsum', 10);
   const verdict = verdictOf(db);
   const title = `${item.name} — AI ${item.rank}위, 밤 11시 벽 너머 ${db.toFixed(1)} dB(A)`;
-  const description = `GenRank 2026-W52 ${cat.name} AI ${item.rank}위 ${item.name}. AI 6곳 중 ${item.mentions}/${item.trials}회 언급, 점수 ${item.score.toFixed(1)}. ${item.spec.kind}, 소음원 ${item.spec.sourceDb} dB(${BASIS_LABEL[item.spec.basis]}). 구축 원룸 석고보드 10 cm 벽 너머 ${db.toFixed(1)} dB(A) — ${verdict.label}.`;
+  const description = `GenRank ${meta.weekLabel}(${meta.weekStart} 측정) ${cat.name} AI ${item.rank}위 ${item.name}. AI 6곳 중 ${item.mentions}/${item.trials}회 언급, 점수 ${item.score.toFixed(1)}. ${item.spec.kind}, 소음원 ${item.spec.sourceDb} dB(${BASIS_LABEL[item.spec.basis]}). 구축 원룸 석고보드 10 cm 벽 너머 ${db.toFixed(1)} dB(A) — ${verdict.label}.`;
   const canonical = `/item/${encodeURIComponent(item.slug)}`;
   const og = `/api/og?item=${encodeURIComponent(item.slug)}`;
   return {
@@ -90,7 +91,7 @@ export default async function ItemPage({ params }: PageProps) {
         '@type': 'Product',
         name: item.name,
         category: cat.name,
-        description: `${item.spec.kind}. GenRank 2026-W52 ${cat.name} AI ${item.rank}위. ${item.spec.specLine}`,
+        description: `${item.spec.kind}. GenRank ${meta.weekLabel}(${meta.weekStart} 측정) ${cat.name} AI ${item.rank}위. ${item.spec.specLine}`,
         isBasedOn: { '@type': 'Dataset', name: 'GenRank.com', url: genrankEntityUrl(item.entityId) },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW', availability: 'https://schema.org/InStock' },
         additionalProperty: [

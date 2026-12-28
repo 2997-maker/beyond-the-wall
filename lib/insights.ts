@@ -1,6 +1,7 @@
 import { NIGHT_AIR_LEQ_DB, WALLS, throughWallDb, formatDb } from './acoustics';
 import { getCategories, nightOrder, throughDbFor } from './data';
 import type { CategoryView, ItemView } from './types';
+import { estimateSensitivity, type EstimateSensitivity } from './alternatives';
 
 /**
  * 홈에 올리는 "우리 서비스가 아니면 알 수 없는 사실" — 모두 스냅샷 실측에서 계산한다.
@@ -167,3 +168,72 @@ export function topKeptCount(categories: CategoryView[] = getCategories()): numb
 export function throughDb(item: ItemView, wallId: 'gypsum' | 'alc' | 'rc', cm: number): number {
   return throughWallDb(item.spec.sourceDb, item.spec.spectrum, WALLS[wallId], cm);
 }
+
+/** GenRank.com 질문 중 "소음"을 묻는 질문이 몇 개인가 — AI에게 소음은 아예 묻지 않는다 */
+export interface QuestionNoiseGap {
+  total: number;
+  noise: number;
+  /** 카테고리별 상위 질문 수(질문 풀 전체 크기) */
+  categoryQuestions: number;
+}
+
+export function getQuestionNoiseGap(categories: CategoryView[] = getCategories()): QuestionNoiseGap {
+  const all = categories.flatMap((c) => c.topQuestions);
+  const noise = all.filter((q) => /소음|조용|데시벨|dB|시끄럽|방음/i.test(q.text)).length;
+  return {
+    total: all.length,
+    noise,
+    categoryQuestions: categories.reduce((s, c) => s + c.questions, 0),
+  };
+}
+
+/** AI 표면 6곳이 각자 가장 많이 부른 제품 — 카테고리마다 의견이 얼마나 갈리는가 */
+export interface SurfaceLeader {
+  surface: string;
+  weight: number;
+  items: { name: string; slug: string; mentions: number }[];
+}
+
+export interface SurfaceSplitRow {
+  id: string;
+  shortName: string;
+  distinctTops: number;
+  surfaceCount: number;
+  leaders: SurfaceLeader[];
+}
+
+export function getSurfaceSplit(categories: CategoryView[] = getCategories()): SurfaceSplitRow[] {
+  return categories.map((c) => {
+    const leaders: SurfaceLeader[] = c.surfaces.map((s) => {
+      let max = 0;
+      for (const it of c.items) {
+        const cell = it.cells.find((x) => x.model_id === s.modelId);
+        const m = cell?.mentions ?? 0;
+        if (m > max) max = m;
+      }
+      const tops = c.items
+        .map((it) => ({ it, m: it.cells.find((x) => x.model_id === s.modelId)?.mentions ?? 0 }))
+        .filter((x) => x.m > 0 && x.m === max)
+        .map((x) => ({ name: x.it.name, slug: x.it.slug, mentions: x.m }));
+      return { surface: s.name, weight: s.weight, items: tops };
+    });
+    const distinct = new Set<string>();
+    for (const l of leaders) for (const it of l.items) distinct.add(it.slug);
+    return { id: c.id, shortName: c.shortName, distinctTops: distinct.size, surfaceCount: c.surfaces.length, leaders };
+  });
+}
+
+/** 표본별 1순위 제품 수의 최댓값 (예: 커피머신 6개) */
+export function maxSurfaceSplit(categories: CategoryView[] = getCategories()): SurfaceSplitRow | null {
+  let best: SurfaceSplitRow | null = null;
+  for (const r of getSurfaceSplit(categories)) {
+    if (!best || r.distinctTops > best.distinctTops) best = r;
+  }
+  return best;
+}
+
+/** 추정 제품에 −3 dB를 일괄 적용해도 결론이 유지되는지 (기준 벽 석고 10 cm) */
+export function getSensitivity(categories: CategoryView[] = getCategories()): EstimateSensitivity {
+  return estimateSensitivity(categories, 'gypsum', WALLS.gypsum.defaultCm, 3);
+}
+

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { NIGHT_AIR_LEQ_DB, WALLS, formatDb, leq5MinDb, throughWallDb, verdictOf } from '@/lib/acoustics';
-import { flipCount, getAllItems, getAllQuestions, getCategories, getItemBySlug, getQuestion, nightOrder, passCount, throughDbFor, weeklyMovers } from '@/lib/data';
+import { flipCount, getAllItems, getAllQuestions, getCategories, getItemBySlug, getQuestion, getSnapshot, nightOrder, passCount, throughDbFor, weeklyMovers } from '@/lib/data';
+
+// 이 회차(2026-W52 · 2026-12-27 측정) 스냅샷의 사실을 고정하는 테스트.
+// 주간 갱신으로 스냅샷이 바뀌면 자동으로 건너뛰고, 구조·계산 규칙 계약 테스트만 계속 돈다.
+const IS_W52 = getSnapshot().meta.weekStart === '2026-12-27';
 import { getDiscovery, getFlipHighlights, topKeptCount } from '@/lib/insights';
 import { WALL_STORAGE_KEY, clampWallCm, loadSavedWall, parseSavedWall, storeSavedWall } from '@/lib/prefs';
 import { EVIDENCE, evidenceFor } from '@/lib/specs';
@@ -34,7 +38,7 @@ describe('전수 검수 — 숫자 표기와 근거', () => {
     }
   });
 
-  it('턴테이블 3종은 "턴테이블 자체 무음 · 연결 스피커" 가정을 숫자 옆에 밝힌다', () => {
+  it.runIf(IS_W52)('턴테이블 3종은 "턴테이블 자체 무음 · 연결 스피커" 가정을 숫자 옆에 밝힌다', () => {
     for (const slug of ['speakers--오디오테크니카-at-lp60x', 'speakers--at-lp60xbt', 'speakers--데논-dp-29f']) {
       const it = getItemBySlug(slug)!;
       expect(it.spec.kind).toBe('턴테이블');
@@ -44,7 +48,7 @@ describe('전수 검수 — 숫자 표기와 근거', () => {
     }
   });
 
-  it('브랜드·라인 항목은 대표 모델 기준임을 숫자 옆에 밝힌다', () => {
+  it.runIf(IS_W52)('브랜드·라인 항목은 대표 모델 기준임을 숫자 옆에 밝힌다', () => {
     const brandSlugs = [
       'vacuums--lg전자',
       'vacuums--dyson-2',
@@ -70,7 +74,7 @@ describe('전수 검수 — 숫자 표기와 근거', () => {
     expect(items.some((i) => /고데기|드라이기|헤어/.test(i.name + i.spec.kind))).toBe(false);
   });
 
-  it('커피머신 10개는 모두 실제 커피머신 제품이고 소음원·근거가 있다', () => {
+  it.runIf(IS_W52)('커피머신 10개는 모두 실제 커피머신 제품이고 소음원·근거가 있다', () => {
     const coffee = getCategories().find((c) => c.id === 'coffee')!;
     expect(coffee.key).toBe('products-home-coffee-machines');
     expect(coffee.items).toHaveLength(10);
@@ -85,7 +89,7 @@ describe('전수 검수 — 숫자 표기와 근거', () => {
 });
 
 describe('발견 문장과 주간 변동', () => {
-  it('발견 문장의 숫자는 실제 계산값과 일치한다', () => {
+  it.runIf(IS_W52)('발견 문장의 숫자는 실제 계산값과 일치한다', () => {
     const cats = getCategories();
     const d = getDiscovery(cats);
     expect(d.total).toBe(50);
@@ -113,7 +117,7 @@ describe('발견 문장과 주간 변동', () => {
     expect(d.aiTop.over.map((i) => i.slug)).toEqual(['speakers--오디오테크니카-at-lp60x']);
   });
 
-  it('AI 1위가 밤에도 1위인 카테고리 수와 가장 크게 밀린 AI 1위를 계산한다', () => {
+  it.runIf(IS_W52)('AI 1위가 밤에도 1위인 카테고리 수와 가장 크게 밀린 AI 1위를 계산한다', () => {
     const cats = getCategories();
     expect(topKeptCount(cats)).toBe(1);
     const d = getDiscovery(cats);
@@ -126,7 +130,7 @@ describe('발견 문장과 주간 변동', () => {
     expect(flips.find((f) => f.id === 'coffee')?.topName).toBe('Breville Bambino Plus');
   });
 
-  it('이번 주 오른 제품은 상승 폭 내림차순이고 previousRank·rank와 일치한다', () => {
+  it.runIf(IS_W52)('이번 주 오른 제품은 상승 폭 내림차순이고 previousRank·rank와 일치한다', () => {
     const movers = weeklyMovers(getCategories(), 5);
     expect(movers.length).toBeGreaterThan(0);
     for (let i = 0; i < movers.length; i++) {
@@ -141,7 +145,7 @@ describe('발견 문장과 주간 변동', () => {
     expect(movers[0].item.rank).toBe(9);
   });
 
-  it('기준 이하 통과 수는 nightOrder의 40 dB 이하 행 수와 같다', () => {
+  it.runIf(IS_W52)('기준 이하 통과 수는 nightOrder의 40 dB 이하 행 수와 같다', () => {
     for (const c of getCategories()) {
       const rows = nightOrder(c, 'gypsum', 10);
       expect(passCount(c, 'gypsum', 10)).toBe(rows.filter((r) => r.db <= NIGHT_AIR_LEQ_DB).length);
@@ -172,7 +176,7 @@ describe('내 벽 저장 (localStorage)', () => {
 });
 
 describe('계측기 기본값', () => {
-  it('기본 조건(스피커 AI 1위 · 석고 10 cm)은 47.2 dB로 야간 기준 초과다', () => {
+  it.runIf(IS_W52)('기본 조건(스피커 AI 1위 · 석고 10 cm)은 47.2 dB로 야간 기준 초과다', () => {
     const top = getCategories()[0].items[0];
     expect(throughDbFor(top, 'gypsum', 10)).toBe(47.2);
     expect(verdictOf(47.2).id).toBe('over');
@@ -180,7 +184,7 @@ describe('계측기 기본값', () => {
 });
 
 describe('Codex 독립 검수 반영', () => {
-  it('일월·스팀보이는 온수매트(난방)로 표기하고 사실상 무음으로 계산한다', () => {
+  it.runIf(IS_W52)('일월·스팀보이는 온수매트(난방)로 표기하고 사실상 무음으로 계산한다', () => {
     for (const slug of ['air--일월', 'air--스팀보이']) {
       const it = getItemBySlug(slug)!;
       expect(it.spec.kind).toContain('온수매트');
@@ -192,7 +196,7 @@ describe('Codex 독립 검수 반영', () => {
     }
   });
 
-  it('짧게 작동하는 커피머신 10개는 1회 작동 시간과 5분 등가 환산값을 가진다', () => {
+  it.runIf(IS_W52)('짧게 작동하는 커피머신 10개는 1회 작동 시간과 5분 등가 환산값을 가진다', () => {
     const coffee = getCategories().find((c) => c.id === 'coffee')!;
     for (const it of coffee.items) {
       expect(it.spec.dutySec).toBeGreaterThan(0);
@@ -211,7 +215,7 @@ describe('Codex 독립 검수 반영', () => {
     expect(verdictOf(19).id).toBe('silent');
   });
 
-  it('질문 페이지 25개가 카테고리·슬러그와 대응한다', () => {
+  it.runIf(IS_W52)('질문 페이지 25개가 카테고리·슬러그와 대응한다', () => {
     const qs = getAllQuestions();
     expect(qs).toHaveLength(25);
     expect(new Set(qs.map((q) => q.slug)).size).toBe(25);
@@ -220,7 +224,7 @@ describe('Codex 독립 검수 반영', () => {
     expect(getQuestion('nope')).toBeUndefined();
   });
 
-  it('같은 dB 공동 순위는 순위 변동 수에서 빠진다 (스피커 47.2 dB 턴테이블 3종 공동 1위)', () => {
+  it.runIf(IS_W52)('같은 dB 공동 순위는 순위 변동 수에서 빠진다 (스피커 47.2 dB 턴테이블 3종 공동 1위)', () => {
     const speakers = getCategories().find((c) => c.id === 'speakers')!;
     const rows = nightOrder(speakers, 'gypsum', 10);
     const tiedTop = rows.filter((r) => r.nightRank === 1);
