@@ -57,7 +57,9 @@ jobs:
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: |
-          node scripts/fetch-genrank.mjs ${{ inputs.week != '' && format('--week {0}', inputs.week) || '' }} | tee refresh.log
+          WEEK_ARG=""
+          if [ -n "${{ github.event.inputs.week }}" ]; then WEEK_ARG="--week ${{ github.event.inputs.week }}"; fi
+          node scripts/fetch-genrank.mjs $WEEK_ARG | tee refresh.log
           {
             echo '### GenRank 주간 스냅샷 갱신'
             echo ''

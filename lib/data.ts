@@ -99,9 +99,12 @@ export interface LabState {
   cm: number;
 }
 
+const firstCategory = getCategories()[0];
+
+/** 첫 화면 기본 상태 — 첫 카테고리(스피커)의 AI 1위, 구축 원룸 석고보드 기본 두께 */
 export const DEFAULT_STATE: LabState = {
-  categoryId: 'speakers',
-  itemSlug: 'speakers--오디오테크니카-at-lp60x',
+  categoryId: firstCategory.id,
+  itemSlug: firstCategory.items[0].slug,
   wallId: 'gypsum',
   cm: WALLS.gypsum.defaultCm,
 };

@@ -30,7 +30,6 @@ describe('acoustics — 벽 통과 모델', () => {
     const w = WALLS.rc;
     const a = bandTlDb(w, 20, 250);
     const b = bandTlDb(w, 20, 500);
-    // 500 Hz에서 68 dB 상한에 걸리지 않는 구간
     expect(a).toBeLessThan(60);
     expect(b - a).toBeCloseTo(6.02, 1);
   });
@@ -67,6 +66,17 @@ describe('acoustics — 벽 통과 모델', () => {
     expect(bandTlDb(w, w.defaultCm, 125)).toBeLessThan(bandTlDb(w, w.defaultCm, 4000));
     const levels = throughBandLevels(78, 'music', w, w.defaultCm);
     expect(levels[1]).toBeGreaterThan(levels[6]);
+  });
+
+  it('대표 조건의 황금값 — 스피커 78 dB / 석고 10 cm = 53.2 dB, 턴테이블 72 dB = 47.2 dB', () => {
+    expect(throughWallDb(72, 'music', WALLS.gypsum, 10)).toBe(47.2);
+    expect(throughWallDb(78, 'music', WALLS.gypsum, 10)).toBe(53.2);
+    expect(throughWallDb(82, 'music', WALLS.gypsum, 10)).toBe(57.2);
+    expect(throughWallDb(64, 'motor', WALLS.gypsum, 10)).toBe(36.1);
+    expect(throughWallDb(57, 'rumble', WALLS.gypsum, 10)).toBe(37.0);
+    expect(throughWallDb(57, 'rumble', WALLS.rc, 20)).toBe(5.1);
+    expect(throughWallDb(75, 'motor', WALLS.alc, 12)).toBe(32.8);
+    expect(throughWallDb(25, 'fan', WALLS.gypsum, 10)).toBe(0);
   });
 
   it('야간 기준 40 dB(A) 경계 판정이 정확하다', () => {

@@ -203,10 +203,25 @@ async function main() {
     categories,
   };
 
-  fs.mkdirSync(path.dirname(args.out), { recursive: true });
-  fs.writeFileSync(args.out, JSON.stringify(snapshot, null, 1) + '\n', 'utf8');
+  // 응답 생성 시각(generatedAt)만 달라진 경우 파일을 그대로 둬 불필요한 PR을 막는다
+  let toWrite = snapshot;
+  let changed = true;
+  try {
+    const prev = JSON.parse(fs.readFileSync(args.out, 'utf8'));
+    if (prev?.meta?.weekStart === snapshot.meta.weekStart && JSON.stringify(prev.categories) === JSON.stringify(snapshot.categories)) {
+      toWrite = prev;
+      changed = false;
+    }
+  } catch {
+    /* 기존 파일 없음 */
+  }
+
+  if (changed) {
+    fs.mkdirSync(path.dirname(args.out), { recursive: true });
+    fs.writeFileSync(args.out, JSON.stringify(toWrite, null, 1) + '\n', 'utf8');
+  }
   const totalItems = categories.reduce((s, c) => s + c.items.length, 0);
-  console.log(`저장: ${path.relative(process.cwd(), args.out)} — ${snapshot.meta.weekLabel} (${weekStart}), ${categories.length}개 카테고리, ${totalItems}개 제품`);
+  console.log(`${changed ? '갱신' : '변경 없음'}: ${path.relative(process.cwd(), args.out)} — ${snapshot.meta.weekLabel} (${weekStart}), ${categories.length}개 카테고리, ${totalItems}개 제품`);
 }
 
 main().catch((err) => {

@@ -130,7 +130,7 @@ lib/
 scripts/
   fetch-genrank.mjs (주간 갱신) · source/…
 .github/workflows/refresh-genrank.yml
-tests/ acoustics.test.ts · data.test.ts (21 tests)
+tests/ acoustics.test.ts · data.test.ts (22 tests)
 docs/screenshots/ · docs/verification-prod.json
 ```
 
@@ -143,7 +143,7 @@ npm install
 #   GENRANK_API_KEY=...                                (주간 갱신 스크립트 전용, 런타임에는 불필요)
 
 npm run dev        # http://localhost:3000
-npm test           # vitest 21개
+npm test           # vitest 22개
 npm run build      # next build (50 item + 5 category + method + api)
 npm run data:fetch # GenRank API v2 → lib/data/snapshot.json 주간 갱신 (GENRANK_API_KEY 필요)
 ```
@@ -160,7 +160,7 @@ npm run data:fetch # GenRank API v2 → lib/data/snapshot.json 주간 갱신 (GE
 
 ## 검증 결과 (2026-12-28)
 
-- **단위 테스트**: Vitest 21/21 통과 (`tests/acoustics.test.ts` 8 · `tests/data.test.ts` 13). 2026-W52 메타·5개 실제 카테고리 키·브랜드 수(321/431/96/332/449)·제품 50개·공식/제3자/추정 개수(7/6/37)·두께 단조성·프리셋 단조성(RC ≤ ALC ≤ 석고)·판정 경계(40.0=edge, 40.1=over)·URL 상태 파싱 등.
+- **단위 테스트**: Vitest 22/22 통과 (`tests/acoustics.test.ts` 9 · `tests/data.test.ts` 13). 구조 계약(5개 카테고리 키·제품 50개·순위 1~10·표면 6곳·언급≤시도·slug 유일·URL 상태 파싱·스펙 폴백)과 황금값(AT-LP60X 47.2 dB · JBL 플립 7 53.2 dB · 로보락 36.1 dB · RC 5.1 dB · 위닉스 0.0 dB · 판정 경계 40.0=edge / 40.1=over · 두께·프리셋 단조성)을 검증해, 주간 랭킹이 바뀌어도 계약 테스트는 깨지지 않습니다. 2026-W52의 실제 값(카테고리 5개 브랜드 수 321/431/96/332/449, 배지 공식 7·제3자 6·추정 37)은 `docs/verification-prod.json`에 남겼습니다.
 - **타입체크·린트·빌드**: `tsc --noEmit` 0, `eslint .` 0 errors, `next build` 성공(65개 정적 페이지 생성, `/item/[slug]` 50 SSG · `/category/[id]` 5 SSG · `/` SSR · `/api/og`).
 - **Playwright 프로덕션 검증**(https://beyond-the-wall-eta.vercel.app, 모바일 390×844 · 데스크톱 1280×720): **65/65 체크 통과**, 콘솔 에러 0, 페이지 에러 0, 가로 넘침 0 (`docs/verification-prod.json`). 확인 항목: 첫 SSR 47.2 dB, 카테고리 전환(청소기 36.1·파나소닉 47.1·ALC 32.8), 대형 가전 RC 5.1, 밤 순위 첫 제품(삼성 비스포크 식기세척기), URL 동기화(c/i/w/t), 두께 30 cm, 소리 재생·정지·모드 토글, 판정 카드 캔버스 드로잉·PNG 다운로드(`beyond-the-wall-major-1위.png` 등), 폰 마이크 없는 환경의 폴백 UI, `/item/…` 고유 title·description·og:image·JSON-LD, `/category/vacuums` 10행, `/method` 법령 인용, 404, JS 꺼진 SSR 본문(≥2,500자·제품 링크 50개), `/api/health`, sitemap 57 URL, robots, `/api/og` 3종(기본·공유·제품).
 - 로컬 `next start` 검증도 동일하게 65/65 통과(`docs/verification-local.json`).

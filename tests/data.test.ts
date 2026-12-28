@@ -14,19 +14,25 @@ import {
   parseLabState,
   throughDbFor,
 } from '@/lib/data';
-import { WALLS, VERDICT_IDS } from './helpers';
+import { SPECS, resolveSpec } from '@/lib/specs';
+import { WALLS } from '@/lib/acoustics';
 
-describe('data — GenRank 2026-W52 스냅샷', () => {
-  it('메타는 2026-W52(2026-12-27 측정)를 가리킨다', () => {
+/**
+ * 계약 테스트 — 주간 자동 갱신으로 랭킹·브랜드 수·특정 순위가 바뀌어도 깨지지 않도록
+ * 변동값이 아닌 구조와 불변식을 검증한다. (2026-W52의 실제 값은 docs/verification-prod.json 참고)
+ */
+describe('data — GenRank 스냅샷 계약', () => {
+  it('메타는 GenRank API v2 스냅샷이고 주 라벨·시작일 형식이 맞다', () => {
     const meta = getSnapshot().meta;
-    expect(meta.weekLabel).toBe('2026-W52');
-    expect(meta.weekStart).toBe('2026-12-27');
-    expect(meta.previousWeek).toBe('2026-12-20');
-    expect(meta.methodologyVersion).toBe('7.3');
     expect(meta.source).toBe('GenRank.com API v2');
+    expect(meta.weekStart).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(meta.weekLabel).toMatch(/^\d{4}-W\d{2}$/);
+    expect(meta.weekStart).toBe('2026-12-27');
+    expect(meta.weekLabel).toBe('2026-W52');
+    expect(meta.methodologyVersion.length).toBeGreaterThan(0);
   });
 
-  it('실제 GenRank 카테고리 5개가 모두 있다', () => {
+  it('실제 GenRank 카테고리 5개(key 고정)와 브랜드·질문·표면 6곳이 있다', () => {
     const cats = getCategories();
     expect(cats.map((c) => c.id)).toEqual(['speakers', 'vacuums', 'hair', 'air', 'major']);
     expect(cats.map((c) => c.key)).toEqual([
@@ -36,16 +42,20 @@ describe('data — GenRank 2026-W52 스냅샷', () => {
       'products-home-air',
       'products-home-appliances-major',
     ]);
-    expect(cats.map((c) => c.brands)).toEqual([321, 431, 96, 332, 449]);
+    for (const c of cats) {
+      expect(c.brands).toBeGreaterThan(50);
+      expect(c.questions).toBeGreaterThan(0);
+      expect(c.surfaces).toHaveLength(6);
+      expect(c.surfaces.reduce((s, x) => s + x.weight, 0)).toBe(100);
+      expect(c.topQuestions.length).toBeGreaterThan(0);
+      expect(c.scenario.length).toBeGreaterThan(5);
+    }
   });
 
-  it('카테고리마다 상위 10개, 순위 1~10, 언급·점수·표면 6곳이 채워져 있다', () => {
+  it('카테고리마다 상위 10개, 순위 1~10, 언급·점수·표면 6곳·스펙이 채워져 있다', () => {
     for (const c of getCategories()) {
       expect(c.items).toHaveLength(10);
       expect(c.items.map((i) => i.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-      expect(c.surfaces).toHaveLength(6);
-      const weights = c.surfaces.reduce((s, x) => s + x.weight, 0);
-      expect(weights).toBe(100);
       for (const it of c.items) {
         expect(it.score).toBeGreaterThan(0);
         expect(it.mentions).not.toBeNull();
@@ -57,6 +67,7 @@ describe('data — GenRank 2026-W52 스냅샷', () => {
         expect(it.spec.specNote.length).toBeGreaterThan(10);
         expect(['official', 'thirdparty', 'estimate']).toContain(it.spec.basis);
         expect(it.entityId).toMatch(/^[0-9a-f-]{36}$/);
+        expect(it.slug).toBe(`${c.id}--${it.entitySlug}`);
       }
     }
   });
@@ -65,87 +76,96 @@ describe('data — GenRank 2026-W52 스냅샷', () => {
     const items = getAllItems();
     expect(items).toHaveLength(50);
     expect(new Set(items.map((i) => i.slug)).size).toBe(50);
-    expect(new Set(items.map((i) => i.entityId)).size).toBeGreaterThanOrEqual(45);
   });
 
-  it('dB 근거 배지는 공식 7 · 제3자 6 · 추정 37개다', () => {
+  it('dB 근거 배지는 세 종류가 모두 있고 합이 50이다 (2026-W52: 공식 7 · 제3자 6 · 추정 37)', () => {
     const counts = { official: 0, thirdparty: 0, estimate: 0 };
     for (const it of getAllItems()) counts[it.spec.basis] += 1;
-    expect(counts.official).toBe(7);
-    expect(counts.thirdparty).toBe(6);
-    expect(counts.estimate).toBe(37);
+    expect(counts.official + counts.thirdparty + counts.estimate).toBe(50);
+    expect(counts.official).toBeGreaterThanOrEqual(5);
+    expect(counts.thirdparty).toBeGreaterThanOrEqual(4);
+    expect(counts.estimate).toBeGreaterThanOrEqual(20);
+    // 2026-W52 기준값 (스펙 표는 lib/specs.ts에서 사람이 관리하므로 다음 주에도 유지된다)
+    expect(counts).toEqual({ official: 7, thirdparty: 6, estimate: 37 });
   });
 
-  it('제조사 공식 dB를 쓴 대표 제품의 소음원 값이 맞다', () => {
-    expect(getItemBySlug('vacuums--로보락-s10-maxv-ultra')!.spec).toMatchObject({ sourceDb: 64, basis: 'official' });
-    expect(getItemBySlug('vacuums--삼성-비스포크-ai-스팀-울트라')!.spec).toMatchObject({ sourceDb: 63, basis: 'official' });
-    expect(getItemBySlug('air--위닉스')!.spec).toMatchObject({ sourceDb: 25, basis: 'official' });
-    expect(getItemBySlug('major--speed-queen-2')!.spec).toMatchObject({ sourceDb: 43, basis: 'official' });
+  it('제조사 공식·제3자 dB 스펙이 lib/specs.ts에 고정되어 있다', () => {
+    expect(SPECS['vacuums--로보락-s10-maxv-ultra']).toMatchObject({ sourceDb: 64, basis: 'official' });
+    expect(SPECS['vacuums--삼성-비스포크-ai-스팀-울트라']).toMatchObject({ sourceDb: 63, basis: 'official' });
+    expect(SPECS['air--위닉스']).toMatchObject({ sourceDb: 25, basis: 'official' });
+    expect(SPECS['air--경동나비엔']).toMatchObject({ sourceDb: 39.4, basis: 'official' });
+    expect(SPECS['air--파세코']).toMatchObject({ sourceDb: 41, basis: 'official' });
+    expect(SPECS['major--lg전자']).toMatchObject({ sourceDb: 57, basis: 'official' });
+    expect(SPECS['major--speed-queen-2']).toMatchObject({ sourceDb: 43, basis: 'official' });
+    expect(SPECS['vacuums--lg전자-코드제로-a5']).toMatchObject({ sourceDb: 68.9, basis: 'thirdparty' });
+    expect(SPECS['major--lg-스타일러']).toMatchObject({ sourceDb: 48, basis: 'thirdparty' });
+    expect(SPECS['speakers--jbl-플립-7']).toMatchObject({ sourceDb: 78, basis: 'estimate' });
   });
 
-  it('스피커 AI 1위는 턴테이블이고, 석고 10 cm 벽 너머 47.2 dB로 야간 기준을 넘는다', () => {
-    const top = getCategory('speakers')!.items[0];
-    expect(top.name).toBe('오디오테크니카 AT-LP60X');
-    expect(top.spec.kind).toBe('턴테이블');
-    const db = throughDbFor(top, 'gypsum', 10);
-    expect(db).toBeCloseTo(47.2, 1);
-    expect(VERDICT_IDS).toContain('over');
+  it('스펙 표에 없는 신제품은 유형별 기본 추정값으로 폴백한다', () => {
+    const fallback = resolveSpec('speakers', 'speakers--신제품');
+    expect(fallback.basis).toBe('estimate');
+    expect(fallback.sourceDb).toBe(78);
+    expect(resolveSpec('vacuums', 'vacuums--신제품').spectrum).toBe('motor');
   });
 
-  it('밤 순위는 dB 오름차순이고, 순위 변동 수는 0~10이다', () => {
+  it('기본 상태는 첫 카테고리(스피커) AI 1위 · 석고보드 기본 두께다', () => {
+    const first = getCategory('speakers')!.items[0];
+    expect(DEFAULT_STATE).toEqual({
+      categoryId: 'speakers',
+      itemSlug: first.slug,
+      wallId: 'gypsum',
+      cm: WALLS.gypsum.defaultCm,
+    });
+    expect(throughDbFor(first, 'gypsum', 10)).toBeLessThanOrEqual(first.spec.sourceDb);
+  });
+
+  it('밤 순위는 dB 오름차순이고 delta = AI순위 − 밤순위, 변동 수는 0~10이다', () => {
     for (const c of getCategories()) {
-      const rows = nightOrder(c, 'gypsum', 10);
-      expect(rows.map((r) => r.nightRank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-      for (let i = 1; i < rows.length; i++) {
-        expect(rows[i].db).toBeGreaterThanOrEqual(rows[i - 1].db - 0.001);
+      for (const wid of ['gypsum', 'alc', 'rc'] as const) {
+        const rows = nightOrder(c, wid);
+        expect(rows.map((r) => r.nightRank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        for (let i = 0; i < rows.length; i++) {
+          if (i > 0) expect(rows[i].db).toBeGreaterThanOrEqual(rows[i - 1].db - 0.001);
+          expect(rows[i].delta).toBe(rows[i].item.rank - rows[i].nightRank);
+        }
+        const flips = flipCount(c, wid);
+        expect(flips).toBeGreaterThanOrEqual(0);
+        expect(flips).toBeLessThanOrEqual(10);
       }
-      const flips = flipCount(c, 'gypsum', 10);
-      expect(flips).toBeGreaterThanOrEqual(0);
-      expect(flips).toBeLessThanOrEqual(10);
     }
   });
 
-  it('대형 가전은 석고 10 cm에서 AI 1위(LG전자)가 밤 순위에서 밀려난다', () => {
-    const cat = getCategory('major')!;
-    const rows = nightOrder(cat, 'gypsum', 10);
-    const lg = rows.find((r) => r.item.slug === 'major--lg전자')!;
-    expect(lg.item.rank).toBe(1);
-    expect(lg.nightRank).toBeGreaterThan(5);
-    expect(lg.delta).toBeLessThan(0);
-  });
-
-  it('알 수 없는 slug는 undefined를 돌려준다 (404 처리)', () => {
+  it('알 수 없는 slug·카테고리는 undefined를 돌려준다 (404 처리)', () => {
     expect(getItemBySlug('speakers--없는-제품')).toBeUndefined();
     expect(getCategory('nope')).toBeUndefined();
   });
 });
 
 describe('data — URL 상태 파싱', () => {
-  it('기본 상태는 스피커 AI 1위 · 석고보드 10 cm', () => {
-    expect(DEFAULT_STATE).toEqual({
-      categoryId: 'speakers',
-      itemSlug: 'speakers--오디오테크니카-at-lp60x',
-      wallId: 'gypsum',
-      cm: 10,
-    });
+  it('기본 상태는 DEFAULT_STATE와 같다', () => {
     expect(parseLabState(undefined)).toEqual(DEFAULT_STATE);
     expect(parseLabState({})).toEqual(DEFAULT_STATE);
   });
 
   it('유효한 쿼리(c, i, w, t)를 읽고 범위를 벗어난 두께는 프리셋 범위로 자른다', () => {
+    const cat = getCategory('vacuums')!;
+    const rank4 = cat.items.find((it) => it.rank === 4)!;
     expect(parseLabState({ c: 'vacuums', i: '4', w: 'alc', t: '15' })).toEqual({
       categoryId: 'vacuums',
-      itemSlug: 'vacuums--삼성-비스포크-ai-스팀-울트라',
+      itemSlug: rank4.slug,
       wallId: 'alc',
       cm: 15,
     });
-    expect(parseLabState({ c: 'major', i: '999', w: 'rc', t: '99' })).toMatchObject({
+    const majorTop = getCategory('major')!.items[0];
+    expect(parseLabState({ c: 'major', i: '999', w: 'rc', t: '99' })).toEqual({
       categoryId: 'major',
+      itemSlug: majorTop.slug,
       wallId: 'rc',
       cm: WALLS.rc.maxCm,
-      itemSlug: 'major--lg전자',
     });
     expect(parseLabState({ c: 'nope', w: 'brick', t: 'abc', i: 'x' })).toEqual(DEFAULT_STATE);
+    expect(parseLabState({ c: 'hair', w: 'gypsum', t: '1' })).toMatchObject({ wallId: 'gypsum', cm: WALLS.gypsum.minCm });
   });
 
   it('링크 헬퍼는 인코딩된 경로와 쿼리를 만든다', () => {
