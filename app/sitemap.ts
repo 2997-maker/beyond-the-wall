@@ -1,0 +1,22 @@
+import type { MetadataRoute } from 'next';
+import { getAllItems, getCategories, itemHref, categoryHref } from '@/lib/data';
+import { getSiteUrl } from '@/lib/site';
+
+export const dynamic = 'force-static';
+
+/** `/` + `/method` + 카테고리 5개 + 제품 50개 (`/item/[slug]`) */
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = getSiteUrl();
+  const lastModified = new Date('2026-12-28T00:00:00.000Z');
+  const entries: MetadataRoute.Sitemap = [
+    { url: `${base}/`, lastModified, changeFrequency: 'daily', priority: 1 },
+    { url: `${base}/method`, lastModified, changeFrequency: 'weekly', priority: 0.7 },
+  ];
+  for (const c of getCategories()) {
+    entries.push({ url: `${base}${categoryHref(c.id)}`, lastModified, changeFrequency: 'weekly', priority: 0.8 });
+  }
+  for (const it of getAllItems()) {
+    entries.push({ url: `${base}${itemHref(it.slug)}`, lastModified, changeFrequency: 'weekly', priority: 0.6 });
+  }
+  return entries;
+}

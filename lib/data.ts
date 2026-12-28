@@ -1,0 +1,135 @@
+import snapshotJson from './data/snapshot.json';
+import { resolveSpec } from './specs';
+import { WALLS, throughWallDb, type WallId } from './acoustics';
+import type { CategoryId, CategoryView, ItemView, Snapshot } from './types';
+
+const snapshot = snapshotJson as unknown as Snapshot;
+
+export const CATEGORY_IDS: CategoryId[] = snapshot.categories.map((c) => c.id);
+
+let cachedCategories: CategoryView[] | null = null;
+
+export function getSnapshot(): Snapshot {
+  return snapshot;
+}
+
+export function getCategories(): CategoryView[] {
+  if (!cachedCategories) {
+    cachedCategories = snapshot.categories.map((c) => ({
+      ...c,
+      items: c.items.map<ItemView>((it) => ({
+        ...it,
+        categoryId: c.id,
+        categoryName: c.name,
+        categoryShort: c.shortName,
+        weekStart: c.weekStart,
+        spec: resolveSpec(c.id, it.slug),
+      })),
+    }));
+  }
+  return cachedCategories;
+}
+
+export function getCategory(id: string): CategoryView | undefined {
+  return getCategories().find((c) => c.id === id);
+}
+
+export function getAllItems(): ItemView[] {
+  return getCategories().flatMap((c) => c.items);
+}
+
+export function getItemBySlug(slug: string): ItemView | undefined {
+  return getAllItems().find((it) => it.slug === slug);
+}
+
+export function itemHref(slug: string): string {
+  return `/item/${encodeURIComponent(slug)}`;
+}
+
+export function categoryHref(id: string): string {
+  return `/category/${id}`;
+}
+
+export function homeHref(params: { c?: string; i?: number; w?: string; t?: number }): string {
+  const q = new URLSearchParams();
+  if (params.c) q.set('c', params.c);
+  if (params.i) q.set('i', String(params.i));
+  if (params.w) q.set('w', params.w);
+  if (params.t) q.set('t', String(params.t));
+  const s = q.toString();
+  return s ? `/?${s}` : '/';
+}
+
+export function throughDbFor(item: ItemView, wallId: WallId, cm?: number): number {
+  const wall = WALLS[wallId];
+  return throughWallDb(item.spec.sourceDb, item.spec.spectrum, wall, cm ?? wall.defaultCm);
+}
+
+export interface NightRankRow {
+  item: ItemView;
+  db: number;
+  nightRank: number;
+  delta: number; // AI rank − night rank (양수면 밤 순위가 더 위)
+}
+
+/** 선택한 벽 조건에서 카테고리 10개를 벽 통과 dB 오름차순(조용한 순)으로 정렬 */
+export function nightOrder(category: CategoryView, wallId: WallId, cm?: number): NightRankRow[] {
+  const rows = category.items.map((item) => ({ item, db: throughDbFor(item, wallId, cm) }));
+  rows.sort((a, b) => a.db - b.db || a.item.rank - b.item.rank);
+  return rows.map((r, idx) => ({
+    ...r,
+    nightRank: idx + 1,
+    delta: r.item.rank - (idx + 1),
+  }));
+}
+
+export function nightRankOf(category: CategoryView, slug: string, wallId: WallId, cm?: number): NightRankRow | undefined {
+  return nightOrder(category, wallId, cm).find((r) => r.item.slug === slug);
+}
+
+/** AI 순위와 밤 순위가 달라진 제품 수 */
+export function flipCount(category: CategoryView, wallId: WallId, cm?: number): number {
+  return nightOrder(category, wallId, cm).filter((r) => r.delta !== 0).length;
+}
+
+export interface LabState {
+  categoryId: CategoryId;
+  itemSlug: string;
+  wallId: WallId;
+  cm: number;
+}
+
+export const DEFAULT_STATE: LabState = {
+  categoryId: 'speakers',
+  itemSlug: 'speakers--오디오테크니카-at-lp60x',
+  wallId: 'gypsum',
+  cm: WALLS.gypsum.defaultCm,
+};
+
+type RawSearchParams = Record<string, string | string[] | undefined> | undefined;
+
+function first(v: string | string[] | undefined): string | undefined {
+  return Array.isArray(v) ? v[0] : v;
+}
+
+/** URL 쿼리(c, i, w, t)를 검증해 초기 상태로 바꾼다. 잘못된 값은 기본값으로 폴백. */
+export function parseLabState(params: RawSearchParams): LabState {
+  const cRaw = first(params?.c);
+  const wRaw = first(params?.w);
+  const tRaw = first(params?.t);
+  const iRaw = first(params?.i);
+
+  const category = (cRaw && getCategory(cRaw)) || getCategory(DEFAULT_STATE.categoryId)!;
+  const wallId: WallId = wRaw === 'gypsum' || wRaw === 'alc' || wRaw === 'rc' ? wRaw : DEFAULT_STATE.wallId;
+  const wall = WALLS[wallId];
+
+  let cm = wall.defaultCm;
+  const parsedT = tRaw !== undefined ? Number(tRaw) : NaN;
+  if (Number.isFinite(parsedT)) cm = Math.min(wall.maxCm, Math.max(wall.minCm, Math.round(parsedT)));
+
+  const rankWanted = iRaw !== undefined ? Number(iRaw) : NaN;
+  const byRank = Number.isFinite(rankWanted) ? category.items.find((it) => it.rank === Math.round(rankWanted)) : undefined;
+  const itemSlug = byRank?.slug ?? category.items[0].slug;
+
+  return { categoryId: category.id, itemSlug, wallId, cm };
+}

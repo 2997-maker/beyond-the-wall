@@ -1,0 +1,2488 @@
+{
+ "meta": {
+  "source": "GenRank.com API v2",
+  "weekStart": "2026-12-27",
+  "weekLabel": "2026-W52",
+  "previousWeek": "2026-12-20",
+  "methodologyVersion": "7.3",
+  "generatedAt": "2026-12-28T00:55:24.219Z",
+  "fetchedAt": "2026-12-28"
+ },
+ "categories": [
+  {
+   "id": "speakers",
+   "key": "products-electronics-speakers",
+   "name": "스피커 및 홈오디오",
+   "shortName": "스피커",
+   "nameEn": "Speakers & Home Audio",
+   "description": "턴테이블·포터블 스피커·사운드바·액티브 스피커. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.",
+   "scenario": "밤 11시, 옆집에서 음악을 일반 볼륨으로 듣는다고 가정",
+   "level": 3,
+   "questions": 5,
+   "brands": 321,
+   "weekStart": "2026-12-27",
+   "previousWeek": "2026-12-20",
+   "surfaces": [
+    {
+     "modelId": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "role": "scored",
+     "weight": 25
+    },
+    {
+     "modelId": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "role": "scored",
+     "weight": 23
+    },
+    {
+     "modelId": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "role": "scored",
+     "weight": 19
+    },
+    {
+     "modelId": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "role": "scored",
+     "weight": 16
+    },
+    {
+     "modelId": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "role": "scored",
+     "weight": 9
+    },
+    {
+     "modelId": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "role": "scored",
+     "weight": 8
+    }
+   ],
+   "window": {
+    "from_week": "2026-12-06",
+    "to_week": "2026-12-27"
+   },
+   "topQuestions": [
+    "휴대용 블루투스 스피커 추천해 줘",
+    "가격 대비 음질이 좋은 스피커는?",
+    "홈시어터용으로 좋은 사운드바는?",
+    "가장 좋은 홈오디오 스피커는?",
+    "입문용 턴테이블 추천해 줘"
+   ],
+   "items": [
+    {
+     "slug": "speakers--오디오테크니카-at-lp60x",
+     "entityId": "300dc980-40cb-46bf-997c-c19af8fe48f9",
+     "entitySlug": "오디오테크니카-at-lp60x",
+     "name": "오디오테크니카 AT-LP60X",
+     "rank": 1,
+     "score": 82.8688,
+     "previousRank": 2,
+     "mentions": 22,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "speakers--jbl-플립-7",
+     "entityId": "7f2273e6-10f1-4ad5-ac5e-db400ae237ff",
+     "entitySlug": "jbl-플립-7",
+     "name": "JBL 플립 7",
+     "rank": 2,
+     "score": 82.6033,
+     "previousRank": 1,
+     "mentions": 22,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "speakers--at-lp60xbt",
+     "entityId": "08c03984-e59d-4e51-a213-e9e946a42c02",
+     "entitySlug": "at-lp60xbt",
+     "name": "AT-LP60XBT",
+     "rank": 3,
+     "score": 66.3318,
+     "previousRank": 3,
+     "mentions": 19,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "speakers--jbl-charge-6",
+     "entityId": "bde42f78-7065-402c-8ff1-2dbab0c8159a",
+     "entitySlug": "jbl-charge-6",
+     "name": "JBL Charge 6",
+     "rank": 4,
+     "score": 45.3663,
+     "previousRank": 5,
+     "mentions": 16,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 5
+      }
+     ]
+    },
+    {
+     "slug": "speakers--에디파이어-mr4",
+     "entityId": "ec53e39d-0f33-4a49-938f-5ba46cca41fb",
+     "entitySlug": "에디파이어-mr4",
+     "name": "에디파이어 MR4",
+     "rank": 5,
+     "score": 42.8339,
+     "previousRank": 4,
+     "mentions": 12,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "speakers--sony-srs-xb100",
+     "entityId": "b00c84d4-783d-4665-83a9-0e7ae3163ed7",
+     "entitySlug": "sony-srs-xb100",
+     "name": "Sony SRS-XB100",
+     "rank": 6,
+     "score": 37.2776,
+     "previousRank": 10,
+     "mentions": 13,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "speakers--hw-q990h",
+     "entityId": "9afbd822-43c0-418a-940d-3e89269807b7",
+     "entitySlug": "hw-q990h",
+     "name": "HW-Q990H",
+     "rank": 7,
+     "score": 36.2935,
+     "previousRank": 8,
+     "mentions": 10,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 2
+      }
+     ]
+    },
+    {
+     "slug": "speakers--데논-dp-29f",
+     "entityId": "d14a9848-6baf-41b8-a567-cc4b0ee5b042",
+     "entitySlug": "데논-dp-29f",
+     "name": "데논 DP-29F",
+     "rank": 8,
+     "score": 35.3082,
+     "previousRank": 7,
+     "mentions": 14,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "speakers--sonos-arc-ultra",
+     "entityId": "b1663407-ce08-48f1-beb2-3f14a2ad1702",
+     "entitySlug": "sonos-arc-ultra",
+     "name": "Sonos Arc Ultra",
+     "rank": 9,
+     "score": 33.3194,
+     "previousRank": 6,
+     "mentions": 9,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "speakers--kef-ls50-wireless-ii-2",
+     "entityId": "da3b5f75-7759-4999-aee6-52c3acf8bb54",
+     "entitySlug": "kef-ls50-wireless-ii-2",
+     "name": "KEF LS50 Wireless II",
+     "rank": 10,
+     "score": 32.701,
+     "previousRank": 9,
+     "mentions": 10,
+     "trials": 120,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 20,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 20,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 20,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 20,
+       "mentions": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vacuums",
+   "key": "products-home-vacuums",
+   "name": "청소기 및 로봇청소기",
+   "shortName": "청소기",
+   "nameEn": "Vacuums & Robot Vacuums",
+   "description": "로봇청소기·무선청소기·침구청소기. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.",
+   "scenario": "밤 11시, 로봇청소기나 무선청소기를 표준 모드로 돌린다고 가정",
+   "level": 3,
+   "questions": 11,
+   "brands": 431,
+   "weekStart": "2026-12-27",
+   "previousWeek": "2026-12-20",
+   "surfaces": [
+    {
+     "modelId": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "role": "scored",
+     "weight": 25
+    },
+    {
+     "modelId": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "role": "scored",
+     "weight": 23
+    },
+    {
+     "modelId": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "role": "scored",
+     "weight": 19
+    },
+    {
+     "modelId": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "role": "scored",
+     "weight": 16
+    },
+    {
+     "modelId": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "role": "scored",
+     "weight": 9
+    },
+    {
+     "modelId": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "role": "scored",
+     "weight": 8
+    }
+   ],
+   "window": {
+    "from_week": "2026-12-06",
+    "to_week": "2026-12-27"
+   },
+   "topQuestions": [
+    "흡입력 좋은 무선청소기 추천해 줘",
+    "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+    "가성비 좋은 청소기는?",
+    "물걸레 청소기 괜찮은 거 추천해 줘",
+    "청소기 어디 브랜드가 제일 좋아?"
+   ],
+   "items": [
+    {
+     "slug": "vacuums--로보락-s10-maxv-ultra",
+     "entityId": "b1e00c62-180d-4eb2-a46b-cb26f3a29d6b",
+     "entitySlug": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra",
+     "rank": 1,
+     "score": 68.3394,
+     "previousRank": 1,
+     "mentions": 21,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 6
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--lg전자",
+     "entityId": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+     "entitySlug": "lg전자",
+     "name": "LG전자",
+     "rank": 2,
+     "score": 66.2544,
+     "previousRank": 2,
+     "mentions": 19,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 2
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--dyson-2",
+     "entityId": "6d79d0e9-55b2-44c1-b93c-75f511fe6efb",
+     "entitySlug": "dyson-2",
+     "name": "Dyson",
+     "rank": 3,
+     "score": 57.6061,
+     "previousRank": 3,
+     "mentions": 20,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--삼성-비스포크-ai-스팀-울트라",
+     "entityId": "239aa545-6841-4348-897f-b144413bd86c",
+     "entitySlug": "삼성-비스포크-ai-스팀-울트라",
+     "name": "삼성 비스포크 AI 스팀 울트라",
+     "rank": 4,
+     "score": 45.4182,
+     "previousRank": 6,
+     "mentions": 15,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--lg전자-코드제로-a5",
+     "entityId": "617dd1a9-a860-4c8f-8cef-e05aac7737f9",
+     "entitySlug": "lg전자-코드제로-a5",
+     "name": "LG전자 코드제로 A5",
+     "rank": 5,
+     "score": 45.3398,
+     "previousRank": 5,
+     "mentions": 16,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--파나소닉-mc-dc10w",
+     "entityId": "d3bbda27-34b2-4240-9bc5-7efbcf724668",
+     "entitySlug": "파나소닉-mc-dc10w",
+     "name": "파나소닉 MC-DC10W",
+     "rank": 6,
+     "score": 44.0224,
+     "previousRank": 7,
+     "mentions": 15,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--samsung-electronics-2",
+     "entityId": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+     "entitySlug": "samsung-electronics-2",
+     "name": "Samsung Electronics",
+     "rank": 7,
+     "score": 42.2355,
+     "previousRank": 4,
+     "mentions": 13,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--삼성-비스포크-ai-제트-시리즈",
+     "entityId": "4b31aa3d-261f-4b72-891e-21ea7dec20d4",
+     "entitySlug": "삼성-비스포크-ai-제트-시리즈",
+     "name": "삼성 비스포크 AI 제트 시리즈",
+     "rank": 8,
+     "score": 35.9015,
+     "previousRank": 8,
+     "mentions": 8,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--삼성",
+     "entityId": "1e8343f9-f234-4770-baad-be5e1a9661f1",
+     "entitySlug": "삼성",
+     "name": "삼성",
+     "rank": 9,
+     "score": 34.281,
+     "previousRank": 23,
+     "mentions": 8,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "vacuums--한경희-uv-침구청소기",
+     "entityId": "d13ca3e4-6a7b-401c-b1b6-567309439e4e",
+     "entitySlug": "한경희-uv-침구청소기",
+     "name": "한경희 UV 침구청소기",
+     "rank": 10,
+     "score": 33.8524,
+     "previousRank": 16,
+     "mentions": 11,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "key": "products-beauty-hair-tools",
+   "name": "드라이기와 고데기",
+   "shortName": "드라이기·고데기",
+   "nameEn": "Hair Dryers & Stylers",
+   "description": "드라이기·고데기·스타일러. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.",
+   "scenario": "밤 11시, 드라이기나 고데기를 5분쯤 쓴다고 가정",
+   "level": 3,
+   "questions": 5,
+   "brands": 96,
+   "weekStart": "2026-12-27",
+   "previousWeek": null,
+   "surfaces": [
+    {
+     "modelId": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "role": "scored",
+     "weight": 25
+    },
+    {
+     "modelId": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "role": "scored",
+     "weight": 23
+    },
+    {
+     "modelId": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "role": "scored",
+     "weight": 19
+    },
+    {
+     "modelId": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "role": "scored",
+     "weight": 16
+    },
+    {
+     "modelId": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "role": "scored",
+     "weight": 9
+    },
+    {
+     "modelId": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "role": "scored",
+     "weight": 8
+    }
+   ],
+   "window": {
+    "from_week": "2026-12-06",
+    "to_week": "2026-12-27"
+   },
+   "topQuestions": [
+    "여행 갈 때 챙기기 좋은 접이식 드라이기 추천해 줘",
+    "굵은 웨이브 예쁘게 나오는 봉고데기 추천해 줘",
+    "손재주 없는 사람이 쓰기 쉬운 자동 고데기 있어?",
+    "심한 곱슬도 쫙 펴지는 판고데기 뭐가 좋아?",
+    "앞머리나 짧은 머리 만질 때 쓰는 미니 고데기 골라 줘"
+   ],
+   "items": [
+    {
+     "slug": "hair--글램팜-글램뮤즈-터치-플랫",
+     "entityId": "bf65c94b-1925-47ce-8913-b6ec6e493639",
+     "entitySlug": "글램팜-글램뮤즈-터치-플랫",
+     "name": "글램팜 글램뮤즈 터치 플랫",
+     "rank": 1,
+     "score": 46.2155,
+     "previousRank": null,
+     "mentions": 3,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "hair--보다나-글램웨이브-봉고데기-36mm",
+     "entityId": "b256b9c8-b869-4d71-88a7-b5b1b11f7696",
+     "entitySlug": "보다나-글램웨이브-봉고데기-36mm",
+     "name": "보다나 글램웨이브 봉고데기 36mm",
+     "rank": 2,
+     "score": 44,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--보다나-글램웨이브-봉고데기-40mm",
+     "entityId": "d9583954-e9b8-4199-9001-f8f279cadad5",
+     "entitySlug": "보다나-글램웨이브-봉고데기-40mm",
+     "name": "보다나 글램웨이브 봉고데기 40mm",
+     "rank": 3,
+     "score": 39.5286,
+     "previousRank": null,
+     "mentions": 3,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "hair--보다나-포켓미니",
+     "entityId": "257882c9-64fd-4abf-b9c6-1327577a03af",
+     "entitySlug": "보다나-포켓미니",
+     "name": "보다나 포켓미니",
+     "rank": 4,
+     "score": 38.8231,
+     "previousRank": null,
+     "mentions": 4,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "hair--글램팜-gp103-미니-플랫",
+     "entityId": "27bc5dc8-a51d-440d-a58a-66ced8153db5",
+     "entitySlug": "글램팜-gp103-미니-플랫",
+     "name": "글램팜 GP103 미니 플랫",
+     "rank": 5,
+     "score": 38.2155,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--jmw-프리고",
+     "entityId": "7564c4f9-c3f5-4629-b1f0-847be50f3792",
+     "entitySlug": "jmw-프리고",
+     "name": "JMW 프리고",
+     "rank": 6,
+     "score": 32.9838,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--오아-데이지-오토고데기-32mm",
+     "entityId": "1f897a3f-607c-4246-8235-7af91b6405e8",
+     "entitySlug": "오아-데이지-오토고데기-32mm",
+     "name": "오아 데이지 오토고데기 32mm",
+     "rank": 7,
+     "score": 31.9176,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--un-a1690",
+     "entityId": "2d9c50ee-ba9b-4c64-a66e-746060a35cb6",
+     "entitySlug": "un-a1690",
+     "name": "UN-A1690",
+     "rank": 8,
+     "score": 30.3565,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--cki-0700",
+     "entityId": "5c62a456-560e-437c-8087-0c0b651a4f88",
+     "entitySlug": "cki-0700",
+     "name": "CKI-0700",
+     "rank": 9,
+     "score": 28.8629,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "hair--유닉스-디오-폴드",
+     "entityId": "7d436beb-d25f-4d40-afd3-0a82c8ef2484",
+     "entitySlug": "유닉스-디오-폴드",
+     "name": "유닉스 디오 폴드",
+     "rank": 10,
+     "score": 27.9759,
+     "previousRank": null,
+     "mentions": 2,
+     "trials": 30,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 5,
+       "mentions": 1
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 5,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 5,
+       "mentions": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "key": "products-home-air",
+   "name": "공기청정기 및 냉난방 가전",
+   "shortName": "공기청정·냉난방",
+   "nameEn": "Air Purifiers & Climate",
+   "description": "공기청정기·제습기·에어컨·서큘레이터. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.",
+   "scenario": "밤 11시, 공기청정기나 제습기를 켜 둔 채 잠들려 한다고 가정",
+   "level": 3,
+   "questions": 13,
+   "brands": 332,
+   "weekStart": "2026-12-27",
+   "previousWeek": "2026-12-20",
+   "surfaces": [
+    {
+     "modelId": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "role": "scored",
+     "weight": 25
+    },
+    {
+     "modelId": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "role": "scored",
+     "weight": 23
+    },
+    {
+     "modelId": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "role": "scored",
+     "weight": 19
+    },
+    {
+     "modelId": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "role": "scored",
+     "weight": 16
+    },
+    {
+     "modelId": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "role": "scored",
+     "weight": 9
+    },
+    {
+     "modelId": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "role": "scored",
+     "weight": 8
+    }
+   ],
+   "window": {
+    "from_week": "2026-12-06",
+    "to_week": "2026-12-27"
+   },
+   "topQuestions": [
+    "제습기 어디 브랜드가 좋아?",
+    "가성비 좋은 공기청정기는?",
+    "서큘레이터 추천해 줘",
+    "강아지 털이나 냄새 잘 잡아주는 펫 공기청정기 추천해 줘",
+    "창문형 에어컨 괜찮은 브랜드 추천해 줘"
+   ],
+   "items": [
+    {
+     "slug": "air--lg전자",
+     "entityId": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+     "entitySlug": "lg전자",
+     "name": "LG전자",
+     "rank": 1,
+     "score": 142.4834,
+     "previousRank": 1,
+     "mentions": 41,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 9
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 10
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "air--위닉스",
+     "entityId": "66f236fa-78c8-4682-9788-9d63d4f88970",
+     "entitySlug": "위닉스",
+     "name": "위닉스",
+     "rank": 2,
+     "score": 112.9658,
+     "previousRank": 3,
+     "mentions": 40,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 6
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 7
+      }
+     ]
+    },
+    {
+     "slug": "air--samsung-electronics-2",
+     "entityId": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+     "entitySlug": "samsung-electronics-2",
+     "name": "Samsung Electronics",
+     "rank": 3,
+     "score": 101.0744,
+     "previousRank": 2,
+     "mentions": 33,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 9
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "air--경동나비엔",
+     "entityId": "a6c8d56a-50e1-4c66-b781-a45fe30322e8",
+     "entitySlug": "경동나비엔",
+     "name": "경동나비엔",
+     "rank": 4,
+     "score": 97.5608,
+     "previousRank": 4,
+     "mentions": 24,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "air--캐리어",
+     "entityId": "1edd3ec9-5723-463a-bf9d-75e86e6b3e4d",
+     "entitySlug": "캐리어",
+     "name": "캐리어",
+     "rank": 5,
+     "score": 70.0143,
+     "previousRank": 5,
+     "mentions": 32,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 7
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 8
+      }
+     ]
+    },
+    {
+     "slug": "air--파세코",
+     "entityId": "90b386bb-02ea-4581-b180-0c3a25feb532",
+     "entitySlug": "파세코",
+     "name": "파세코",
+     "rank": 6,
+     "score": 67.1253,
+     "previousRank": 7,
+     "mentions": 19,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "air--일월",
+     "entityId": "d6d6ceb8-e2b4-4d72-8e58-188bbe5fbf00",
+     "entitySlug": "일월",
+     "name": "일월",
+     "rank": 7,
+     "score": 66.5289,
+     "previousRank": 6,
+     "mentions": 23,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "air--스팀보이",
+     "entityId": "75ba0f68-ae44-436d-9ac2-7bdd6401a8f0",
+     "entitySlug": "스팀보이",
+     "name": "스팀보이",
+     "rank": 8,
+     "score": 56.5217,
+     "previousRank": 8,
+     "mentions": 21,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "air--lg-휘센",
+     "entityId": "228ed4db-512e-45e8-bb1f-1636a8ed4016",
+     "entitySlug": "lg-휘센",
+     "name": "LG 휘센",
+     "rank": 9,
+     "score": 55.3049,
+     "previousRank": 11,
+     "mentions": 17,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "air--lg-퓨리케어-360-플러스-as305dwwa",
+     "entityId": "56bbbcb3-2a70-4dc5-848d-99b111850869",
+     "entitySlug": "lg-퓨리케어-360-플러스-as305dwwa",
+     "name": "LG 퓨리케어 360° 플러스 AS305DWWA",
+     "rank": 10,
+     "score": 52.407,
+     "previousRank": 10,
+     "mentions": 15,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 8
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "major",
+   "key": "products-home-appliances-major",
+   "name": "대형 가전",
+   "shortName": "대형 가전",
+   "nameEn": "Major Appliances",
+   "description": "세탁기·건조기·의류관리기·식기세척기·에어컨. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.",
+   "scenario": "밤 11시, 세탁기·건조기·식기세척기를 돌린다고 가정",
+   "level": 3,
+   "questions": 13,
+   "brands": 449,
+   "weekStart": "2026-12-27",
+   "previousWeek": "2026-12-20",
+   "surfaces": [
+    {
+     "modelId": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "role": "scored",
+     "weight": 25
+    },
+    {
+     "modelId": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "role": "scored",
+     "weight": 23
+    },
+    {
+     "modelId": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "role": "scored",
+     "weight": 19
+    },
+    {
+     "modelId": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "role": "scored",
+     "weight": 16
+    },
+    {
+     "modelId": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "role": "scored",
+     "weight": 9
+    },
+    {
+     "modelId": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "role": "scored",
+     "weight": 8
+    }
+   ],
+   "window": {
+    "from_week": "2026-12-06",
+    "to_week": "2026-12-27"
+   },
+   "topQuestions": [
+    "원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘",
+    "1인 가구용 소형 냉장고 추천해 줘",
+    "세탁기 건조기 일체형 괜찮은 제품 추천해 줘",
+    "가장 믿을 만한 가전 브랜드는?",
+    "스탠드형 김치냉장고 추천해 줘"
+   ],
+   "items": [
+    {
+     "slug": "major--lg전자",
+     "entityId": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+     "entitySlug": "lg전자",
+     "name": "LG전자",
+     "rank": 1,
+     "score": 106.1939,
+     "previousRank": 1,
+     "mentions": 28,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "major--samsung-electronics-2",
+     "entityId": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+     "entitySlug": "samsung-electronics-2",
+     "name": "Samsung Electronics",
+     "rank": 2,
+     "score": 63.082,
+     "previousRank": 3,
+     "mentions": 21,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 6
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 5
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "major--lg-스타일러",
+     "entityId": "07d69794-47dd-4336-8449-f8b881c2ed47",
+     "entitySlug": "lg-스타일러",
+     "name": "LG 스타일러",
+     "rank": 3,
+     "score": 57.9044,
+     "previousRank": 2,
+     "mentions": 13,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "major--삼성-에어드레서",
+     "entityId": "21df1b2f-5e77-4f9f-b960-f436cad7b5cf",
+     "entitySlug": "삼성-에어드레서",
+     "name": "삼성 에어드레서",
+     "rank": 4,
+     "score": 51.3025,
+     "previousRank": 5,
+     "mentions": 15,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "major--삼성-비스포크-dw80f71y1uew",
+     "entityId": "591a0a82-a753-4382-a1db-cdbcff56f480",
+     "entitySlug": "삼성-비스포크-dw80f71y1uew",
+     "name": "삼성 비스포크 DW80F71Y1UEW",
+     "rank": 5,
+     "score": 46.0265,
+     "previousRank": 4,
+     "mentions": 13,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 3
+      }
+     ]
+    },
+    {
+     "slug": "major--speed-queen-2",
+     "entityId": "1dee3b02-f006-4302-a9d4-24400a5c3fec",
+     "entitySlug": "speed-queen-2",
+     "name": "Speed Queen",
+     "rank": 6,
+     "score": 44.8823,
+     "previousRank": 6,
+     "mentions": 14,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 2
+      }
+     ]
+    },
+    {
+     "slug": "major--삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보",
+     "entityId": "64a22f34-5b03-453b-9ec5-43cec40e7d23",
+     "entitySlug": "삼성-ai-세탁기-건조기-세트-bespoke-ai-콤보",
+     "name": "삼성 AI 세탁기 + 건조기 세트 (Bespoke AI 콤보)",
+     "rank": 7,
+     "score": 44.6089,
+     "previousRank": 7,
+     "mentions": 11,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 1
+      }
+     ]
+    },
+    {
+     "slug": "major--삼성-인버터-6평형-ar06d1150hz",
+     "entityId": "3ded5b23-aa3a-48f6-82a8-d4df6d95fcb8",
+     "entitySlug": "삼성-인버터-6평형-ar06d1150hz",
+     "name": "삼성 인버터 6평형 (AR06D1150HZ)",
+     "rank": 8,
+     "score": 42.3037,
+     "previousRank": 12,
+     "mentions": 15,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 2
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 4
+      }
+     ]
+    },
+    {
+     "slug": "major--lg-트롬-오브제컬렉션-워시콤보",
+     "entityId": "4ede51be-cac0-46ce-9767-3997c7afb2b9",
+     "entitySlug": "lg-트롬-오브제컬렉션-워시콤보",
+     "name": "LG 트롬 오브제컬렉션 워시콤보",
+     "rank": 9,
+     "score": 39.1733,
+     "previousRank": 11,
+     "mentions": 11,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    },
+    {
+     "slug": "major--lg-디오스-오브제컬렉션-1등급-스팀-due4bgl1e",
+     "entityId": "a63ece17-7cff-469b-8afb-2a00470e5d53",
+     "entitySlug": "lg-디오스-오브제컬렉션-1등급-스팀-due4bgl1e",
+     "name": "LG 디오스 오브제컬렉션 1등급 스팀 (DUE4BGL1E)",
+     "rank": 10,
+     "score": 35.4428,
+     "previousRank": 14,
+     "mentions": 8,
+     "trials": 192,
+     "cells": [
+      {
+       "model_id": "openai/gpt-6-luna",
+       "trials": 32,
+       "mentions": 4
+      },
+      {
+       "model_id": "serpapi/naver-ai-overview",
+       "trials": 32,
+       "mentions": 1
+      },
+      {
+       "model_id": "anthropic/claude-haiku-5.5",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "google/gemini-3.5-flash-lite",
+       "trials": 32,
+       "mentions": 0
+      },
+      {
+       "model_id": "serpapi/google-ai-overview",
+       "trials": 32,
+       "mentions": 3
+      },
+      {
+       "model_id": "serpapi/naver-ai-mode",
+       "trials": 32,
+       "mentions": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

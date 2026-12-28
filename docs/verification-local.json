@@ -1,0 +1,363 @@
+{
+ "base": "http://127.0.0.1:3100",
+ "checks": [
+  {
+   "name": "desktop title",
+   "ok": true,
+   "detail": "옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까"
+  },
+  {
+   "name": "desktop h1",
+   "ok": true,
+   "detail": "AI가 1위로 추천한 가전,\n밤 11시 내 원룸 벽 너머에선 몇 dB로 들릴까?"
+  },
+  {
+   "name": "desktop default readout 47.2",
+   "ok": true,
+   "detail": "47.2"
+  },
+  {
+   "name": "desktop default verdict over",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow desktop /",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"bodyScrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "desktop major tab readout 37.0",
+   "ok": true,
+   "detail": "37.0"
+  },
+  {
+   "name": "desktop night sort first = Samsung dishwasher",
+   "ok": true,
+   "detail": "삼성 비스포크 DW80F71Y1UEW"
+  },
+  {
+   "name": "desktop major RC 20cm readout 5.1",
+   "ok": true,
+   "detail": "5.1"
+  },
+  {
+   "name": "desktop url sync",
+   "ok": true,
+   "detail": "http://127.0.0.1:3100/?c=major&i=1&w=rc&t=20"
+  },
+  {
+   "name": "desktop slider 30cm applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop 30cm ≤ 20cm dB",
+   "ok": true,
+   "detail": "1.6"
+  },
+  {
+   "name": "desktop audio playing",
+   "ok": true,
+   "detail": "■\n정지"
+  },
+  {
+   "name": "desktop audio stopped",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop card modal opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop card canvas drawn",
+   "ok": true,
+   "detail": "{\"w\":1080,\"h\":1350,\"sampled\":15031,\"nonBg\":2315}"
+  },
+  {
+   "name": "desktop card PNG download",
+   "ok": true,
+   "detail": "beyond-the-wall-major-1위.png"
+  },
+  {
+   "name": "item h1 JBL 플립 7",
+   "ok": true,
+   "detail": "JBL 플립 7"
+  },
+  {
+   "name": "item title",
+   "ok": true,
+   "detail": "JBL 플립 7 — AI 2위, 밤 11시 벽 너머 53.2 dB(A) · 옆집 벽 너머"
+  },
+  {
+   "name": "item meta description",
+   "ok": true,
+   "detail": "GenRank 2026-W52 스피커 및 홈오디오 AI 2위 JBL 플립 7. AI 6곳 중 22/120회 언급, 점수 82.6. 포터블 스피커, 소음원 78 dB(추정). 구축 원룸 석고보드 10 cm 벽 너머 53.2 dB(A) — 야간 기준 초과."
+  },
+  {
+   "name": "item og:image",
+   "ok": true,
+   "detail": "http://localhost:3000/api/og?item=speakers--jbl-%ED%94%8C%EB%A6%BD-7"
+  },
+  {
+   "name": "item JSON-LD Product",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "item SSR through dB 53.2",
+   "ok": true,
+   "detail": "53.2"
+  },
+  {
+   "name": "no-horizontal-overflow desktop item",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"bodyScrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "item audio playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "category h1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "category 10 rows",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "no-horizontal-overflow desktop category",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"bodyScrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "method h1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "method cites law",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow desktop method",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"bodyScrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "mobile default readout 47.2",
+   "ok": true,
+   "detail": "47.2"
+  },
+  {
+   "name": "no-horizontal-overflow mobile / top",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"bodyScrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow mobile / full",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"bodyScrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "mobile vacuums tab readout 36.1",
+   "ok": true,
+   "detail": "36.1"
+  },
+  {
+   "name": "mobile Panasonic readout 47.1",
+   "ok": true,
+   "detail": "47.1"
+  },
+  {
+   "name": "mobile Panasonic ALC 12cm readout 32.8",
+   "ok": true,
+   "detail": "32.8"
+  },
+  {
+   "name": "mobile url sync",
+   "ok": true,
+   "detail": "http://127.0.0.1:3100/?c=vacuums&i=6&w=alc&t=12"
+  },
+  {
+   "name": "mobile vacuum night sort first = Samsung steam ultra",
+   "ok": true,
+   "detail": "삼성 비스포크 AI 스팀 울트라"
+  },
+  {
+   "name": "mobile audio playing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile knock diagnosis handles no-mic gracefully",
+   "ok": true,
+   "detail": "EXPERIMENT · 휴대폰 마이크\n추정 보조\n\n마이크 권한이 거부되었거나 마이크를 찾을 수 없습니다. 아래 벽 프리셋과 두께 슬라이더로 계속하세요.\n\n다시 시도\n프리셋으로 계속"
+  },
+  {
+   "name": "mobile card modal opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mobile card PNG download",
+   "ok": true,
+   "detail": "beyond-the-wall-vacuums-6위.png"
+  },
+  {
+   "name": "mobile item h1 Speed Queen",
+   "ok": true,
+   "detail": "Speed Queen"
+  },
+  {
+   "name": "no-horizontal-overflow mobile item",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"bodyScrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "404 status",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "name": "404 message",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow mobile 404",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"bodyScrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "SSR(no JS) text has AI #1 product",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SSR(no JS) text has 47.2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SSR(no JS) text has source attribution",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SSR(no JS) text has legal standard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "SSR(no JS) item links",
+   "ok": true,
+   "detail": "66"
+  },
+  {
+   "name": "SSR(no JS) body substantial (>2500 chars)",
+   "ok": true,
+   "detail": "4865"
+  },
+  {
+   "name": "SSR deep link shows Panasonic 32.8",
+   "ok": true,
+   "detail": "옆집 벽 너머\n측정기\n제품 50\n방법\n\nNIGHT WALL METER · GENRANK 2026-W52 · AI 6곳\n\nAI가 1위로 추천한 가전,\n밤 11시 내 원룸 벽 너머에선 몇 dB로 들릴까?\n\nGenRank"
+  },
+  {
+   "name": "api/health",
+   "ok": true,
+   "detail": "{\"ok\":true,\"service\":\"beyond-the-wall\",\"week\":\"2026-W52\",\"weekStart\":\"2026-12-27\",\"methodologyVersion\":\"7.3\",\"categories\":5,\"items\":50,\"generatedAt\":\"2026-12-28T00:55:24.219Z\"}"
+  },
+  {
+   "name": "sitemap 57 locs",
+   "ok": true,
+   "detail": "57"
+  },
+  {
+   "name": "sitemap has encoded item url",
+   "ok": true,
+   "detail": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>http://localhost:3000/</loc>\n<lastmod>2026-12-28T00:00:00.000Z</lastmod>\n<changefreq>daily</changefreq>\n<priority>1</priority>\n</url>\n<url>\n<loc>http://localhost:3000/method</loc>\n<lastmod>"
+  },
+  {
+   "name": "robots sitemap",
+   "ok": true,
+   "detail": "User-Agent: *\nAllow: /\nDisallow: /api/\n\nHost: http://localhost:3000\nSitemap: http://localhost:3000/sitemap.xml\n"
+  },
+  {
+   "name": "og default",
+   "ok": true,
+   "detail": "200 image/png 52678b"
+  },
+  {
+   "name": "og share",
+   "ok": true,
+   "detail": "200 image/png 49989b"
+  },
+  {
+   "name": "og item",
+   "ok": true,
+   "detail": "200 image/png 51404b"
+  },
+  {
+   "name": "item page status",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "item page ko raw",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "category page",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "method page",
+   "ok": true,
+   "detail": "200"
+  }
+ ],
+ "errors": [
+  "[mobile] Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "pageErrors": [],
+ "failed": [],
+ "screenshots": [
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-home.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-meter.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-card.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-index.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-item.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-category.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/desktop-method.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-home.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-meter-view.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-meter.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-card.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-item.png",
+  "/workspace/work/beyond-the-wall/docs/screenshots/mobile-item-meter.png"
+ ],
+ "notes": {
+  "knock": "EXPERIMENT · 휴대폰 마이크 추정 보조 마이크 권한이 거부되었거나 마이크를 찾을 수 없습니다. 아래 벽 프리셋과 두께 슬라이더로 계속하세요. 다시 시도 프리셋으로 계속",
+  "ssrTextLength": 4865
+ },
+ "summary": {
+  "total": 65,
+  "passed": 65,
+  "failed": [],
+  "consoleErrors": 0,
+  "expected404Console": 1,
+  "pageErrors": 0,
+  "failedRequests": 0
+ }
+}

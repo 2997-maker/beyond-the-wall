@@ -1,0 +1,31 @@
+{
+  "name": "beyond-the-wall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "옆집 벽 너머 — AI가 1위로 추천한 가전을 밤 11시 벽 너머 dB로 재는 야간 벽 계측기 (GenRank.com API v2)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data:fetch": "node scripts/fetch-genrank.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.31",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}
