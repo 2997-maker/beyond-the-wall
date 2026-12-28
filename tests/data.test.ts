@@ -34,11 +34,11 @@ describe('data — GenRank 스냅샷 계약', () => {
 
   it('실제 GenRank 카테고리 5개(key 고정)와 브랜드·질문·표면 6곳이 있다', () => {
     const cats = getCategories();
-    expect(cats.map((c) => c.id)).toEqual(['speakers', 'vacuums', 'hair', 'air', 'major']);
+    expect(cats.map((c) => c.id)).toEqual(['speakers', 'vacuums', 'coffee', 'air', 'major']);
     expect(cats.map((c) => c.key)).toEqual([
       'products-electronics-speakers',
       'products-home-vacuums',
-      'products-beauty-hair-tools',
+      'products-home-coffee-machines',
       'products-home-air',
       'products-home-appliances-major',
     ]);
@@ -48,6 +48,10 @@ describe('data — GenRank 스냅샷 계약', () => {
       expect(c.surfaces).toHaveLength(6);
       expect(c.surfaces.reduce((s, x) => s + x.weight, 0)).toBe(100);
       expect(c.topQuestions.length).toBeGreaterThan(0);
+      for (const q of c.topQuestions) {
+        expect(q.text.length).toBeGreaterThan(3);
+        expect(q.slug.length).toBeGreaterThan(3);
+      }
       expect(c.scenario.length).toBeGreaterThan(5);
     }
   });
@@ -78,7 +82,7 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(new Set(items.map((i) => i.slug)).size).toBe(50);
   });
 
-  it('dB 근거 배지는 세 종류가 모두 있고 합이 50이다 (2026-W52: 공식 7 · 제3자 6 · 추정 37)', () => {
+  it('dB 근거 배지는 세 종류가 모두 있고 합이 50이다 (2026-W52: 공식 7 · 제3자 15 · 추정 28)', () => {
     const counts = { official: 0, thirdparty: 0, estimate: 0 };
     for (const it of getAllItems()) counts[it.spec.basis] += 1;
     expect(counts.official + counts.thirdparty + counts.estimate).toBe(50);
@@ -86,7 +90,7 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(counts.thirdparty).toBeGreaterThanOrEqual(4);
     expect(counts.estimate).toBeGreaterThanOrEqual(20);
     // 2026-W52 기준값 (스펙 표는 lib/specs.ts에서 사람이 관리하므로 다음 주에도 유지된다)
-    expect(counts).toEqual({ official: 7, thirdparty: 6, estimate: 37 });
+    expect(counts).toEqual({ official: 7, thirdparty: 15, estimate: 28 });
   });
 
   it('제조사 공식·제3자 dB 스펙이 lib/specs.ts에 고정되어 있다', () => {
@@ -100,6 +104,9 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(SPECS['vacuums--lg전자-코드제로-a5']).toMatchObject({ sourceDb: 68.9, basis: 'thirdparty' });
     expect(SPECS['major--lg-스타일러']).toMatchObject({ sourceDb: 48, basis: 'thirdparty' });
     expect(SPECS['speakers--jbl-플립-7']).toMatchObject({ sourceDb: 78, basis: 'estimate' });
+    expect(SPECS['coffee--breville-barista-express']).toMatchObject({ sourceDb: 80, basis: 'thirdparty', spectrum: 'grind' });
+    expect(SPECS['coffee--breville-bambino-plus-2']).toMatchObject({ sourceDb: 53, basis: 'thirdparty' });
+    expect(SPECS['coffee--breville-barista-express-impress-2']).toMatchObject({ sourceDb: 88, basis: 'thirdparty' });
   });
 
   it('스펙 표에 없는 신제품은 유형별 기본 추정값으로 폴백한다', () => {
@@ -120,18 +127,27 @@ describe('data — GenRank 스냅샷 계약', () => {
     expect(throughDbFor(first, 'gypsum', 10)).toBeLessThanOrEqual(first.spec.sourceDb);
   });
 
-  it('밤 순위는 dB 오름차순이고 delta = AI순위 − 밤순위, 변동 수는 0~10이다', () => {
+  it('밤 순위는 dB 오름차순이고 같은 dB는 공동 순위, delta = AI순위 − 밤순위, 변동 수는 0~10이다', () => {
     for (const c of getCategories()) {
       for (const wid of ['gypsum', 'alc', 'rc'] as const) {
         const rows = nightOrder(c, wid);
-        expect(rows.map((r) => r.nightRank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+        expect(rows[0].nightRank).toBe(1);
         for (let i = 0; i < rows.length; i++) {
-          if (i > 0) expect(rows[i].db).toBeGreaterThanOrEqual(rows[i - 1].db - 0.001);
-          expect(rows[i].delta).toBe(rows[i].item.rank - rows[i].nightRank);
+          if (i > 0) {
+            expect(rows[i].db).toBeGreaterThanOrEqual(rows[i - 1].db - 0.001);
+            expect(rows[i].nightRank).toBeGreaterThanOrEqual(rows[i - 1].nightRank);
+          }
+          const r = rows[i];
+          // 공동 순위: 나보다 작은 dB의 개수 + 1
+          expect(r.nightRank).toBe(1 + rows.filter((o) => o.db < r.db - 1e-9).length);
+          expect(r.tied).toBe(rows.filter((o) => Math.abs(o.db - r.db) < 0.05).length > 1);
+          expect(r.delta).toBe(r.item.rank - r.nightRank);
         }
         const flips = flipCount(c, wid);
         expect(flips).toBeGreaterThanOrEqual(0);
         expect(flips).toBeLessThanOrEqual(10);
+        // 같은 dB 공동 순위는 변동 수에서 제외
+        expect(flips).toBe(rows.filter((r) => r.delta !== 0 && !r.tied).length);
       }
     }
   });
@@ -165,7 +181,7 @@ describe('data — URL 상태 파싱', () => {
       cm: WALLS.rc.maxCm,
     });
     expect(parseLabState({ c: 'nope', w: 'brick', t: 'abc', i: 'x' })).toEqual(DEFAULT_STATE);
-    expect(parseLabState({ c: 'hair', w: 'gypsum', t: '1' })).toMatchObject({ wallId: 'gypsum', cm: WALLS.gypsum.minCm });
+    expect(parseLabState({ c: 'coffee', w: 'gypsum', t: '1' })).toMatchObject({ wallId: 'gypsum', cm: WALLS.gypsum.minCm });
   });
 
   it('링크 헬퍼는 인코딩된 경로와 쿼리를 만든다', () => {

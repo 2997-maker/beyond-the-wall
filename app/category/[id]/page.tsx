@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { WALLS, verdictOf } from '@/lib/acoustics';
-import { CATEGORY_IDS, flipCount, getCategories, getCategory, itemHref, nightOrder, throughDbFor } from '@/lib/data';
-import { genrankCategoryUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
+import { WALLS, formatDb, verdictOf } from '@/lib/acoustics';
+import { CATEGORY_IDS, flipCount, getCategories, getCategory, getSnapshot, itemHref, nightOrder, questionHref, throughDbFor } from '@/lib/data';
+import { genrankCategoryUrl, genrankEntityUrl, genrankQuestionUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!cat) return {};
   const top = cat.items[0];
   const topDb = throughDbFor(top, 'gypsum', 10);
-  const title = `${cat.name} — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 ${topDb.toFixed(1)} dB(A)`;
-  const description = `GenRank 2026-W52 ${cat.name} 카테고리 ${cat.brands}개 브랜드 중 AI가 가장 많이 부른 상위 10개. AI 1위 ${top.name}은 구축 원룸 석고보드 10 cm 벽 너머 ${topDb.toFixed(1)} dB(A). 제품별 공식 스펙과 벽별 통과 dB 비교.`;
+  const title = `${cat.name} — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 ${formatDb(topDb)} dB(A)`;
+  const description = `GenRank 2026-W52 ${cat.name} 카테고리 ${cat.brands}개 브랜드 중 AI가 가장 많이 부른 상위 10개. AI 1위 ${top.name} — 구축 원룸 석고보드 10 cm 벽 너머 ${formatDb(topDb)} dB(A). 제품별 공식 스펙과 벽별 통과 dB 비교.`;
   const canonical = `/category/${cat.id}`;
   const og = `/api/og?c=${cat.id}&i=1&w=gypsum&t=10`;
   return {
@@ -44,6 +44,7 @@ export default async function CategoryPage({ params }: PageProps) {
   const rc = WALLS.rc;
   const order = nightOrder(cat, 'gypsum', gypsum.defaultCm);
   const flips = flipCount(cat, 'gypsum', gypsum.defaultCm);
+  const meta = getSnapshot().meta;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -80,7 +81,9 @@ export default async function CategoryPage({ params }: PageProps) {
         </nav>
 
         <header className="item-head">
-          <p className="eyebrow">GenRank 2026-W52 · {cat.nameEn}</p>
+          <p className="eyebrow">
+            GenRank {meta.weekLabel} · {meta.weekStart} 측정 · {cat.nameEn}
+          </p>
           <h1>{cat.name}</h1>
           <p className="item-sub">
             <span>
@@ -110,9 +113,10 @@ export default async function CategoryPage({ params }: PageProps) {
         <section className="item-panel" aria-labelledby="cat-rank-title">
           <h2 id="cat-rank-title">AI 상위 10개와 야간 벽 너머 dB</h2>
           <p className="item-p">
-            {cat.scenario}. 아래는 {gypsum.name} {gypsum.short} {gypsum.defaultCm} cm · {alc.name} {alc.short} {alc.defaultCm} cm · {rc.name}{' '}
-            {rc.short} {rc.defaultCm} cm 기준의 추정 dB(A)입니다. AI 순위와 밤 11시 {gypsum.short} {gypsum.defaultCm} cm 순위가 다른 제품이{' '}
-            <b>{flips}/10</b>개입니다.
+            {cat.scenario}. 표는 기본 두께 기준 · AI 순위와 밤 11시 {gypsum.short} {gypsum.defaultCm} cm 순위가 다른 제품이 <b>{flips}/10</b>개.
+          </p>
+          <p className="spec-foot">
+            기준 벽: {gypsum.name} {gypsum.short} {gypsum.defaultCm} cm · {alc.name} {alc.short} {alc.defaultCm} cm · {rc.name} {rc.short} {rc.defaultCm} cm
           </p>
           <div className="table-wrap">
             <table className="rank-table rank-table--wide">
@@ -132,6 +136,7 @@ export default async function CategoryPage({ params }: PageProps) {
                     RC {rc.defaultCm} cm
                   </th>
                   <th scope="col">밤 순위</th>
+                  <th scope="col">GenRank.com</th>
                 </tr>
               </thead>
               <tbody>
@@ -146,17 +151,18 @@ export default async function CategoryPage({ params }: PageProps) {
                       <th scope="row">
                         <Link href={itemHref(it.slug)}>{it.name}</Link>
                         <small className="row-kind">{it.spec.kind}</small>
+                        <small className="row-evidence">{it.evidence}</small>
                       </th>
                       <td>{it.score.toFixed(1)}</td>
                       <td>
                         {it.mentions}/{it.trials}
                       </td>
                       <td>
-                        <b>{g.toFixed(1)}</b>
+                        <b>{formatDb(g)}</b>{' '}
                         <span className={`vdot vdot--${verdictOf(g).id}`} aria-hidden="true" />
                       </td>
-                      <td>{a.toFixed(1)}</td>
-                      <td>{r.toFixed(1)}</td>
+                      <td>{formatDb(a)}</td>
+                      <td>{formatDb(r)}</td>
                       <td>
                         {row?.nightRank}
                         {row && row.delta !== 0 && (
@@ -165,6 +171,11 @@ export default async function CategoryPage({ params }: PageProps) {
                           </span>
                         )}
                       </td>
+                      <td>
+                        <a href={genrankEntityUrl(it.entityId)} target="_blank" rel="noreferrer noopener" aria-label={`${it.name} GenRank 원문`}>
+                          원문 ↗
+                        </a>
+                      </td>
                     </tr>
                   );
                 })}
@@ -172,7 +183,7 @@ export default async function CategoryPage({ params }: PageProps) {
             </table>
           </div>
           <p className="spec-foot">
-            출처: GenRank.com (2026-W52, 2026-12-27 측정, 방법론 7.3) · 벽 통과 dB는 질량법칙 근사 추정치이며 실제 현장 측정값이 아닙니다.
+            출처: GenRank.com ({meta.weekLabel}, {meta.weekStart} 측정, 방법론 {meta.methodologyVersion}) · 벽 통과 dB는 질량법칙 근사 추정치이며 실제 현장 측정값이 아닙니다.
           </p>
         </section>
 
@@ -180,7 +191,12 @@ export default async function CategoryPage({ params }: PageProps) {
           <h2 id="cat-q-title">이 카테고리에서 AI에게 실제로 묻는 질문</h2>
           <ul className="q-list">
             {cat.topQuestions.map((q) => (
-              <li key={q}>{q}</li>
+              <li key={q.slug}>
+                <Link href={questionHref(q.slug)}>{q.text}</Link>{' '}
+                <a href={genrankQuestionUrl(q.slug)} target="_blank" rel="noreferrer noopener">
+                  GenRank ↗
+                </a>
+              </li>
             ))}
           </ul>
         </section>
@@ -199,7 +215,7 @@ export default async function CategoryPage({ params }: PageProps) {
       <footer className="site-foot">
         <div className="site-foot-in">
           <p className="foot-attr">
-            랭킹·점수·언급 데이터: <b>출처: GenRank.com</b> (2026-W52, 2026-12-27 측정)
+            랭킹·점수·언급 데이터: <b>출처: GenRank.com</b> ({meta.weekLabel}, {meta.weekStart} 측정)
           </p>
           <p className="foot-note">벽 통과 dB는 질량법칙 기반 근사 추정치이며 실제 현장 측정값이 아닙니다.</p>
         </div>

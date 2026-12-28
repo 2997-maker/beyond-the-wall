@@ -1,117 +1,181 @@
 # 옆집 벽 너머 (Beyond the Wall)
 
-**AI가 1위로 추천한 가전, 밤 11시 내 원룸 벽 너머에선 몇 dB로 들릴까?**
+**폰을 벽에 대고 톡, 톡 두드리면 내 벽을 추정하고 — AI가 1위로 추천한 가전이 밤 11시 그 벽 너머로 몇 dB인지 재는 계측기.**
 
 - 배포: **https://beyond-the-wall-eta.vercel.app**
 - 저장소: https://github.com/2997-maker/beyond-the-wall
-- 데이터: **출처: GenRank.com** — 2026-W52 (2026-12-27 측정, 방법론 7.3) 국내 지수(`language=ko`)
+- 데이터: **출처: GenRank.com** — 2026-12-27 측정 · 2026-W52 (GenRank 화면 표기 2026-53 회차) · 방법론 7.3 · 국내 지수(`language=ko`)
 
-GenRank.com API v2에서 실제로 받은 가전 5개 카테고리 상위 50개 제품을, 한국 주거 벽체 3종(석고보드 10 cm · ALC 12 cm · 철근콘크리트 20 cm)의 질량법칙 근사로 통과시켜 **밤 11시 야간 소음 dB(A)** 를 계산하는 야간 벽 계측기입니다. AI 순위와 밤의 순위가 어떻게 뒤집히는지 한 화면에서 보여 주고, 벽 두께를 바꾸거나 폰 마이크로 벽을 두드려 진단하거나, 원본↔벽 통과 소리를 번갈아 들으며, 옆집 통과 판정 카드를 PNG로 저장할 수 있습니다.
+첫 화면에서 폰 마이크로 벽을 두 번 두드리면 울림(공진 주파수·잔향 감쇠·저역 비율)으로 **석고보드 / ALC / 철근콘크리트**를 추정(실험적)하고, 그 벽에 GenRank.com API v2의 실제 가전 5개 카테고리 상위 50개 제품을 질량법칙 근사로 통과시켜 **밤 11시 야간 소음 dB(A)** 를 계산합니다. 숫자 옆에 항상 근거 한 줄과 GenRank.com 원문 링크, 측정 주를 붙입니다.
 
 ## 화면
 
-| 모바일 홈 (390×844) | 모바일 계측기 |
-| --- | --- |
-| ![모바일 홈](docs/screenshots/mobile-home.png) | ![모바일 계측기](docs/screenshots/mobile-meter.png) |
+| 모바일 첫 화면 — 벽 두드림 (390×844) | 두드림 감지 중 | 두드림 결과 (추정) |
+| --- | --- | --- |
+| ![모바일 홈](docs/screenshots/mobile-home.png) | ![두드림 감지 중](docs/screenshots/mobile-knock-listening.png) | ![두드림 결과](docs/screenshots/mobile-knock-result.png) |
 
-| 판정 카드 (Canvas PNG) | 데스크톱 홈 (1280×720) |
-| --- | --- |
-| ![판정 카드](docs/screenshots/mobile-card.png) | ![데스크톱 홈](docs/screenshots/desktop-home.png) |
+| 모바일 계측기 | 판정 카드 (Canvas PNG) | 모바일 제품 페이지 |
+| --- | --- | --- |
+| ![모바일 계측기](docs/screenshots/mobile-meter.png) | ![판정 카드](docs/screenshots/mobile-card.png) | ![모바일 제품](docs/screenshots/mobile-item.png) |
 
-| 데스크톱 계측기 | 제품 상세 페이지 |
-| --- | --- |
-| ![데스크톱 계측기](docs/screenshots/desktop-meter.png) | ![제품 상세](docs/screenshots/desktop-item.png) |
+| 데스크톱 홈 (1280×800) | 데스크톱 계측기 | 계산 방법·한계 |
+| --- | --- | --- |
+| ![데스크톱 홈](docs/screenshots/desktop-home.png) | ![데스크톱 계측기](docs/screenshots/desktop-meter.png) | ![계산 방법](docs/screenshots/desktop-method.png) |
 
-그 밖의 캡처: `docs/screenshots/` (desktop-index, desktop-category, desktop-method, desktop-card, mobile-item, mobile-item-meter, mobile-meter-view).
+그 밖의 캡처(`docs/screenshots/`): `mobile-knock-fallback`(마이크 거부 시 폴백) · `mobile-home-saved`(저장된 벽으로 재방문) · `mobile-zero-floor`(0 dB 미만 표기) · `mobile-brand`(브랜드 항목 대표 모델 근거) · `mobile-item-meter` · `mobile-meter-view` · `desktop-finding`(발견 한 줄) · `desktop-week`(이번 주 바뀐 AI 순위) · `desktop-flip`(순위 뒤집기) · `desktop-filter`(기준 이하만 보기) · `desktop-index`(50개) · `desktop-item` · `desktop-item-turn`(턴테이블 자체 무음) · `desktop-item-brand`(LG전자 대표 모델) · `desktop-category` · `mobile320-home` 등.
 
-## 무엇을 하는가
+## 첫 화면 — 벽 두드림 진단 (실험적 추정)
 
-- **여는 순간**: “AI 1위 오디오테크니카 AT-LP60X — 밤 11시 구축 원룸 석고보드 10 cm 벽 너머 **47.2 dB(A)**, 야간 기준 초과.” GenRank 2026-W52 5개 카테고리 AI 1위 제품이 석고 10 cm 벽에서 내는 dB를 첫 화면에 바로 보여 줍니다.
-- **AI 순위 vs 밤 순위 뒤집기**: 같은 10개 제품을 “AI 순위”와 “밤 통과 순위”로 번갈아 정렬합니다. 예를 들어 대형 가전에서는 AI 1위 LG전자(37.0 dB)가 밤 순위 9위로 밀리고, AI 5위 삼성 비스포크 식기세척기(9.5 dB)가 1위로 올라옵니다. 순위가 바뀐 제품 수를 `N/10`으로 표시합니다.
-- **벽 프리셋 + 두께 슬라이더**: `구축 원룸 (석고보드 이중 칸막이 · 기본 10 cm)`, `신축 오피스텔 (ALC · 12 cm)`, `아파트 (철근콘크리트 · 20 cm)`. 프리셋마다 두께 범위(6–20 / 8–20 / 12–30 cm)가 바뀌고 슬라이더를 움직이면 dB·게이지·스펙트럼 막대·소리 필터가 실시간으로 따라옵니다.
-- **폰 마이크 두드려 벽 울림 진단 (실험적)**: Web Audio `getUserMedia` + `AnalyserNode`로 폰을 벽에 대고 톡 두 번 두드렸을 때의 저주파 공진 주파수(Hz)와 잔향 감쇠 시간(ms), 저역 비율을 재어 `속이 빈 경량벽(석고보드)` / `단단한 ALC·RC`를 확률과 함께 추정합니다. **정확한 계측기가 아닌 추정 보조**임을 화면에 명시했고, 마이크 미지원·권한 거부·무응답이면 안내와 함께 프리셋·두께 슬라이더로 자연스럽게 돌아갑니다. 마이크 소리는 서버로 보내지 않고 브라우저 안에서만 분석합니다.
-- **벽 너머 미리 듣기 (Web Audio)**: 카테고리별 합성음(스피커=55 Hz 베이스+120 BPM 리듬+하이햇, 청소기=90/180 Hz 모터+흡입 바람, 드라이기=1.8 kHz 이상 고주파 바람, 공기청정기=팬 화이트노이즈, 대형 가전=48 Hz 드럼 진동+회전 whoosh)을 만들고, `원본 ↔ 벽 통과` 토글과 벽 두께·재질에 따라 2단 로우패스 컷오프와 게인이 실시간으로 바뀝니다. 옥타브 밴드 7개(63 Hz–4 kHz)의 원본 vs 통과 막대도 함께 보여 줍니다.
-- **옆집 통과 판정 카드**: 1080×1350 Canvas에 콘크리트 질감·제품명·dB·판정·벽 조건·밤 순위를 그려 **PNG 저장**, **공유 링크 복사**(`/?c=…&i=…&w=…&t=…`), **Web Share**, 그리고 같은 내용의 동적 OG 이미지(`/api/og`)를 제공합니다.
-- **개별 제품 페이지 `/item/[slug]` (50개 SSG)**: 고유 `title`·`meta description`·OG 이미지·JSON-LD(`Product` + `BreadcrumbList`)·canonical. GenRank 점수·순위·지난주 순위, 6개 AI 표면별 언급 행렬, 실제 질문, 제조사 스펙과 dB 근거 배지, 벽 3종의 기본 두께별 dB·판정, 같은 카테고리 밤 순위 표, GenRank.com 원문 링크.
-- **카테고리 페이지 `/category/[id]` (5개 SSG)** · **방법론 `/method`**: 카테고리 상위 10개의 3가지 벽 dB 비교표, 질문 목록, 계산식·한계·출처 전체 공개.
-- **검색 노출**: 첫 HTML에 SSR 실측 본문(JS를 꺼도 50개 제품 링크·47.2 dB·기준·출처가 그대로 보임), `/sitemap.xml` 57 URL, `/robots.txt`, JSON-LD, 제품·카테고리·모든 항목에 `출처: GenRank.com` 표기와 개별 `genrank.com/ko-kr/e/{entityId}` 링크.
+1. 제목 한 줄 아래 **큰 조작 대상 하나**: “폰을 벽에 대고 톡, 톡 두드려 보세요”. 누르면 `getUserMedia` 마이크 요청 →
+2. **듣는 중**: 두드림마다 화면 펄스 + `1/2`, `2/2` 카운터, 지원 기기 `navigator.vibrate` 햅틱. 두드림 최소 간격 0.45초, 최대 대기 약 5초. 너무 작게 두드리면 한 번만 “벽에 더 세게 대고 두드려 보세요”.
+3. **결과**: 추정 벽(속 빈 경량벽 석고보드 / 단단한 ALC / 단단한 RC) + 확률(%) + “추정” 배지 + 공진 Hz·잔향 ms·저역 %·두드림 횟수. **“이 벽으로 계산 →”** 한 번으로 그 벽 프리셋·두께가 계측기에 적용되고 계측기로 스크롤됩니다. “다른 벽으로 바꾸기”로 즉시 정정 가능.
+4. **폴백(막다른 화면 없음)**: 마이크 미지원·권한 거부·두드림 미감지 → “소리를 못 들었어요. 벽을 골라 주세요” 한 줄 + 프리셋 3종(`구축 원룸`·`신축 오피스텔`·`아파트`)으로 자동 전환. 첫 화면에는 항상 작은 보조 경로 “두드리기 어렵거나 원하면 벽 고르기”가 있습니다.
+5. **내 벽 저장**: 두드림 결과·프리셋·두께를 `localStorage`(`btw.wall.v1`)에 저장해 다시 열면 첫 화면·계측기가 그 벽으로 바로 계산됩니다. (URL에 `w`·`t`가 있으면 URL을 우선)
 
-## GenRank.com API v2 사용 경로
+원리와 한계는 [`/method`](https://beyond-the-wall-eta.vercel.app/method) 1장에 공개: 55–700 Hz 피크(공진), 피크→−30 dB 시간(잔향, 최대 620 ms), ≤350 Hz 에너지 비율(저역)로 점수 `0.5·잔향 + 0.3·주파수 + 0.2·저역`, `≥0.55 석고 / ≤0.25 RC / 그 사이 ALC`. **정확한 계측기가 아닌 실험적 보조**이며 실제 벽 임계값은 실기기 보정 중입니다. 마이크 소리는 서버로 보내지 않고 브라우저 안에서만 분석합니다.
+
+## 이번 주 데이터에서 나온 발견 (AI 순위 2026-12-27 측정, 구축 원룸 석고보드 10 cm 기준)
+
+> **석고보드 10 cm 벽 너머, 상위 50개 항목 중 21개가 작동 중 소음으로 야간 기준 초과**
+>
+> AI 1위 다섯 개 중 야간 기준 40 dB(A)를 넘는 건 오디오테크니카 AT-LP60X(47.2 dB) 하나뿐인데, 상위 50개 전체로 넓히면 작동 중 소음으로 21개가 넘습니다. 스피커는 10개 전부(47.2~57.2 dB)가 넘고, 커피머신은 AI 2위 Breville Barista Express(소음원 80 dB)가 48.3 dB로 넘습니다.
+>
+> 근거: 스피커 10/10 · 청소기 8/10 · 커피머신 3/10 · 공기청정·냉난방 0/10 · 대형 가전 0/10 · 벽 두께별 초과 21(석고 10 cm) → 2(ALC 12 cm) → 0(RC 20 cm) · 짧게 작동하는 소음(커피머신)은 그 순간이 5분 내내 이어졌다고 놓은 보수적 비교. [센 방법 →](https://beyond-the-wall-eta.vercel.app/method)
+
+- **AI 1위 → 밤 순위**: 5개 카테고리 중 AI 1위가 밤에도 1위를 지킨 곳은 1곳(스피커, 47.2 dB 3종 공동 1위)뿐. 대형 가전 AI 1위 LG전자는 37.0 dB로 밤 9위(공동)까지 내려갑니다(LG전자 · 트롬 건조기 조용조용 56.6 dB 인터텍 시험 기준 — 브랜드 항목은 대표 모델 근거를 숫자 옆에 표시). 같은 dB는 공동 순위로 묶고, 공동 순위에 의한 이동은 변동 수에서 제외했습니다. 변동: 스피커 1/10 · 청소기 4/10 · 커피머신 5/10 · 공기청정·냉난방 3/10 · 대형 가전 1/10.
+- **이번 주 바뀐 AI 순위**(2026-12-20 → 2026-12-27): 청소기 삼성 23→9위 ▲14 · 한경희 UV 침구청소기 16→10위 ▲6 · 삼성 인버터 6평형 12→8위 ▲4 · LG 디오스 식기세척기 14→10위 ▲4 · Sony SRS-XB100 10→6위 ▲4. 매주 월요일 09:00 새 측정 주로 자동 갱신됩니다.
+
+## 화면 구성 (설명은 `/method`로, 화면에는 숫자·데이터·조작만)
+
+- **계측기**: 카테고리 5탭(모바일에서도 5개 모두 보임) → 벽 단면 시각화 → 큰 dB 숫자(+0 dB 미만은 “0 dB(A) 미만”) → **숫자 옆 한 줄 근거** → 40 dB 기준선 게이지 → `AI n위 → 밤 m위(공동)` → 짧게 작동하는 소음은 **1회 작동 시간·5분 등가 환산**(예: 그라인딩 17초 48.3 → 5분 등가 35.8 dB) → **`이 벽에서 40 dB 이하만 보기 (N/10)`**·**`판정 카드 저장`** → 벽 너머 미리 듣기(원본↔벽 통과, 합성음) → 옥타브 밴드 막대 → `제품 상세`·`GenRank 원문 ↗`. 오른쪽(모바일 아래): 벽 프리셋·두께 슬라이더·휴대폰 마이크 두드림·상위 10개 목록(각 행에 `↗` GenRank 원문 링크, 측정 주 표기, 같은 dB는 공동 순위).
+- **50개 항목 목록**: 모델·시리즈·브랜드 항목을 포함한 GenRank 상위 50개 항목. 모든 항목에 이름·유형·**근거 한 줄**·석고 10 cm dB·측정 주·`↗` GenRank.com 원문 링크. 카테고리마다 GenRank 카테고리 원문 링크.
+- **제품 페이지 `/item/[slug]`(50개 SSG)**: 고유 title·description·OG·JSON-LD(`Product`+`BreadcrumbList`)·canonical. 요약 + 벽 3종 미니 계측기 + AI 6곳 언급 행렬 + 질문(각 질문 → 자체 `/question/{slug}` 페이지 + `genrank.com/ko-kr/q/{slug}`) + 제조사 스펙·dB 근거 + 벽별 dB 표 + 같은 카테고리 밤 순위 표 + GenRank 원문(제품·카테고리).
+- **질문 페이지 `/question/[slug]`(25개 SSG)**: GenRank가 실제 AI 답변에서 모은 카테고리별 질문 5개씩. 고유 title·description·OG·canonical·JSON-LD(WebPage·Question·ItemList·Breadcrumb), 그 카테고리 상위 10개의 밤 dB 표, GenRank 질문 원문 링크, 같은 카테고리 다른 질문 링크.
+- **카테고리 페이지 `/category/[id]`(5개 SSG)**: 상위 10개 표(석고·ALC·RC dB, 밤 순위, 근거 줄, 제품별 GenRank 원문 링크), 질문 5개(자체 질문 페이지 + 질문 원문 링크), GenRank 카테고리 원문 링크.
+- **계산 방법 `/method`**: 두드림 진단 원리, API 경로, 법정 기준, 질량법칙 모델·스펙트럼 7종, **제품 50개 소음원 dB·근거·가정 표**, 한계, 주간 자동 갱신.
+- **검색 노출**: 첫 HTML에 SSR 본문(JS 꺼도 홈 5,553자 — 50개 항목 링크·근거·발견 문장·측정 주 노출), `sitemap.xml` 82 URL(홈·방법·카테고리 5·질문 25·제품 50), `robots.txt`, JSON-LD, **홈 첫 HTML에 GenRank.com 링크 76개**(제품 `/ko-kr/e/` 66 · 카테고리 `/ko-kr/c/` 10; 질문 `/ko-kr/q/` 링크는 카테고리·제품·질문 페이지에).
+
+## 데이터 — GenRank.com API v2
+
+### 선정한 5개 카테고리 (2026-12-27 측정 · 2026-W52)
+
+| 카테고리 | GenRank key | 브랜드 | 질문 | AI 1위 (점수) | AI 1위의 석고 10 cm dB |
+| --- | --- | ---: | ---: | --- | ---: |
+| 스피커 및 홈오디오 | `products-electronics-speakers` | 321 | 5 | 오디오테크니카 AT-LP60X (82.9) | 47.2 (초과) |
+| 청소기 및 로봇청소기 | `products-home-vacuums` | 431 | 11 | 로보락 S10 MaxV Ultra (68.3) | 36.1 |
+| **커피머신** | `products-home-coffee-machines` | 402 | 10 | Breville Bambino Plus (108.8) | 26.5 |
+| 공기청정기 및 냉난방 가전 | `products-home-air` | 332 | 13 | LG전자 (142.5) | 11.5 |
+| 대형 가전 | `products-home-appliances-major` | 449 | 13 | LG전자 (106.2) | 37.0 |
+
+### 카테고리 교체 — '드라이기와 고데기' → '커피머신' (2026-12-28)
+
+사용자 검수 피드백: “고데기는 원래 소음이 없잖아…” → 기존 `products-beauty-hair-tools` 탭은 고데기·스트레이트너·컬링기처럼 **소음이 나지 않는 제품**에 dB를 매기고 있었습니다. 그래서:
+
+- **선택**: `products-home-coffee-machines`(커피머신, 브랜드 402 · 질문 10). **이유**: ① 상위 10개가 전부 실제 제품/제품 라인(순수 브랜드 엔트리 없음), 10개 모두 실제로 소음이 나는 제품(진동 펌프·내장 그라인더·스팀 노즐), ② 제조사·제3자 실측 dB가 많아 추정 비중이 낮음(10개 중 9개 제3자 실측), ③ AI 순위와 소음 순위가 크게 어긋남 — 커피머신 10/10 순위 변동, AI 2위 Breville Barista Express(내장 그라인더 80 dB → 48.3 dB)가 야간 기준 초과, AI 1위 Breville Bambino Plus(53 dB → 26.5 dB)는 통과.
+- **비교한 후보**: 소형 주방가전(블렌더·주스기 중심, 순수 브랜드 5개 포함), 정수기(브랜드 중심·소음 미미), 비데(브랜드 중심) — 모두 커피머신보다 브랜드 항목이 많거나 소음이 약해 탈락.
+- **API 호출**: 총 **8회** (쿼터 약 890 중) — `GET /categories` 2회(첫 호출은 저장 스크립트 오류로 1회 재호출), 후보 4개 `rankings` 각 1회, 선택한 커피머신의 `matrix`·`questions` 각 1회. `rankings`는 모두 다음 측정 주를 반환했습니다(2026-12-27).
+- **스펙 조사**: 커피머신 10개 모두 제3자 실측으로 교체 — TechRadar(Bambino Plus 추출 53 dB·스팀 51 / Barista Express 그라인딩 80 dB / Dedica 추출 55·스팀 75 / Impress 스팀 88·추출 66 dB), 101coffeemachines(Philips 1200 추출 약 50 dB), Les Numériques·testit·ZPS·Tom’s Guide(에센자 미니 57~70 → 중간값 65 dB), ZPS·testsieger(지니오S 62~69 → 65 dB), Coffeeness·labomaison·barista-global(마그니피카 S 그라인딩 66~79.5 → 71.5 dB). 각 제품 페이지와 `/method` 표에 출처·범위를 적었습니다. 커피머신은 짧은 단편 소음(그라인딩 8~17초·추출 20~30초·스팀 20~30초)이라는 점도 근거 줄과 `/method`에 명시.
+- 기존 드라이기·고데기 스펙·오디오·문구·페이지(URL `/category/hair`, `/item/hair--…`)는 모두 제거(404).
+
+### GenRank.com API v2 사용 경로
 
 모든 요청에 `Authorization: Bearer $GENRANK_API_KEY`, `language=ko`.
 
 | 경로 | 용도 |
 | --- | --- |
-| `GET https://www.genrank.com/api/v2/categories?language=ko` | 전체 657개 카테고리 중 실제 존재하는 가전 5개 선정·확인 |
-| `GET /api/v2/categories/{key}/rankings?language=ko&limit=10` | 최신 측정 주(`2026-12-27`) 상위 10개·점수·지난주 순위 |
+| `GET /api/v2/categories?language=ko` | 전체 657개 카테고리 중 실제 존재하는 가전 5개 선정·확인 |
+| `GET /api/v2/categories/{key}/rankings?language=ko&limit=10` | 최신 측정 주(2026-12-27) 상위 10개·점수·지난주 순위 |
 | `GET /api/v2/categories/{key}/matrix?language=ko&limit=10` | 6개 AI 표면별 4주 합산 언급/시도·가중치 |
-| `GET /api/v2/categories/{key}/questions?language=ko&limit=50` | 카테고리 질문(상위 5개 노출) |
-| `GET https://www.genrank.com/ko-kr/e/{entityId}` | 제품별 GenRank.com 원문 링크 |
+| `GET /api/v2/categories/{key}/questions?language=ko&limit=50` | 질문 텍스트 + 질문 슬러그(질문 원문 링크용) |
+| `https://www.genrank.com/ko-kr/e/{entitySlug}` | 제품별 GenRank.com 원문 링크(화면의 `GenRank 원문 ↗`) |
+| `https://www.genrank.com/ko-kr/c/{key}` | 카테고리 원문 링크 |
+| `https://www.genrank.com/ko-kr/q/{questionSlug}` | 질문 원문 링크 |
 
-### 선정한 5개 카테고리 (2026-W52)
+- AI 표면 6곳(가중치): GPT-6 Luna 25% · Naver AI Briefing 23% · Claude Haiku 5.5 19% · Gemini 3.5 Flash-Lite 16% · Google AI Overviews 9% · Naver AI Tab 8%.
+- `lib/data/snapshot.json`은 API 응답을 그대로 옮긴 스냅샷이며 런타임에는 API를 호출하지 않습니다.
+- **회차 표기**: GenRank.com 웹은 같은 2026-12-27 회차를 “2026-53” 주차로 표기합니다. 이 앱의 라벨 `2026-W52`는 ISO 주 번호 기준이며 같은 회차입니다(화면에는 항상 날짜 `2026-12-27 측정`을 함께 표기).
 
-| 카테고리 | GenRank key | 브랜드 | 질문 | AI 1위 (점수) |
-| --- | --- | ---: | ---: | --- |
-| 스피커 및 홈오디오 | `products-electronics-speakers` | 321 | 5 | 오디오테크니카 AT-LP60X (82.9) |
-| 청소기 및 로봇청소기 | `products-home-vacuums` | 431 | 11 | 로보락 S10 MaxV Ultra (68.3) |
-| 드라이기와 고데기 | `products-beauty-hair-tools` | 96 | 5 | 글램팜 글램뮤즈 터치 플랫 (46.2) |
-| 공기청정기 및 냉난방 가전 | `products-home-air` | 332 | 13 | LG전자 (142.5) |
-| 대형 가전 | `products-home-appliances-major` | 449 | 13 | LG전자 (106.2) |
+## 소음원 dB — 공식·제3자·추정의 구분 (50개)
 
-- 측정 주: **2026-W52** (`week_start` 2026-12-27, 이전 주 2026-12-20), 방법론 7.3
-- AI 표면 6곳(가중치): GPT-6 Luna 25% · Naver AI Briefing 23% · Claude Haiku 5.5 19% · Gemini 3.5 Flash-Lite 16% · Google AI Overviews 9% · Naver AI Tab 8%
-- 각 카테고리 상위 10개 = 50개 제품. `lib/data/snapshot.json`은 API 응답을 그대로 옮긴 스냅샷이며, 런타임에는 API를 호출하지 않습니다.
-
-## 비교 기준 — 법정 야간 소음
-
-환경부·국토교통부 공동부령 **「공동주택 층간소음의 범위와 기준에 관한 규칙」** [시행 2023. 1. 2.] [국토교통부령 제1185호, 환경부령 제1019호] 별표.
-
-| 구분 | 주간 (06:00–22:00) | 야간 (22:00–06:00) |
-| --- | ---: | ---: |
-| 공기전달소음 · 5분 등가소음도(Leq) | 45 dB(A) | **40 dB(A)** |
-| 직접충격소음 · 1분 등가소음도(Leq) | 39 dB(A) | 34 dB(A) |
-| 직접충격소음 · 최고소음도(Lmax) | 57 dB(A) | 52 dB(A) |
-
-- 「공동주택관리법」 제20조는 층간소음에 인접 세대 간 소음(벽간소음)을 포함합니다. 규칙 제3조는 기준 이하가 되도록 하는 **노력 의무**를 정한 것으로, 이 앱은 법적 처벌 기준이 아니라 **비교 기준선**으로 씁니다.
-- 이 기준은 공동주택(아파트·연립·다세대 등)을 위한 것이며, 원룸·오피스텔에는 직접 적용되지 않을 수 있습니다.
-- 2005-06-30 이전 사업승인 공동주택의 직접충격소음 기준은 2025-01-01부터 +2 dB(A)(별표 비고 2). 공기전달소음 기준은 같습니다.
-- 출처: [국가법령정보센터 규칙 본문](https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B3%B5%EB%8F%99%EC%A3%BC%ED%83%9D%20%EC%B8%B5%EA%B0%84%EC%86%8C%EC%9D%8C%EC%9D%98%20%EB%B2%94%EC%9C%84%EC%99%80%20%EA%B8%B0%EC%A4%80%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%B9%99) · [찾기쉬운 생활법령](https://www.easylaw.go.kr/CSA/template/hwp/csm/1409/1-1-1-4/parsed/content.view.html) · 상담: 층간소음 이웃사이센터 1661-2642.
-
-## 소음원 dB — 공식·제3자·추정의 구분
-
-50개 제품의 소음원 dB(옆집 1 m, 밤 11시)는 **제조사 공식 7개 · 제3자 측정 6개 · 추정 37개**입니다. 측정기와 제품 페이지에 배지와 근거를 그대로 표시합니다.
+**제조사 공식 7 · 제3자 측정 15 · 추정 28.** 각 숫자 옆에 한 줄 근거(`lib/specs.ts`의 `EVIDENCE`)를 붙이고, 제품 페이지·`/method` 표에 상세를 적습니다.
 
 | 배지 | 뜻 | 예 |
 | --- | --- | --- |
-| `제조사 공식 dB` | 제조사가 공개한 모드별 소음 | 로보락 S10 MaxV Ultra 표준 64 dB(물걸레 56) · 삼성 비스포크 AI 스팀 울트라 저소음 63 dB(자동 먼지 비움 87) · 위닉스 타워엣지 컴팩트 수면모드 25 dB · 경동나비엔 THE650 39.4 dB · 파세코 PDH-2025FW 41 dB · LG 트롬 건조기 조용조용 56.6 dB · Speed Queen 교반 43 dB |
-| `제3자 측정` | 제3자 시험·벤치마크 | 다나와 2026-07 무선청소기 9종 비교(1 m 표준 최대값: LG 코드제로 A5 68.9 dB · 다이슨 68.4 dB) · 한국소비자원 2026-09 의류관리기 시험(LG 스타일러·삼성 에어드레서 48 dB 이하) · 유닉스 디오 폴드 70 dB |
-| `추정` | 제조사 dB 미공개 → 유형·출력 기준 가정 | 턴테이블 연결 스피커 72 dB · 포터블 스피커 78 dB · 사운드바 82 dB · 액티브 북셀프 78 dB · 판고데기 38 dB · 드라이기 68–70 dB · 침구청소기 74–75 dB · 식기세척기 36–38 dB |
+| `제조사 공식 dB` | 제조사가 공개한 모드별 소음 | 로보락 표준 64 dB · 삼성 스팀 울트라 저소음 63 dB · 위닉스 수면모드 25 dB · 경동나비엔 39.4 dB · 파세코 41 dB · LG 트롬 건조기 조용조용 56.6 dB · Speed Queen 교반 43 dB |
+| `제3자 측정` | 제3자 시험·벤치마크 | 다나와 무선청소기 9종(코드제로 A5 68.9 · 다이슨 68.4 dB) · 한국소비자원 의류관리기 48 dB 이하 · 커피머신 9종 실측(TechRadar·Les Numériques·ZPS 등) |
+| `추정` | 제조사 dB 미공개 → 유형·출력 기준 가정 | 턴테이블 연결 스피커 72 dB · 포터블 스피커 78 dB · 사운드바 82 dB · 드라이기 없음(교체) · 커피머신 라인 항목 2개 · 무선청소기 대표 69 dB · 식기세척기 36~38 dB |
 
-제조사 스펙(출력·주파수·흡입력·용량 등)도 함께 실었습니다. 예: JBL 플립 7 = 35 W RMS(우퍼 25 W + 트위터 10 W) · 60 Hz–20 kHz · SNR > 80 dB / KEF LS50 Wireless II = 최대 음압 108 dB @ 1 m · LF 280 W + HF 100 W / HW-Q990H = 11.1.4채널 · 23개 스피커 · 756 W / 로보락 S10 MaxV Ultra = 36,000 Pa. 전체 출처 목록은 `/method`에 있습니다.
+**전수 검수에서 고친 표기 (2026-12-28)** — 진짜 밤 11시 원룸 사용자 입장에서 전 50개·전 흐름 재점검:
 
-## 벽 통과 모델
+| 검수 항목 | 이전 | 지금 |
+| --- | --- | --- |
+| 고데기·드라이기(소음 없음/밤 소음원 아님) | 카테고리 1개(10개 제품)가 dB를 매김 | 카테고리 교체 → **커피머신** |
+| 턴테이블 3종(AT-LP60X·AT-LP60XBT·데논 DP-29F) | “47.2 dB”가 턴테이블 소리처럼 보임 | 숫자 옆에 **“턴테이블 자체 무음 · 연결 스피커 72 dB 가정 (1 m·야간 청취)”** + 제품 페이지 근거 |
+| 브랜드·라인 항목 10개(LG전자·삼성·Samsung Electronics·Dyson·Breville Bambino 라인·네스프레소 오리지널 라인) | 브랜드에 dB만 매김 | 숫자 옆에 **대표 모델 근거**(예: “LG전자 · 트롬 건조기 조용조용 56.6 dB (인터텍 시험 · 대표 모델 기준)”, “네스프레소 오리지널 라인 · 에센자 미니 실측 57~70 dB 중간값”) |
+| 0.0 dB 표시(위닉스 수면모드 25 dB 등) | “0.0 dB” | **“0 dB(A) 미만”** + 판정 “거의 들리지 않음” (계산 하한 아래라는 뜻을 `/method`에 설명) |
+| dB의 성격 | 숫자만 | 근거 한 줄에 모드·거리·범위 명시(“표준 모드 64 dB”, “1 m 일반 청취 78 dB 가정 (최대 출력 아님)”, “시험별 57~70 dB”). 커피머신은 짧은 단편 소음(8~30초)임을 명시하고 5분 등가 환산을 함께 표시 |
+| 온수매트 2개(일월·스팀보이) | “공기청정·제습 40 dB”, “가습·스팀 35 dB”로 잘못 추정 | GenRank 프로필에서 **전기요·온수매트 전문 브랜드**로 확인해 정정 — 순환 펌프 25 dB 가정, 벽 통과 후 0 미만(거의 들리지 않음) |
+| 같은 dB에 다른 밤 순위 | 47.2 dB 턴테이블 3종이 1·2·3위로 갈림 | **공동 순위**로 묶고 공동 순위 이동은 변동 수에서 제외 |
+| 마이크 진단 “90% 확률” | 검증되지 않은 퍼센트 | **정성 표현(높음/보통/낮음 · 경계면 다시 두드리기)**만 표시 |
+| 두께 자동 적용 | 측정 두께처럼 보임 | “재질 추정 · 두께는 기본값 10 cm(슬라이더로 조정)” 명시 |
+| “제품 50 / 2026-12-27 측정” | 실제 50개 항목·AI 순위 측정일이 모호 | **“상위 50개 항목”**, **“AI 순위 2026-12-27 측정”**으로 표기 |
+| 설명 글(“주저리주저리”) | 홈에 방법론 문단·법정 기준 5불릿·3단계 설명 | 전부 `/method`로 이동. 화면에는 숫자·데이터·조작 대상만. 정직성 배지는 한 줄 |
+| 0 dB를 숫자처럼 보이던 목록·표(“0.0”) | `0.0` | 목록·표·OG·판정 카드 모두 `0 미만` |
 
-- 옥타브 밴드 7개: 63 · 125 · 250 · 500 · 1k · 2k · 4k Hz
-- 투과손실: `TL(f) = 20·log₁₀(m·f) − 47 + 보정` (m = 등가 밀도 × 두께 [kg/m²], 6–68 dB)
-- 밴드 기여: `L_band = L_source + 스펙트럼 가중치 − TL(f)` → 에너지 합산 `L = 10·log₁₀(Σ10^(L_band/10)) − 3 dB` (거리·흡음 보정), 0 dB 미만은 0으로 표시
+**고치지 않은 논쟁 항목(정직하게 남김)**: ① 질량법칙 근사는 현장 측정이 아니고 실제 벽 공진·틈새·배관을 반영하지 않음 — 모델을 바꾸지 않고 `/method`에 한계로 명시. ② 법정 기준(공기전달 5분 등가 40 dB)과 이 앱의 “제품 1대 단순 기여도”는 측정 조건이 다름 — 비교 기준선으로만 씀을 유지. ③ 위닉스·경동나비엔 등 제조사 dB는 특정 모드 기준이라 다른 제품과 조건이 같지 않음 — 각 근거 줄에 모드를 적는 방식으로 처리. ④ 추정 28개는 제조사 dB 미공개 제품이라 없앨 수 없어 배지·근거·범위를 그대로 노출.
 
-| 프리셋 | 구조 | 등가 밀도 | 보정 | 두께 범위 · 기본 |
-| --- | --- | ---: | ---: | --- |
-| 구축 원룸 · 석고보드 | 스터드 + 석고보드 이중 칸막이 | 260 kg/m³ | −7 dB (스터드 공동·공진) | 6–20 cm · 10 cm |
-| 신축 오피스텔 · ALC | ALC 경량기포콘크리트 | 600 kg/m³ | −1.5 dB | 8–20 cm · 12 cm |
-| 아파트 · RC | 철근콘크리트 내력벽 | 2300 kg/m³ | 0 dB | 12–30 cm · 20 cm |
+## 비교 기준 — 법정 야간 소음 (요약)
 
-주요 결과(기본 두께): 스피커 AI 1위 AT-LP60X **47.2 dB(석고 10)** → 32.9 dB(ALC 12) → 15.3 dB(RC 20). 사운드바 HW-Q990H는 57.2 / 42.9 / 25.3 dB. 로보락 S10 MaxV Ultra는 36.1 / 21.8 / 4.2 dB. 위닉스 공기청정기(수면 25 dB)는 석고 10 cm에서도 0.0 dB(사실상 무음).
+환경부·국토교통부 공동부령 「공동주택 층간소음의 범위와 기준에 관한 규칙」 [시행 2023. 1. 2.] 별표 — 공기전달소음 5분 등가소음도 **주간 45 · 야간 40 dB(A)**, 직접충격소음 1분 Leq 39/34, Lmax 57/52. 「공동주택관리법」 제20조는 벽간소음을 포함하며 규칙 제3조는 노력 의무 → **처벌 기준이 아닌 비교 기준선**. 원룸·오피스텔에는 법이 직접 적용되지 않을 수 있음. 전문·출처 링크·예외(2005-06-30 이전 승인 공동주택 +2 dB 등)는 [`/method` 3장](https://beyond-the-wall-eta.vercel.app/method)에 있습니다.
+
+## 벽 통과 모델 (요약)
+
+- 옥타브 밴드 7개(63·125·250·500·1k·2k·4k Hz), `TL(f) = 20·log₁₀(m·f) − 47 + 보정` (6~68 dB), `L = 10·log₁₀(Σ10^(L_band/10)) − 3 dB`, 0 dB 미만은 “0 미만”.
+- 프리셋: 구축 원룸 석고보드(등가 260 kg/m³ · 보정 −7 dB · 6–20 cm · 기본 10) / 신축 오피스텔 ALC(600 · −1.5 · 8–20 · 12) / 아파트 RC(2300 · 0 · 12–30 · 20).
+- 소음원 스펙트럼 7종: music · motor · **grind(그라인더 분쇄음, 신규)** · air · fan · rumble · quiet.
+- 주요 값: AT-LP60X 47.2 → 32.9 → 15.3 dB · Breville Barista Express 48.3 → 33.9 → 16.5 dB · 위닉스 0 미만.
+
+## 독립 검수 (OpenAI Codex CLI, 2026-12-28)
+
+로컬 Codex CLI(기본 모델, `codex exec --sandbox read-only`) 1회 호출로 코드·README·초안·스크린샷을 독립 심사(15개 지적)받아 타당한 항목을 반영했습니다. 주요 반영: 위 표의 온수매트·공동 순위·마이크 정성 표현·두께 기본값·“상위 50개 항목”·“AI 순위 측정일”, 커피머신 5분 등가 환산 표시, 질문 페이지 25개 신설, 19 dB 판정 설명 분리, 첫 화면 “눌러서 마이크를 켠 뒤…” 문구, 모바일 5탭 모두 보이게 수정. **부분 반영**: 5분 등가로 판정 자체를 바꾸지는 않고 환산값을 함께 표시(보수적 비교임을 명시), 커피머신 비교는 “가장 큰 소음 단계 실측 최대” 기준임을 명시, 스피커는 “같은 청취 음량 가정 시나리오”임을 명시.
+
+## 폭별 측정표 (Playwright 실측, 2026-12-28)
+
+`docs/verification-prod.json`의 `measurements.widths` (홈 `/` 기준. 카테고리·제품 페이지도 가로 넘침 0 px):
+
+| 폭 (px) | 홈 가로 넘침 (px) | 카테고리 넘침 (px) | 제품 넘침 (px) | 주요 조작 대상 최소 높이 (px) | 본문 최소 글자 (px) | 입력 최소 글자 (px) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 320 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 360 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 390 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 768 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 1024 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+| 1280 | 0 | 0 | 0 | 44 | 10.0 | 13.3 |
+
+- 측정 대상 조작 요소: `.khero-pad`(두드림 패드) · `.khero-alt`(프리셋) · `.act-btn` · `.playbtn` · `.seg button` · `.preset` · `.knock-btn` · `.prow` · `.index-row` · `.khero-apply` · `input[type=range]`.
+- 최소 글자 10 px는 표·목록의 보조 캡션(예: `턴테이블 · AI 1위`), 9.5 px는 장식 라벨(단위 `dB`, `OVER` 스탬프 등)입니다. 본문 문단은 11~13.5 px, 입력은 13.3 px.
+- **390×844 첫 화면에 보이는 것**(2026-12-28 실측): 상단 바(0–54) · 제목 `AI가 1위로 부른 가전, 밤 11시 벽 너머엔 몇 dB?`(129–196) · **두드림 패드 “폰을 벽에 대고 톡, 톡 두드려 보세요”**(222–508, 286 px) · 저장/실험 안내 한 줄(518–535) · “두드리기 어렵거나 원하면 벽 고르기” 프리셋 3개(549–629) · 계측기 시작(651, 화면 아래로 이어짐). 가로 넘침 0.
+
+## 검증 결과 (2026-12-28)
+
+- **단위 테스트**: Vitest **40/40** (`tests/acoustics.test.ts` 9 · `tests/data.test.ts` 13 · `tests/review.test.ts` 18). 구조 계약(카테고리 5키·제품 50·표면 6곳·질문 슬러그) + 황금값 + 전수 검수(턴테이블 자체 무음 근거·브랜드 대표 모델 근거·0 dB “0 미만”·고데기 없음·커피머신 10개·온수매트 정정) + 발견 문장 일치(50개 중 21개, 벽별 21/2/0) + 주간 상승 목록 + `localStorage` 내 벽 + 공동 순위·5분 등가·질문 25개 검증.
+- **타입·린트·빌드**: `tsc --noEmit` 0 · `eslint .` 0 errors · `next build` 성공(정적 90페이지: `/item/[slug]` 50 · `/category/[id]` 5 · `/question/[slug]` 25 · `/method` · `/` SSR · `/api/og`).
+- **Playwright 검증**: 로컬 `next start` **159/159** · 프로덕션 **159/159**, 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0 (`docs/verification-local.json` · `docs/verification-prod.json`). 항목: 첫 화면 두드림 패널 위치(390×844에서 패드·프리셋 모두 844 안) · 마이크 거부 시 폴백 · 프리셋 저장→재방문 시 저장된 벽(ALC 32.9 dB) 복원 · 카테고리 전환(커피머신 26.5 · Barista Express 48.3 · 5분 등가 35.8 · RC 20 cm 16.5 · 30 cm 13.5) · 기준 이하 필터(커피머신 7/10) · URL 동기화 · 소리 재생·정지 · 판정 카드 캔버스·PNG · 턴테이블 근거 · 0 dB 미만 표기(위닉스) · 브랜드 대표 모델 근거(LG전자) · 제품 메타·JSON-LD·질문 링크 5(자체+GenRank) · 질문 페이지(/question/…) 10행·질문 원문 링크·이웃 질문 4 · 카테고리 10행·엔티티 링크 10·질문 링크 5 · `/method` 50개 표 · 404·옛 `/category/hair` 404 · JS 꺼진 SSR(홈 5,553자·제품 1,872자·카테고리 1,496자·방법 9,750자, 홈 GenRank 링크 76개) · `/api/health` · sitemap 82 · robots · `/api/og` 4종.
+- **가상 마이크 두드림 파이프라인**: Chrome headless `--use-fake-device-for-media-stream` + `--use-file-for-fake-audio-capture`(합성 두드림 WAV 2회, 175 Hz·잔향 약 280 ms)로 클릭 → “듣는 중 0/2” → 결과 “속이 빈 경량벽(석고보드 계열) · 높음 · 공진 173 Hz · 잔향 283 ms · 저역 99%” → “이 벽으로 계산” 저장·스크롤까지 확인. **가상 입력이며 실제 폰 마이크·실제 벽은 아직 검증하지 않았습니다.**
+- 안전: 저장소 추적 파일·화면에 `GENRANK_API_KEY` 값 없음(`grk_`/`vcp_`/`ghp_` 패턴 0건). API 키는 `scripts/fetch-genrank.mjs`(GitHub Actions secret)에서만 환경변수로 읽습니다.
 
 ## 한계 (정직하게)
 
 1. **현장 측정이 아닙니다.** 질량법칙 근사라 실제 벽의 공진·일치효과·틈새·배관·창문을 반영하지 않습니다.
-2. **단일 소음원 가정**(한 제품이 같은 모드로 계속 울림). 실내 반사·거리·면적·복도 전달은 단순화했습니다.
-3. **dB(A) 근사** — 저주파 웅웅거림은 A보정에서 깎이지만 실제로는 더 거슬릴 수 있어 밴드별 막대를 함께 보여 줍니다.
-4. **법정 기준과 측정 조건이 다릅니다.** 기준은 5분 등가소음도(내 방), 이 앱은 제품 1대의 단순화된 기여도입니다. 판정은 참고용입니다.
-5. **폰 마이크 두드림 진단은 실험적 추정**이며 정확한 계측기가 아닙니다.
-6. **소리 재생은 합성음**에 벽 로우패스를 입힌 것으로 실제 녹음이 아닙니다.
-7. 브랜드 단위 엔티티(LG전자, Dyson 등)는 대표 모델을 기준으로 추정했고 그 사실을 제품 페이지에 적었습니다.
+2. **단일 소음원 가정** — 한 제품이 같은 모드로 계속 울린다고 놓은 값. 커피머신은 실제로 8~30초 단편 소음입니다.
+3. **dB(A) 근사** — 저음 웅웅거림은 A보정에서 깎이지만 실제로는 더 거슬릴 수 있어 밴드별 막대를 함께 보여 줍니다.
+4. **법정 기준과 측정 조건이 다릅니다** — 기준은 5분 등가소음도(내 방), 이 앱은 제품 1대의 단순화된 기여도. 원룸·오피스텔은 법 적용 밖일 수 있어 비교 기준선으로만 씁니다.
+5. **폰 마이크 두드림 진단은 실험적 추정** — 실기기 보정 중이며 정확한 계측기가 아닙니다.
+6. **소리 재생은 합성음** — 실제 녹음이 아닙니다.
+7. **브랜드·라인 항목**은 대표 모델 기준 추정이며 숫자 옆에 명시했습니다. **추정 28개**는 제조사 dB 미공개라서 남아 있습니다.
+8. 이 회차 스냅샷에서 10등급 전부·카테고리별 일부는 AI 순위와 밤 순위가 같지 않으며(같은 dB는 공동 순위), 순위는 매주 바뀝니다.
+9. **커피머신 등 짧게 작동하는 소음**은 5분 등가소음도로 환산한 값(예: 17초 그라인딩 48.3 → 35.8 dB)을 함께 표시하지만, 화면의 기준선 판정은 작동 중 최대 소음 기준의 **보수적 비교**입니다.
+10. **온수매트 2개**(일월·스팀보이)는 실측 dB가 없어 25 dB 가정이며, 벽 통과 후 0 미만으로 계산됩니다. **마이크 진단 가능성**은 검증된 확률이 아닌 정성 표현입니다.
 
 ## 기술 스택과 구조
 
@@ -120,18 +184,17 @@ Next.js 15.5(App Router) · React 19 · TypeScript · Web Audio API · Canvas 2D
 ```text
 app/
   layout.tsx · page.tsx (SSR, searchParams c/i/w/t) · globals.css
-  item/[slug]/page.tsx (50 SSG) · category/[id]/page.tsx (5 SSG) · method/page.tsx
-  api/og/route.tsx (동적 OG) · api/health/route.ts · sitemap.ts · robots.ts · not-found.tsx · error.tsx
+  item/[slug]/page.tsx (50 SSG) · category/[id]/page.tsx (5 SSG) · question/[slug]/page.tsx (25 SSG) · method/page.tsx
+  api/og/route.tsx · api/health/route.ts · sitemap.ts · robots.ts · not-found.tsx · error.tsx
 components/
+  HomeExperience.tsx (첫 화면·계측기 공유 상태 + localStorage) · KnockHero.tsx (첫 화면 두드림)
   WallLab.tsx (계측기) · ItemMeter.tsx · KnockDiagnosis.tsx · VerdictCard.tsx · SpectrumBars.tsx · TopBar.tsx
 lib/
-  acoustics.ts (질량법칙·스펙트럼·판정) · audio.ts (Web Audio 엔진) · specs.ts (50개 제품 스펙·dB 근거)
+  acoustics.ts · insights.ts (발견 문장 계산) · prefs.ts (내 벽 저장) · audio.ts · specs.ts (50개 스펙·EVIDENCE)
   data.ts · data/snapshot.json (GenRank 2026-W52) · site.ts · types.ts
-scripts/
-  fetch-genrank.mjs (주간 갱신) · source/…
-.github/workflows/refresh-genrank.yml
-tests/ acoustics.test.ts · data.test.ts (22 tests)
-docs/screenshots/ · docs/verification-prod.json
+scripts/fetch-genrank.mjs (주간 갱신) · .github/workflows/refresh-genrank.yml
+tests/ acoustics.test.ts · data.test.ts · review.test.ts (40 tests)
+docs/screenshots/ · docs/verification-local.json · docs/verification-prod.json · docs/genrank-submission.md
 ```
 
 ## 로컬 실행
@@ -143,32 +206,19 @@ npm install
 #   GENRANK_API_KEY=...                                (주간 갱신 스크립트 전용, 런타임에는 불필요)
 
 npm run dev        # http://localhost:3000
-npm test           # vitest 22개
-npm run build      # next build (50 item + 5 category + method + api)
+npm test           # vitest 40개
+npm run build      # next build (50 item + 5 category + 25 question + method + api)
 npm run data:fetch # GenRank API v2 → lib/data/snapshot.json 주간 갱신 (GENRANK_API_KEY 필요)
 ```
 
-`.env.example` 참고. `GENRANK_API_KEY`는 `scripts/fetch-genrank.mjs`에서만 환경변수로 읽으며 코드·로그·커밋에 남지 않습니다.
-
 ## 주간 자동 갱신
 
-`.github/workflows/refresh-genrank.yml` — 매주 월요일 09:00 KST(00:00 UTC)에 실행되며, 저장소 secret `GENRANK_API_KEY`가 없으면 안내만 남기고 건너뜁니다.
-
-1. `node scripts/fetch-genrank.mjs [--week YYYY-MM-DD]`가 5개 카테고리의 `rankings`·`matrix`·`questions`를 받아 `lib/data/snapshot.json`을 다시 씁니다.
-2. `npm ci && npm test`로 스냅샷 계약(5개 카테고리·10개 제품·순위 1~10·표면 6곳 등)을 검증합니다.
-3. 바뀐 게 있으면 `data/genrank-YYYY-Www` 브랜치에 커밋하고 PR을 엽니다(사람이 검토 후 병합). 스펙 표에 없는 신제품이 들어오면 유형별 기본 추정값(`FALLBACK_SPECS`)으로 자동 표시됩니다.
-
-## 검증 결과 (2026-12-28)
-
-- **단위 테스트**: Vitest 22/22 통과 (`tests/acoustics.test.ts` 9 · `tests/data.test.ts` 13). 구조 계약(5개 카테고리 키·제품 50개·순위 1~10·표면 6곳·언급≤시도·slug 유일·URL 상태 파싱·스펙 폴백)과 황금값(AT-LP60X 47.2 dB · JBL 플립 7 53.2 dB · 로보락 36.1 dB · RC 5.1 dB · 위닉스 0.0 dB · 판정 경계 40.0=edge / 40.1=over · 두께·프리셋 단조성)을 검증해, 주간 랭킹이 바뀌어도 계약 테스트는 깨지지 않습니다. 2026-W52의 실제 값(카테고리 5개 브랜드 수 321/431/96/332/449, 배지 공식 7·제3자 6·추정 37)은 `docs/verification-prod.json`에 남겼습니다.
-- **타입체크·린트·빌드**: `tsc --noEmit` 0, `eslint .` 0 errors, `next build` 성공(65개 정적 페이지 생성, `/item/[slug]` 50 SSG · `/category/[id]` 5 SSG · `/` SSR · `/api/og`).
-- **Playwright 프로덕션 검증**(https://beyond-the-wall-eta.vercel.app, 모바일 390×844 · 데스크톱 1280×720): **65/65 체크 통과**, 콘솔 에러 0, 페이지 에러 0, 가로 넘침 0 (`docs/verification-prod.json`). 확인 항목: 첫 SSR 47.2 dB, 카테고리 전환(청소기 36.1·파나소닉 47.1·ALC 32.8), 대형 가전 RC 5.1, 밤 순위 첫 제품(삼성 비스포크 식기세척기), URL 동기화(c/i/w/t), 두께 30 cm, 소리 재생·정지·모드 토글, 판정 카드 캔버스 드로잉·PNG 다운로드(`beyond-the-wall-major-1위.png` 등), 폰 마이크 없는 환경의 폴백 UI, `/item/…` 고유 title·description·og:image·JSON-LD, `/category/vacuums` 10행, `/method` 법령 인용, 404, JS 꺼진 SSR 본문(≥2,500자·제품 링크 50개), `/api/health`, sitemap 57 URL, robots, `/api/og` 3종(기본·공유·제품).
-- 로컬 `next start` 검증도 동일하게 65/65 통과(`docs/verification-local.json`).
-- 실제 기기에서 확인이 필요한 부분: **폰 마이크 두드림 진단**(실제 벽에서의 공진·감쇠 임계값, 권한 UX), **스피커/헤드폰 실청취**(원본과 벽 통과의 체감 차이), iOS Safari Web Audio 동작.
+`.github/workflows/refresh-genrank.yml` — 매주 월요일 09:00 KST(00:00 UTC), 저장소 secret `GENRANK_API_KEY` 필요(없으면 안내 후 건너뜀). `scripts/fetch-genrank.mjs`가 5개 카테고리(커피머신 포함)의 `rankings`·`matrix`·`questions`를 받아 `lib/data/snapshot.json`을 다시 쓰고, `npm ci && npm test` 검증 후 바뀐 게 있으면 `data/genrank-YYYY-Www` 브랜치 PR을 엽니다. 질문은 텍스트와 슬러그를 함께 저장합니다. 스펙 표에 없는 신제품은 유형별 기본 추정값으로 자동 표시됩니다.
 
 ## 출처와 라이선스
 
 - 랭킹·점수·AI 언급 데이터: **출처: GenRank.com** (GenRank.com Data 이용 약관 제3조 — 출처를 밝히고, 가공 추정치를 GenRank의 공식 결과인 것처럼 제시하지 않음).
 - 법령: 국가법령정보센터 「공동주택 층간소음의 범위와 기준에 관한 규칙」.
-- 제조사·제3자 스펙 출처: 각 제품 페이지와 `/method`의 "공식 스펙 출처" 목록 참고.
+- 제조사·제3자 스펙 출처: 각 제품 페이지와 `/method`의 “공식 스펙 출처” 목록.
+- GenRank 제출 양식용 초안: [`docs/genrank-submission.md`](docs/genrank-submission.md)
 - 이 저장소의 코드는 공모전 출품·열람 목적으로 공개합니다.

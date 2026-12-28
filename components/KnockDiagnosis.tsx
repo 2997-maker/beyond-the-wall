@@ -17,7 +17,7 @@ interface KnockResult {
   cm: number;
   label: string;
   material: string;
-  confidence: number;
+  level: string;
   freqHz: number;
   decayMs: number;
   lowRatio: number;
@@ -86,7 +86,8 @@ export function KnockDiagnosis({ onApply }: Props) {
     const freqScore = clamp((360 - freqHz) / (360 - 80), 0, 1);
     const lowScore = clamp((lowRatio - 0.3) / 0.45, 0, 1);
     const hollow = 0.5 * decayScore + 0.3 * freqScore + 0.2 * lowScore;
-    const pGypsum = Math.round(clamp(hollow, 0.01, 0.99) * 100);
+    const borderline = (hollow > 0.45 && hollow < 0.65) || (hollow > 0.15 && hollow < 0.35);
+    const level = borderline ? '낮음 · 다시 두드려 보기' : hollow >= 0.72 || hollow <= 0.12 ? '높음' : '보통';
 
     let wallId: WallId;
     if (hollow >= 0.55) wallId = 'gypsum';
@@ -100,7 +101,7 @@ export function KnockDiagnosis({ onApply }: Props) {
       cm: wall.defaultCm,
       label: isHollow ? '속이 빈 경량벽 (석고보드 계열)' : wallId === 'rc' ? '단단한 철근콘크리트 (RC 계열)' : '단단한 경량 콘크리트 (ALC 계열)',
       material: wall.material,
-      confidence: isHollow ? pGypsum : 100 - pGypsum,
+      level,
       freqHz: Math.round(freqHz),
       decayMs: Math.round(decayMs),
       lowRatio: Math.round(lowRatio * 100) / 100,
@@ -354,23 +355,17 @@ export function KnockDiagnosis({ onApply }: Props) {
   return (
     <div className="knock">
       <div className="knock-head">
-        <span className="knock-kicker">EXPERIMENT · 휴대폰 마이크</span>
+        <span className="knock-kicker">휴대폰 마이크</span>
         <span className="knock-badge">추정 보조</span>
       </div>
 
       {phase === 'idle' && (
         <>
-          <p className="knock-desc">
-            폰 마이크를 벽에 바짝 대고 <b>톡, 톡 두 번</b> 두드려 보세요. 울림의 낮은 공진 주파수와 잔향이 끊기는 시간으로{' '}
-            <b>속이 빈 경량벽</b>인지 <b>단단한 ALC/RC</b>인지 추정합니다.
-          </p>
+          <p className="knock-desc">폰을 벽에 대고 <b>톡 두 번</b> 두드리면 울림으로 벽을 추정합니다.</p>
           <button type="button" className="knock-btn" onClick={() => void start()}>
             두드려서 벽 진단하기
           </button>
-          <p className="knock-note">
-            정확한 계측기가 아닙니다. 벽 두께·마감·가구·주변 소음에 따라 달라지므로 참고용으로만 쓰고, 결과는 아래 프리셋과 두께 슬라이더로
-            이어서 조정하세요.
-          </p>
+          <p className="knock-note">실험적 추정 · 결과는 아래 프리셋과 두께에 적용됩니다</p>
         </>
       )}
 
@@ -401,7 +396,7 @@ export function KnockDiagnosis({ onApply }: Props) {
       {phase === 'result' && result && (
         <div className="knock-result" role="status">
           <p className="knock-result-label">
-            추정: <b>{result.label}</b> · {result.confidence}%
+            추정: <b>{result.label}</b> · 가능성 {result.level}
           </p>
           <dl className="knock-stats">
             <div>
@@ -418,7 +413,7 @@ export function KnockDiagnosis({ onApply }: Props) {
             </div>
           </dl>
           <p className="knock-note">
-            두드린 소리 {result.knocks}회 평균 · 실험적 추정치입니다. 이 벽 프리셋으로 아래 계측기를 바꿔 이어서 볼 수 있어요.
+            두드림 {result.knocks}회 평균 · 실험적 추정
           </p>
           <div className="knock-actions">
             <button type="button" className="knock-btn" onClick={applyResult}>

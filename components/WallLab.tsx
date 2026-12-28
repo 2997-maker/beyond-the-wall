@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BASIS_LABEL,
   NIGHT_AIR_LEQ_DB,
   SPECTRUM_LABEL,
   WALLS,
   WALL_ORDER,
   audioCutoffHz,
   audioWallGain,
+  formatDb,
+  leq5MinDb,
   meterPercent,
   sourceBandLevels,
   throughBandLevels,
@@ -26,28 +27,17 @@ import { SpectrumBars } from './SpectrumBars';
 import { VerdictCard } from './VerdictCard';
 
 interface Props {
-  initial: LabState;
+  value: LabState;
+  onChange: (next: LabState) => void;
   categories: CategoryView[];
   weekLabel: string;
+  weekStart: string;
 }
 
-const CATEGORY_READING: Record<string, string> = {
-  speakers:
-    '음악은 저음(63–250 Hz)에 에너지가 실려 있어 석고보드 같은 가벼운 벽을 잘 통과합니다. 턴테이블은 자체 스피커가 없어 연결 스피커 음량(72 dB 가정)으로 계산했고, 사운드바(82 dB 가정)는 같은 벽에서도 더 크게 남습니다.',
-  vacuums:
-    '청소기 소리는 모터의 중저음(125–500 Hz)에 몰려 있어 석고보드 벽에서는 30–40 dB대로 남지만 ALC·RC에서는 대부분 사라집니다. 제조사가 저소음 모드 dB를 공개한 제품이 밤 순위에서 유리합니다.',
-  hair: '드라이기의 고주파 바람(1–4 kHz)은 벽을 잘 통과하지 못해 석고보드에서도 34–36 dB대입니다. 모터가 없는 고데기·판고데기는 사실상 무음에 가깝습니다.',
-  air: '공기청정기·제습기의 팬 소음은 400–1,000 Hz에 퍼져 있어 표준 풍량이어도 벽 너머로는 10 dB 안팎에 그칩니다. 수면모드 25 dB 제품은 사실상 들리지 않습니다.',
-  major:
-    '세탁기·건조기의 드럼 저주파(48–125 Hz)는 질량이 큰 RC 벽도 일부 통과하지만 석고보드에서는 30 dB대까지 올라갑니다. 반대로 식기세척기·의류관리기는 고주파 팬·스팀 소음이라 훨씬 적게 남습니다.',
-};
-
-export function WallLab({ initial, categories, weekLabel }: Props) {
-  const [catId, setCatId] = useState(initial.categoryId);
-  const [itemSlug, setItemSlug] = useState(initial.itemSlug);
-  const [wallId, setWallId] = useState<WallId>(initial.wallId);
-  const [cm, setCm] = useState(initial.cm);
+export function WallLab({ value, onChange, categories, weekLabel, weekStart }: Props) {
+  const { categoryId: catId, itemSlug, wallId, cm } = value;
   const [sortMode, setSortMode] = useState<'ai' | 'night'>('ai');
+  const [onlyPass, setOnlyPass] = useState(false);
   const [audioMode, setAudioMode] = useState<AudioMode>('wall');
   const [playing, setPlaying] = useState(false);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
@@ -66,18 +56,22 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
   const verdict = useMemo(() => verdictOf(db), [db]);
   const nightRows = useMemo(() => nightOrder(category, wallId, cm), [category, wallId, cm]);
   const currentRow = nightRows.find((r) => r.item.slug === item.slug) ?? nightRows[0];
-  const flips = nightRows.filter((r) => r.delta !== 0).length;
+  const flips = nightRows.filter((r) => r.delta !== 0 && !r.tied).length;
+  const passRows = nightRows.filter((r) => r.db <= NIGHT_AIR_LEQ_DB);
 
   const sortedRows = useMemo(() => {
     const rows = nightRows.map((r) => ({
       item: r.item,
       db: r.db,
       nightRank: r.nightRank,
+      tied: r.tied,
       delta: r.delta,
     }));
     if (sortMode === 'night') return rows.sort((a, b) => a.nightRank - b.nightRank);
     return rows.sort((a, b) => a.item.rank - b.item.rank);
   }, [nightRows, sortMode]);
+
+  const listRows = onlyPass ? sortedRows.filter((r) => r.db <= NIGHT_AIR_LEQ_DB) : sortedRows;
 
   const bandSource = useMemo(() => sourceBandLevels(item.spec.sourceDb, item.spec.spectrum), [item]);
   const bandThrough = useMemo(
@@ -125,30 +119,39 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
       if (!next) return;
       const wantedRank = item.rank;
       const nextItem = next.items.find((it) => it.rank === wantedRank) ?? next.items[0];
-      setCatId(next.id);
-      setItemSlug(nextItem.slug);
+      onChange({ categoryId: next.id, itemSlug: nextItem.slug, wallId, cm });
       setSortMode('ai');
+      setOnlyPass(false);
     },
-    [categories, item.rank],
+    [categories, cm, item.rank, onChange, wallId],
   );
 
-  const selectWall = useCallback((id: WallId) => {
-    setWallId(id);
-    setCm(WALLS[id].defaultCm);
-  }, []);
+  const selectWall = useCallback(
+    (id: WallId) => {
+      onChange({ categoryId: catId, itemSlug: item.slug, wallId: id, cm: WALLS[id].defaultCm });
+    },
+    [catId, item.slug, onChange],
+  );
 
-  const applyKnock = useCallback((id: WallId, nextCm: number) => {
-    setWallId(id);
-    setCm(nextCm);
-  }, []);
+  const applyKnock = useCallback(
+    (id: WallId, nextCm: number) => {
+      onChange({ categoryId: catId, itemSlug: item.slug, wallId: id, cm: nextCm });
+    },
+    [catId, item.slug, onChange],
+  );
 
   const onRange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const v = Number(e.target.value);
       if (!Number.isFinite(v)) return;
-      setCm(Math.min(wall.maxCm, Math.max(wall.minCm, Math.round(v))));
+      onChange({
+        categoryId: catId,
+        itemSlug: item.slug,
+        wallId,
+        cm: Math.min(wall.maxCm, Math.max(wall.minCm, Math.round(v))),
+      });
     },
-    [wall.maxCm, wall.minCm],
+    [catId, item.slug, onChange, wall.maxCm, wall.minCm, wallId],
   );
 
   const togglePlay = useCallback(async () => {
@@ -164,7 +167,7 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
       setPlaying(true);
     } catch {
       setPlaying(false);
-      setAudioNotice('이 브라우저에서는 소리를 재생할 수 없습니다(Web Audio 미지원 또는 차단). 표와 dB 값으로 계속 확인해 주세요.');
+      setAudioNotice('이 브라우저에서는 소리를 재생할 수 없습니다. dB 값으로 계속 확인해 주세요.');
     }
   }, [catId, playing, settings]);
 
@@ -181,7 +184,7 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             onClick={() => selectCategory(c.id)}
           >
             <span className="rail-no">0{idx + 1}</span>
-            <span className="rail-name">{c.shortName}</span>
+            <span className="rail-name">{c.shortName.replace(/·.*$/, '')}</span>
             <span className="rail-count">{c.items.length}</span>
           </button>
         ))}
@@ -193,7 +196,9 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             <p className="inst-scene">
               밤 11시 · {wall.name} · {wall.material} <b>{cm} cm</b>
             </p>
-            <p className="inst-week">GenRank {weekLabel}</p>
+            <p className="inst-week">
+              AI 순위 {weekStart} 측정 · {weekLabel}
+            </p>
           </div>
 
           <div className="wallviz" aria-hidden="true">
@@ -214,15 +219,17 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
           <div className="readout">
             <div className="readout-main">
               <span className="readout-num" data-verdict={verdict.id}>
-                {db.toFixed(1)}
+                {db <= 0 ? '0' : db.toFixed(1)}
               </span>
-              <span className="readout-unit">dB(A)</span>
+              <span className="readout-unit">{db <= 0 ? 'dB(A) 미만' : 'dB(A)'}</span>
             </div>
             <span className={`verdict verdict--${verdict.id}`}>
               {verdict.label}
               <small>{verdict.stamp}</small>
             </span>
           </div>
+
+          <p className="inst-evidence">{item.evidence}</p>
 
           <div className="gauge" aria-hidden="true">
             <div className="gauge-track">
@@ -238,15 +245,15 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             </div>
           </div>
 
-          <p className="inst-verdict-line">{verdict.description}</p>
-
           <div className="flip-line">
             <span className="flip-chip">AI {item.rank}위</span>
             <span className="flip-arrow" aria-hidden="true">
               →
             </span>
-            <span className="flip-chip flip-chip--night">밤 벽 너머 {currentRow.nightRank}위</span>
-            {currentRow.delta !== 0 && (
+            <span className="flip-chip flip-chip--night">
+              밤 벽 너머 {currentRow.nightRank}위{currentRow.tied ? ' (공동)' : ''}
+            </span>
+            {currentRow.delta !== 0 && !currentRow.tied && (
               <span className={`flip-delta ${currentRow.delta > 0 ? 'up' : 'down'}`}>
                 {currentRow.delta > 0 ? `▲${currentRow.delta}` : `▼${-currentRow.delta}`}
               </span>
@@ -254,13 +261,34 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             <span className="flip-note">이 카테고리 10개 중</span>
           </div>
 
+          {item.spec.dutySec && (
+            <p className="inst-burst">
+              1회 {item.spec.dutyLabel ?? '작동'} 약 {item.spec.dutySec}초 · 그 순간이 5분 내내 이어졌다고 놓은 보수적 비교 → 5분 등가{' '}
+              <b>{formatDb(leq5MinDb(db, item.spec.dutySec))} dB(A)</b>
+            </p>
+          )}
+
           <p className="inst-meta">
-            {item.spec.kind} · 점수 <b>{item.score.toFixed(1)}</b> · AI 6곳 중{' '}
+            {item.spec.kind} · GenRank 점수 <b>{item.score.toFixed(1)}</b> · AI 6곳 중{' '}
             <b>
               {item.mentions}/{item.trials}
             </b>
-            회 언급 · 소음원 <b>{item.spec.sourceDb} dB</b>({BASIS_LABEL[item.spec.basis]})
+            회 언급
           </p>
+
+          <div className="lab-actions">
+            <button
+              type="button"
+              className={`act-btn ${onlyPass ? 'on' : ''}`}
+              aria-pressed={onlyPass}
+              onClick={() => setOnlyPass((v) => !v)}
+            >
+              이 벽에서 40 dB 이하만 보기 <b>{passRows.length}/{nightRows.length}</b>
+            </button>
+            <button type="button" className="act-btn" onClick={() => setCardOpen(true)}>
+              판정 카드 저장
+            </button>
+          </div>
 
           <div className="listen">
             <div className="listen-head">
@@ -300,7 +328,7 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             </div>
             {playing && (
               <p className="listen-hint" role="status">
-                이어폰·헤드폰은 작은 음량으로. 원본과 벽 통과를 번갈아 들어 보세요. 실제 음압이 아니라 음색과 상대 크기를 재생합니다.
+                이어폰은 작은 음량으로 · 합성음, 음색과 상대 크기만 재생
               </p>
             )}
             {audioNotice && (
@@ -318,19 +346,6 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             <a href={genrankEntityUrl(item.entityId)} target="_blank" rel="noreferrer noopener" className="link-line">
               GenRank 원문 ↗
             </a>
-            <button type="button" className="link-line link-btn" onClick={() => setCardOpen(true)}>
-              옆집 통과 판정 카드
-            </button>
-          </div>
-
-          <div className="inst-reading">
-            <span className="lab-label">이 숫자를 읽는 법</span>
-            <p className="inst-reading-now">
-              지금 고른 제품 · {item.name} — AI {item.rank}위 → 이 벽({wall.short} {cm} cm)에서 10개 중 {currentRow.nightRank}위,{' '}
-              {db.toFixed(1)} dB(A)
-              {currentRow.delta !== 0 ? ` (${currentRow.delta > 0 ? `▲${currentRow.delta}` : `▼${-currentRow.delta}`})` : ''}
-            </p>
-            <p className="inst-reading-dim">{CATEGORY_READING[category.id]}</p>
           </div>
         </div>
 
@@ -338,7 +353,6 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
           <div className="block">
             <div className="block-head">
               <span className="lab-label">벽 구조</span>
-              <span className="block-note">한국 주거 3종 프리셋</span>
             </div>
             <div className="presets" role="group" aria-label="벽 프리셋">
               {WALL_ORDER.map((id) => {
@@ -383,7 +397,6 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
             />
             <div className="range-scale" aria-hidden="true">
               <span>{wall.minCm} cm</span>
-              <span>{wall.hint}</span>
               <span>{wall.maxCm} cm</span>
             </div>
           </div>
@@ -392,7 +405,9 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
 
           <div className="block">
             <div className="block-head block-head--list">
-              <span className="lab-label">GenRank 상위 10개</span>
+              <span className="lab-label">
+                GenRank 상위 10개 · {weekStart} 측정
+              </span>
               <div className="seg seg--sort" role="group" aria-label="목록 정렬">
                 <button
                   type="button"
@@ -413,35 +428,54 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
               </div>
             </div>
             <p className="block-note">
-              이 벽 조건에서 순위가 바뀐 제품 <b>{flips}/10</b>
+              이 벽 조건에서 순위가 바뀐 제품 <b>{flips}/10</b> <small>(같은 dB 공동 순위는 제외)</small>
+              {onlyPass ? ` · 40 dB 이하 ${passRows.length}개만 표시 중` : ''}
             </p>
-            <ol className="plist">
-              {sortedRows.map((row) => (
-                <li key={row.item.slug}>
-                  <button
-                    type="button"
-                    className={`prow ${row.item.slug === item.slug ? 'on' : ''}`}
-                    aria-pressed={row.item.slug === item.slug}
-                    onClick={() => setItemSlug(row.item.slug)}
-                  >
-                    <span className="prow-rank">{sortMode === 'ai' ? row.item.rank : row.nightRank}</span>
-                    <span className="prow-body">
-                      <span className="prow-name">{row.item.name}</span>
-                      <span className="prow-sub">
-                        {row.item.spec.kind} · AI {row.item.rank}위
-                        {row.delta !== 0
-                          ? ` · 밤 ${row.nightRank}위 ${row.delta > 0 ? `▲${row.delta}` : `▼${-row.delta}`}`
-                          : ''}
+            {listRows.length === 0 ? (
+              <p className="plist-empty">
+                이 벽에서 40 dB 이하로 들리는 제품이 없습니다 ({passRows.length}/{nightRows.length}). 벽 구조를 바꿔 보세요.
+              </p>
+            ) : (
+              <ol className="plist">
+                {listRows.map((row) => (
+                  <li key={row.item.slug} className="pitem">
+                    <button
+                      type="button"
+                      className={`prow ${row.item.slug === item.slug ? 'on' : ''}`}
+                      aria-pressed={row.item.slug === item.slug}
+                      onClick={() => onChange({ categoryId: catId, itemSlug: row.item.slug, wallId, cm })}
+                    >
+                      <span className="prow-rank">{sortMode === 'ai' ? row.item.rank : row.nightRank}</span>
+                      <span className="prow-body">
+                        <span className="prow-name">{row.item.name}</span>
+                        <span className="prow-sub">
+                          {row.item.spec.kind} · AI {row.item.rank}위
+                          {row.delta !== 0
+                            ? ` · 밤 ${row.nightRank}위${row.tied ? '(공동)' : ''} ${row.delta > 0 ? `▲${row.delta}` : `▼${-row.delta}`}`
+                            : ''}
+                        </span>
                       </span>
-                    </span>
-                    <span className="prow-db">
-                      {row.db.toFixed(1)}
-                      <small>dB</small>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
+                      <span className="prow-db">
+                        {row.db <= 0 ? '0 미만' : row.db.toFixed(1)}
+                        <small>dB</small>
+                      </span>
+                    </button>
+                    <a
+                      className="prow-src"
+                      href={genrankEntityUrl(row.item.entityId)}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`${row.item.name} GenRank 원문`}
+                    >
+                      ↗
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
+            <p className="plist-foot">
+              출처: GenRank.com ({weekLabel}, {weekStart} 측정) · 야간 기준 40 dB(A) 이하 {passRows.length}/{nightRows.length}
+            </p>
           </div>
         </div>
       </div>
@@ -458,6 +492,8 @@ export function WallLab({ initial, categories, weekLabel }: Props) {
         nightRank={currentRow.nightRank}
         flipCount={flips}
         shareUrl={shareUrl}
+        weekLabel={weekLabel}
+        weekStart={weekStart}
       />
     </section>
   );

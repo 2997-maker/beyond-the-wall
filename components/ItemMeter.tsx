@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BASIS_LABEL,
   NIGHT_AIR_LEQ_DB,
   SPECTRUM_LABEL,
   WALLS,
   WALL_ORDER,
   audioCutoffHz,
   audioWallGain,
+  formatDb,
+  leq5MinDb,
   meterPercent,
   sourceBandLevels,
   throughBandLevels,
@@ -19,6 +20,7 @@ import {
 } from '@/lib/acoustics';
 import { WallAudioEngine, type AudioMode, type AudioSettings } from '@/lib/audio';
 import { homeHref, nightOrder } from '@/lib/data';
+import { genrankEntityUrl } from '@/lib/site';
 import type { CategoryView, ItemView } from '@/lib/types';
 import { SpectrumBars } from './SpectrumBars';
 
@@ -42,7 +44,8 @@ export function ItemMeter({ item, category }: Props) {
   );
   const verdict = verdictOf(db);
   const rows = useMemo(() => nightOrder(category, wallId, cm), [category, wallId, cm]);
-  const nightRank = rows.find((r) => r.item.slug === item.slug)?.nightRank ?? item.rank;
+  const currentRow = rows.find((r) => r.item.slug === item.slug);
+  const nightRank = currentRow?.nightRank ?? item.rank;
   const bandSource = useMemo(() => sourceBandLevels(item.spec.sourceDb, item.spec.spectrum), [item]);
   const bandThrough = useMemo(
     () => throughBandLevels(item.spec.sourceDb, item.spec.spectrum, wall, cm).map((v) => Math.max(0, v)),
@@ -85,7 +88,7 @@ export function ItemMeter({ item, category }: Props) {
       setPlaying(true);
     } catch {
       setPlaying(false);
-      setNotice('이 브라우저에서는 소리를 재생할 수 없습니다(Web Audio 미지원 또는 차단).');
+      setNotice('이 브라우저에서는 소리를 재생할 수 없습니다.');
     }
   }, [item.categoryId, playing, settings]);
 
@@ -128,7 +131,6 @@ export function ItemMeter({ item, category }: Props) {
           />
           <div className="range-scale" aria-hidden="true">
             <span>{wall.minCm} cm</span>
-            <span>{wall.hint}</span>
             <span>{wall.maxCm} cm</span>
           </div>
         </div>
@@ -138,15 +140,16 @@ export function ItemMeter({ item, category }: Props) {
         <div className="readout">
           <div className="readout-main">
             <span className="readout-num" data-verdict={verdict.id}>
-              {db.toFixed(1)}
+              {db <= 0 ? '0' : db.toFixed(1)}
             </span>
-            <span className="readout-unit">dB(A)</span>
+            <span className="readout-unit">{db <= 0 ? 'dB(A) 미만' : 'dB(A)'}</span>
           </div>
           <span className={`verdict verdict--${verdict.id}`}>
             {verdict.label}
             <small>{verdict.stamp}</small>
           </span>
         </div>
+        <p className="inst-evidence">{item.evidence}</p>
         <div className="gauge" aria-hidden="true">
           <div className="gauge-track">
             <span className="gauge-fill" style={{ width: `${meterPercent(db)}%` }} />
@@ -160,15 +163,24 @@ export function ItemMeter({ item, category }: Props) {
             <span>60</span>
           </div>
         </div>
-        <p className="inst-verdict-line">{verdict.description}</p>
         <div className="flip-line">
           <span className="flip-chip">AI {item.rank}위</span>
           <span className="flip-arrow" aria-hidden="true">
             →
           </span>
-          <span className="flip-chip flip-chip--night">밤 벽 너머 {nightRank}위</span>
-          <span className="flip-note">{wall.name} {cm} cm 기준</span>
+          <span className="flip-chip flip-chip--night">
+            밤 벽 너머 {nightRank}위{currentRow?.tied ? ' (공동)' : ''}
+          </span>
+          <span className="flip-note">
+            {wall.name} {cm} cm · AI 순위 {item.weekStart} 측정
+          </span>
         </div>
+        {item.spec.dutySec && (
+          <p className="inst-burst">
+            1회 {item.spec.dutyLabel ?? '작동'} 약 {item.spec.dutySec}초 · 그 순간이 5분 내내 이어졌다고 놓은 보수적 비교 → 5분 등가{' '}
+            <b>{formatDb(leq5MinDb(db, item.spec.dutySec))} dB(A)</b>
+          </p>
+        )}
 
         <div className="listen">
           <div className="listen-head">
@@ -200,11 +212,16 @@ export function ItemMeter({ item, category }: Props) {
         </div>
 
         <p className="inst-meta">
-          소음원 <b>{item.spec.sourceDb} dB</b> ({BASIS_LABEL[item.spec.basis]}) · 밤 11시 · 옆집 1 m 기준
+          소음원 <b>{item.spec.sourceDb} dB(A)</b> · 밤 11시 · 옆집 1 m 기준
         </p>
-        <Link href={homeHref({ c: item.categoryId, i: item.rank, w: wallId, t: cm })} className="link-line">
-          측정기에서 이 제품으로 전체 화면 보기 →
-        </Link>
+        <p className="imini-links">
+          <Link href={homeHref({ c: item.categoryId, i: item.rank, w: wallId, t: cm })} className="link-line">
+            측정기에서 이 제품으로 보기 →
+          </Link>
+          <a href={genrankEntityUrl(item.entityId)} target="_blank" rel="noreferrer noopener" className="link-line">
+            GenRank 원문 ↗
+          </a>
+        </p>
       </div>
     </div>
   );

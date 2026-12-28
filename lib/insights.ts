@@ -1,0 +1,169 @@
+import { NIGHT_AIR_LEQ_DB, WALLS, throughWallDb, formatDb } from './acoustics';
+import { getCategories, nightOrder, throughDbFor } from './data';
+import type { CategoryView, ItemView } from './types';
+
+/**
+ * 홈에 올리는 "우리 서비스가 아니면 알 수 없는 사실" — 모두 스냅샷 실측에서 계산한다.
+ * 문장 안의 숫자는 하드코딩하지 않고 아래 값에서 만든다(주간 갱신에도 자동으로 맞춰짐).
+ */
+
+export interface CategoryOverRow {
+  id: string;
+  shortName: string;
+  total: number;
+  over: number;
+}
+
+export interface Discovery {
+  /** 홈 큰 사실 한 줄 */
+  headline: string;
+  /** 근거 한 줄 (기준 벽·측정 주·벽별 초과 수) */
+  support: string;
+  total: number;
+  over: number;
+  byCategory: CategoryOverRow[];
+  overByWall: { gypsum: number; alc: number; rc: number };
+  aiTop: { total: number; over: ItemView[] };
+  /** 세부 사실 (계산 카드·제출 초안용) */
+  sharpest: {
+    categoryShort: string;
+    topName: string;
+    topDb: number;
+    fallerName: string;
+    fallerEvidence: string;
+    fallerDb: number;
+    fallerNightRank: number;
+  } | null;
+}
+
+const DEFAULT_CM = 10;
+
+function countOver(wallId: 'gypsum' | 'alc' | 'rc', categories: CategoryView[]): number {
+  let n = 0;
+  for (const c of categories) {
+    const order = nightOrder(c, wallId, WALLS[wallId].defaultCm);
+    n += order.filter((r) => r.db > NIGHT_AIR_LEQ_DB).length;
+  }
+  return n;
+}
+
+export function getDiscovery(categories: CategoryView[] = getCategories()): Discovery {
+  const byCategory: CategoryOverRow[] = categories.map((c) => {
+    const order = nightOrder(c, 'gypsum', DEFAULT_CM);
+    return {
+      id: c.id,
+      shortName: c.shortName,
+      total: order.length,
+      over: order.filter((r) => r.db > NIGHT_AIR_LEQ_DB).length,
+    };
+  });
+  const total = byCategory.reduce((s, r) => s + r.total, 0);
+  const over = byCategory.reduce((s, r) => s + r.over, 0);
+  const overByWall = {
+    gypsum: countOver('gypsum', categories),
+    alc: countOver('alc', categories),
+    rc: countOver('rc', categories),
+  };
+
+  const tops = categories.map((c) => c.items[0]);
+  const aiTopOver = tops.filter((it) => throughDbFor(it, 'gypsum', DEFAULT_CM) > NIGHT_AIR_LEQ_DB);
+
+  // AI 순위와 밤 순위가 가장 크게 어긋난 카테고리: AI 1위가 밤 몇 위까지 내려갔나
+  let sharpest: Discovery['sharpest'] = null;
+  for (const c of categories) {
+    const order = nightOrder(c, 'gypsum', DEFAULT_CM);
+    const top = c.items[0];
+    const row = order.find((r) => r.item.slug === top.slug);
+    if (!row) continue;
+    if (!sharpest || row.nightRank > sharpest.fallerNightRank) {
+      sharpest = {
+        categoryShort: c.shortName,
+        topName: top.name,
+        topDb: throughDbFor(top, 'gypsum', DEFAULT_CM),
+        fallerName: top.name,
+        fallerEvidence: top.evidence,
+        fallerDb: row.db,
+        fallerNightRank: row.nightRank,
+      };
+    }
+  }
+
+  const speakers = byCategory.find((r) => r.id === 'speakers');
+  const coffee = byCategory.find((r) => r.id === 'coffee');
+  const speakerCat = categories.find((c) => c.id === 'speakers');
+  const speakerDbs = speakerCat ? nightOrder(speakerCat, 'gypsum', DEFAULT_CM).map((r) => r.db) : [];
+  const speakerRange = speakerDbs.length
+    ? `${Math.min(...speakerDbs).toFixed(1)}~${Math.max(...speakerDbs).toFixed(1)} dB`
+    : '';
+  const aiTopText =
+    aiTopOver.length === 1
+      ? `AI 1위 다섯 개 중 야간 기준 40 dB(A)를 넘는 건 ${aiTopOver[0].name}(${formatDb(throughDbFor(aiTopOver[0], 'gypsum', DEFAULT_CM))} dB) 하나뿐인데`
+      : `AI 1위 다섯 개 중 ${aiTopOver.length}개가 야간 기준 40 dB(A)를 넘는데`;
+
+  // 커피머신에서 야간 기준을 넘은 AI 순위 최상위 제품
+  const coffeeCat = categories.find((c) => c.id === 'coffee');
+  const coffeeTopOver = coffeeCat
+    ? nightOrder(coffeeCat, 'gypsum', DEFAULT_CM)
+        .filter((r) => r.db > NIGHT_AIR_LEQ_DB)
+        .sort((a, b) => a.item.rank - b.item.rank)[0]
+    : undefined;
+
+  const coffeeClause =
+    coffee && coffeeTopOver
+      ? `커피머신은 AI ${coffeeTopOver.item.rank}위 ${coffeeTopOver.item.name}(소음원 ${coffeeTopOver.item.spec.sourceDb} dB)가 ${formatDb(coffeeTopOver.db)} dB로 넘습니다.`
+      : '';
+  const speakerClause = speakers
+    ? speakers.over === speakers.total
+      ? `스피커는 ${speakers.total}개 전부(${speakerRange})가 넘고,`
+      : `스피커는 ${speakers.total}개 중 ${speakers.over}개가 넘고,`
+    : '';
+
+  const headline = `${aiTopText}, 상위 ${total}개 전체로 넓히면 작동 중 소음으로 ${over}개가 넘습니다. ${speakerClause} ${coffeeClause}`
+    .replace(/\s+/g, ' ')
+    .replace(/,\s*$/, '.')
+    .trim();
+
+  const support = `기준 벽 구축 원룸 석고보드 ${DEFAULT_CM} cm · ${byCategory.map((r) => `${r.shortName} ${r.over}/${r.total}`).join(' · ')} · 벽 두꺼울수록 석고 ${overByWall.gypsum} → ALC ${overByWall.alc} → RC ${overByWall.rc}개 · 짧게 작동하는 소음(커피머신 등)은 그 순간이 5분 내내 이어졌다고 놓은 보수적 비교`;
+
+  return { headline, support, total, over, byCategory, overByWall, aiTop: { total: tops.length, over: aiTopOver }, sharpest };
+}
+
+export interface FlipHighlight {
+  id: string;
+  shortName: string;
+  topName: string;
+  topRank: number;
+  nightRank: number;
+  db: number;
+  flips: number;
+  total: number;
+}
+
+/** 카테고리별 "AI 1위 → 밤 순위" 요약 (홈 순위 뒤집기 표) */
+export function getFlipHighlights(categories: CategoryView[] = getCategories()): FlipHighlight[] {
+  return categories.map((c) => {
+    const order = nightOrder(c, 'gypsum', DEFAULT_CM);
+    const top = c.items[0];
+    const row = order.find((r) => r.item.slug === top.slug);
+    return {
+      id: c.id,
+      shortName: c.shortName,
+      topName: top.name,
+      topRank: top.rank,
+      nightRank: row?.nightRank ?? top.rank,
+      db: row?.db ?? throughDbFor(top, 'gypsum', DEFAULT_CM),
+      flips: order.filter((r) => r.delta !== 0 && !r.tied).length,
+      total: order.length,
+    };
+  });
+}
+
+/** AI 1위가 밤에도 1위를 지킨 카테고리 수 */
+export function topKeptCount(categories: CategoryView[] = getCategories()): number {
+  return getFlipHighlights(categories).filter((r) => r.nightRank === 1).length;
+}
+
+/** 특정 벽에서 제품 1개의 벽 통과 dB (다른 모듈에서 쓰는 얇은 래퍼) */
+export function throughDb(item: ItemView, wallId: 'gypsum' | 'alc' | 'rc', cm: number): number {
+  return throughWallDb(item.spec.sourceDb, item.spec.spectrum, WALLS[wallId], cm);
+}

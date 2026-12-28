@@ -11,7 +11,7 @@ export function TopBar() {
         </Link>
         <nav className="topnav" aria-label="주요 메뉴">
           <Link href="/#meter">측정기</Link>
-          <Link href="/#index">제품 50</Link>
+          <Link href="/#index">상위 50</Link>
           <Link href="/method">방법</Link>
         </nav>
       </div>

@@ -1,6 +1,6 @@
-export type CategoryId = 'speakers' | 'vacuums' | 'hair' | 'air' | 'major';
+export type CategoryId = 'speakers' | 'vacuums' | 'coffee' | 'air' | 'major';
 
-export type SpectrumId = 'music' | 'motor' | 'air' | 'fan' | 'rumble' | 'quiet';
+export type SpectrumId = 'music' | 'motor' | 'air' | 'fan' | 'rumble' | 'quiet' | 'grind';
 
 export type SpecBasis = 'official' | 'thirdparty' | 'estimate';
 
@@ -15,6 +15,12 @@ export interface MatrixCell {
   model_id: string;
   trials: number;
   mentions: number;
+}
+
+export interface QuestionLink {
+  text: string;
+  /** GenRank.com 질문 페이지 slug: https://www.genrank.com/ko-kr/q/{slug} */
+  slug: string;
 }
 
 export interface SnapshotItem {
@@ -45,7 +51,7 @@ export interface CategorySnapshot {
   previousWeek: string | null;
   surfaces: SurfaceView[];
   window: { from_week: string; to_week: string; weeks?: number };
-  topQuestions: string[];
+  topQuestions: QuestionLink[];
   items: SnapshotItem[];
 }
 
@@ -78,6 +84,10 @@ export interface ItemSpec {
   /** 공식 스펙 출처 URL (선택) */
   specUrl?: string;
   specUrlLabel?: string;
+  /** 짧게 작동하는 소음원의 1회 작동 시간(초) — 5분 등가소음도 환산을 함께 보여 준다 */
+  dutySec?: number;
+  /** 작동 단계 이름 (예: 그라인딩, 스팀) */
+  dutyLabel?: string;
 }
 
 export interface ItemView extends SnapshotItem {
@@ -86,6 +96,8 @@ export interface ItemView extends SnapshotItem {
   categoryShort: string;
   weekStart: string;
   spec: ItemSpec;
+  /** 숫자 옆 한 줄 근거 (예: "턴테이블 자체 무음 · 연결 스피커 72 dB 가정") */
+  evidence: string;
 }
 
 export interface CategoryView extends Omit<CategorySnapshot, 'items'> {

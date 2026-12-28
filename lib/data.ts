@@ -1,6 +1,6 @@
 import snapshotJson from './data/snapshot.json';
-import { resolveSpec } from './specs';
-import { WALLS, throughWallDb, type WallId } from './acoustics';
+import { resolveSpec, evidenceFor } from './specs';
+import { WALLS, NIGHT_AIR_LEQ_DB, throughWallDb, type WallId } from './acoustics';
 import type { CategoryId, CategoryView, ItemView, Snapshot } from './types';
 
 const snapshot = snapshotJson as unknown as Snapshot;
@@ -24,6 +24,7 @@ export function getCategories(): CategoryView[] {
         categoryShort: c.shortName,
         weekStart: c.weekStart,
         spec: resolveSpec(c.id, it.slug),
+        evidence: evidenceFor(it.slug, resolveSpec(c.id, it.slug)),
       })),
     }));
   }
@@ -50,6 +51,27 @@ export function categoryHref(id: string): string {
   return `/category/${id}`;
 }
 
+export function questionHref(slug: string): string {
+  return `/question/${encodeURIComponent(slug)}`;
+}
+
+export interface QuestionView {
+  text: string;
+  slug: string;
+  category: CategoryView;
+}
+
+/** 카테고리별로 저장한 상위 질문 5개씩 (전체 25개) */
+export function getAllQuestions(): QuestionView[] {
+  return getCategories().flatMap((category) =>
+    category.topQuestions.map((q) => ({ text: q.text, slug: q.slug, category })),
+  );
+}
+
+export function getQuestion(slug: string): QuestionView | undefined {
+  return getAllQuestions().find((q) => q.slug === slug);
+}
+
 export function homeHref(params: { c?: string; i?: number; w?: string; t?: number }): string {
   const q = new URLSearchParams();
   if (params.c) q.set('c', params.c);
@@ -69,27 +91,58 @@ export interface NightRankRow {
   item: ItemView;
   db: number;
   nightRank: number;
+  /** 같은 dB로 공동 순위인지 (음향 차이가 없는데 순위를 갈라 주지 않는다) */
+  tied: boolean;
   delta: number; // AI rank − night rank (양수면 밤 순위가 더 위)
 }
 
-/** 선택한 벽 조건에서 카테고리 10개를 벽 통과 dB 오름차순(조용한 순)으로 정렬 */
+/** 선택한 벽 조건에서 카테고리 10개를 벽 통과 dB 오름차순으로 정렬 — 같은 dB는 공동 순위 */
 export function nightOrder(category: CategoryView, wallId: WallId, cm?: number): NightRankRow[] {
   const rows = category.items.map((item) => ({ item, db: throughDbFor(item, wallId, cm) }));
   rows.sort((a, b) => a.db - b.db || a.item.rank - b.item.rank);
-  return rows.map((r, idx) => ({
-    ...r,
-    nightRank: idx + 1,
-    delta: r.item.rank - (idx + 1),
-  }));
+  return rows.map((r) => {
+    const nightRank = 1 + rows.filter((o) => o.db < r.db - 1e-9).length;
+    const tied = rows.filter((o) => Math.abs(o.db - r.db) < 0.05).length > 1;
+    return { ...r, nightRank, tied, delta: r.item.rank - nightRank };
+  });
 }
 
 export function nightRankOf(category: CategoryView, slug: string, wallId: WallId, cm?: number): NightRankRow | undefined {
   return nightOrder(category, wallId, cm).find((r) => r.item.slug === slug);
 }
 
-/** AI 순위와 밤 순위가 달라진 제품 수 */
+/** AI 순위와 밤 순위가 달라진 제품 수 — 같은 dB 공동 순위에 의한 이동은 제외 */
 export function flipCount(category: CategoryView, wallId: WallId, cm?: number): number {
-  return nightOrder(category, wallId, cm).filter((r) => r.delta !== 0).length;
+  return nightOrder(category, wallId, cm).filter((r) => r.delta !== 0 && !r.tied).length;
+}
+
+/** 이 벽 조건에서 야간 기준(40 dB(A)) 이하로 들리는 제품 수 */
+export function passCount(category: CategoryView, wallId: WallId, cm?: number): number {
+  return nightOrder(category, wallId, cm).filter((r) => r.db <= NIGHT_AIR_LEQ_DB).length;
+}
+
+export interface WeeklyMover {
+  item: ItemView;
+  previousRank: number;
+  delta: number; // 양수면 이번 주에 순위가 올라감 (예: 23 → 9 = +14)
+}
+
+/** 이번 주(스냅샷 주) GenRank AI 순위가 지난주보다 오른 제품 — 상승 폭 큰 순 */
+export function weeklyMovers(categories: CategoryView[], limit = 5): WeeklyMover[] {
+  const movers: WeeklyMover[] = [];
+  for (const c of categories) {
+    for (const it of c.items) {
+      if (it.previousRank == null) continue;
+      const delta = it.previousRank - it.rank;
+      if (delta > 0) movers.push({ item: it, previousRank: it.previousRank, delta });
+    }
+  }
+  return movers.sort((a, b) => b.delta - a.delta || a.item.rank - b.item.rank).slice(0, limit);
+}
+
+/** 이번 주 신규 진입(지난주 순위 없음) 제품 */
+export function weeklyNewEntries(categories: CategoryView[]): ItemView[] {
+  return categories.flatMap((c) => c.items.filter((it) => it.previousRank == null));
 }
 
 export interface LabState {

@@ -7,6 +7,7 @@ import {
   SPECTRUM_LABEL,
   WALLS,
   WALL_ORDER,
+  formatDb,
   throughWallDb,
   verdictOf,
 } from '@/lib/acoustics';
@@ -15,12 +16,14 @@ import {
   getAllItems,
   getCategories,
   getItemBySlug,
+  getSnapshot,
   homeHref,
   itemHref,
   nightOrder,
+  questionHref,
   throughDbFor,
 } from '@/lib/data';
-import { genrankCategoryUrl, genrankEntityUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
+import { genrankCategoryUrl, genrankEntityUrl, genrankQuestionUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export const dynamicParams = false;
 
@@ -73,6 +76,7 @@ export default async function ItemPage({ params }: PageProps) {
   const categories = getCategories();
   const cat = categories.find((c) => c.id === item.categoryId)!;
   const base = getSiteUrl();
+  const meta = getSnapshot().meta;
 
   const gypsumDb = throughDbFor(item, 'gypsum', WALLS.gypsum.defaultCm);
   const order = nightOrder(cat, 'gypsum', WALLS.gypsum.defaultCm);
@@ -120,7 +124,7 @@ export default async function ItemPage({ params }: PageProps) {
 
         <header className="item-head">
           <p className="eyebrow">
-            GenRank 2026-W52 · {cat.name} · AI {item.rank}위
+            GenRank {meta.weekLabel} · {meta.weekStart} 측정 · {cat.name} · AI {item.rank}위
           </p>
           <h1>{item.name}</h1>
           <p className="item-sub">
@@ -135,6 +139,7 @@ export default async function ItemPage({ params }: PageProps) {
               지난주 {item.previousRank ? `${item.previousRank}위` : '신규'}
             </span>
           </p>
+          <p className="item-evidence">{item.evidence}</p>
           <p className="item-links">
             <a href={genrankEntityUrl(item.entityId)} target="_blank" rel="noreferrer noopener" className="link-line">
               GenRank.com 원문 ↗
@@ -152,11 +157,11 @@ export default async function ItemPage({ params }: PageProps) {
 
         <div className="item-grid">
           <section className="item-panel" aria-labelledby="why-title">
-            <h2 id="why-title">AI는 왜 이 제품을 {item.rank}위로 불렀나</h2>
+            <h2 id="why-title">AI 6곳 언급 (4주 합산)</h2>
             <p className="item-p">
-              GenRank {cat.name} 카테고리에서 <b>{item.name}</b>은(는) 6개 AI 표면의 4주 답변 {item.trials}회 중 <b>{item.mentions}회</b> 이름이
-              불렸고, 가중 점수 <b>{item.score.toFixed(1)}</b>으로 상위 {cat.brands}개 브랜드 중 <b>{item.rank}위</b>입니다. 지난주 순위는{' '}
-              {item.previousRank ? `${item.previousRank}위` : '신규 진입'}입니다.
+              {cat.name} 6개 AI 표면 답변 {item.trials}회 중 <b>{item.mentions}회</b> 이름이 불렸고, 가중 점수{' '}
+              <b>{item.score.toFixed(1)}</b>으로 {cat.brands}개 브랜드 중 <b>{item.rank}위</b>입니다. 지난주{' '}
+              {item.previousRank ? `${item.previousRank}위` : '신규 진입'}.
             </p>
             <div className="table-wrap">
               <table className="matrix-table">
@@ -211,7 +216,12 @@ export default async function ItemPage({ params }: PageProps) {
                 <h3 className="item-h3">이 카테고리에서 AI에게 실제로 묻는 질문</h3>
                 <ul className="q-list">
                   {cat.topQuestions.map((q) => (
-                    <li key={q}>{q}</li>
+                    <li key={q.slug}>
+                      <Link href={questionHref(q.slug)}>{q.text}</Link>{' '}
+                      <a href={genrankQuestionUrl(q.slug)} target="_blank" rel="noreferrer noopener">
+                        GenRank ↗
+                      </a>
+                    </li>
                   ))}
                 </ul>
               </>
@@ -235,7 +245,7 @@ export default async function ItemPage({ params }: PageProps) {
               </p>
             )}
 
-            <h3 className="item-h3">벽 조건별 야간 벽 너머 dB (기본 두께)</h3>
+            <h3 className="item-h3">벽 조건별 야간 벽 너머 dB (기본 두께 · {item.weekStart} 측정)</h3>
             <table className="mini-table">
               <caption className="sr-only">벽 프리셋별 기본 두께에서의 벽 통과 추정 dB</caption>
               <thead>
@@ -256,7 +266,7 @@ export default async function ItemPage({ params }: PageProps) {
                       <th scope="row">{w.name}</th>
                       <td>{w.defaultCm} cm</td>
                       <td>
-                        <b>{v.toFixed(1)}</b> dB
+                        <b>{formatDb(v)}</b> {v <= 0 ? 'dB' : 'dB'}
                       </td>
                       <td>
                         <span className={`vdot vdot--${vd.id}`} aria-hidden="true" />
@@ -275,7 +285,7 @@ export default async function ItemPage({ params }: PageProps) {
 
         <section className="item-panel" aria-labelledby="night-title">
           <h2 id="night-title">같은 카테고리 10개, 밤 11시 벽 너머 순위</h2>
-          <p className="item-p">기준: 구축 원룸 · 석고보드 10 cm. AI 순위와 밤 순위가 다른 제품에는 화살표를 표시했습니다.</p>
+          <p className="item-p">기준: 구축 원룸 · 석고보드 10 cm · {item.weekStart} 측정. AI 순위와 밤 순위가 다른 제품에는 화살표를 붙였습니다.</p>
           <div className="table-wrap">
             <table className="rank-table">
               <thead>
@@ -303,7 +313,7 @@ export default async function ItemPage({ params }: PageProps) {
                         )}
                       </th>
                       <td>
-                        <b>{r.db.toFixed(1)}</b> dB
+                        <b>{formatDb(r.db)}</b> {r.db <= 0 ? 'dB 미만' : 'dB'}
                       </td>
                       <td>
                         <span className={`vdot vdot--${vd.id}`} aria-hidden="true" />
@@ -325,7 +335,7 @@ export default async function ItemPage({ params }: PageProps) {
                 <Link href={itemHref(r.slug)}>
                   <span className="rel-rank">{r.rank}</span>
                   <span className="rel-name">{r.name}</span>
-                  <span className="rel-db">{throughDbFor(r, 'gypsum', 10).toFixed(1)} dB</span>
+                  <span className="rel-db">{formatDb(throughDbFor(r, 'gypsum', 10))} dB</span>
                 </Link>
               </li>
             ))}
@@ -336,7 +346,7 @@ export default async function ItemPage({ params }: PageProps) {
       <footer className="site-foot">
         <div className="site-foot-in">
           <p className="foot-attr">
-            랭킹·점수·언급 데이터: <b>출처: GenRank.com</b> (2026-W52, 2026-12-27 측정)
+            랭킹·점수·언급 데이터: <b>출처: GenRank.com</b> ({meta.weekLabel}, {meta.weekStart} 측정)
           </p>
           <p className="foot-note">벽 통과 dB는 질량법칙 기반 근사 추정치이며 실제 현장 측정값이 아닙니다.</p>
         </div>

@@ -19,7 +19,7 @@ function getAudioContextCtor(): AudioContextCtor | null {
 }
 
 /**
- * 카테고리별 합성음(스피커=베이스+리듬, 청소기=모터+흡입, 드라이기=고주파 바람,
+ * 카테고리별 합성음(스피커=베이스+리듬, 청소기=모터+흡입, 커피머신=그라인더+펌프,
  * 공기청정기=팬 화이트노이즈, 대형가전=드럼 저주파 진동)을 만들고,
  * 벽 두께·재질에 맞춰 로우패스 필터와 게인을 실시간으로 바꾸는 Web Audio 엔진.
  */
@@ -267,12 +267,19 @@ export class WallAudioEngine {
         tone('sine', 880, 0.012);
         break;
       }
-      case 'hair': {
-        // 고주파 바람 소리
-        const wind = noise(0.26, 'highpass', 1800, 0.7);
-        lfo(5, 0.04, wind.g.gain, 0.26);
-        noise(0.18, 'bandpass', 3200, 0.8);
-        tone('sine', 1050, 0.012);
+      case 'coffee': {
+        // 그라인더 모터(140 Hz) + 원두 갈리는 중고음 + 추출 펌프 쉿
+        const motor = tone('sawtooth', 140, 0.16);
+        const motorLp = ctx.createBiquadFilter();
+        motorLp.type = 'lowpass';
+        motorLp.frequency.value = 900;
+        motor.g.disconnect();
+        motor.g.connect(motorLp);
+        motorLp.connect(bus);
+        lfo(6, 0.03, motor.g.gain, 0.16);
+        const burr = noise(0.2, 'bandpass', 1900, 1.1);
+        lfo(3.5, 0.05, burr.g.gain, 0.2);
+        noise(0.08, 'highpass', 3600, 0.7);
         break;
       }
       case 'air': {

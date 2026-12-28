@@ -166,9 +166,11 @@ export async function GET(request: Request) {
                   color: verdict.id === 'over' ? AMBER : '#f0d9a8',
                 }}
               >
-                {db.toFixed(1)}
+                {db <= 0 ? '0' : db.toFixed(1)}
               </div>
-              <div style={{ display: 'flex', fontSize: 40, fontWeight: 700, color: DIM, marginLeft: 12 }}>dB(A)</div>
+              <div style={{ display: 'flex', fontSize: 40, fontWeight: 700, color: DIM, marginLeft: 12 }}>
+                {db <= 0 ? 'dB(A) 미만' : 'dB(A)'}
+              </div>
             </div>
             <div
               style={{
@@ -195,21 +197,13 @@ export async function GET(request: Request) {
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              fontSize: 26,
-              marginTop: 22,
-              paddingTop: 18,
-              borderTop: '1px solid rgba(237,232,221,0.18)',
-            }}
-          >
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(237,232,221,0.18)' }}>
             <div style={{ display: 'flex', color: INK }}>
               {wall.name} · {wall.material} {cm} cm
             </div>
             <div style={{ display: 'flex', color: verdict.id === 'over' ? AMBER : INK }}>{flipText}</div>
           </div>
+          <div style={{ display: 'flex', fontSize: 22, color: DIM, marginTop: 12 }}>{item.evidence}</div>
         </div>
 
         <div

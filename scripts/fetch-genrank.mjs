@@ -42,13 +42,13 @@ const CATEGORIES = [
     scenario: '밤 11시, 로봇청소기나 무선청소기를 표준 모드로 돌린다고 가정',
   },
   {
-    id: 'hair',
-    key: 'products-beauty-hair-tools',
-    name: '드라이기와 고데기',
-    shortName: '드라이기·고데기',
-    nameEn: 'Hair Dryers & Stylers',
-    description: '드라이기·고데기·스타일러. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.',
-    scenario: '밤 11시, 드라이기나 고데기를 5분쯤 쓴다고 가정',
+    id: 'coffee',
+    key: 'products-home-coffee-machines',
+    name: '커피머신',
+    shortName: '커피머신',
+    nameEn: 'Coffee & Espresso Machines',
+    description: '에스프레소 머신·전자동 커피머신·캡슐 머신. GenRank 국내 지수에서 AI가 가장 많이 부른 상위 10개.',
+    scenario: '밤 11시, 커피머신으로 커피 한 잔을 내린다고 가정 (그라인딩·추출·스팀은 30~60초)',
   },
   {
     id: 'air',
@@ -183,7 +183,7 @@ async function main() {
       previousWeek: rk.previous_week ?? null,
       surfaces: (mx.surfaces || []).map((s) => ({ modelId: s.model_id, name: s.name, role: s.role, weight: s.weight })),
       window: mx.window,
-      topQuestions: (qs.questions || []).slice(0, 5).map((q) => q.text),
+      topQuestions: (qs.questions || []).slice(0, 5).map((q) => ({ text: q.text, slug: q.slug })),
       items,
     });
   }

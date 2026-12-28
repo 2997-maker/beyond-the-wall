@@ -83,6 +83,7 @@ const RAW_SPECTRA: Record<SpectrumId, number[]> = {
   fan: [-20, -9, -6, -5, -5, -7, -9],
   rumble: [-6, -2, -2, -4, -8, -13, -18],
   quiet: [-35, -20, -10, -6, -4, -6, -10],
+  grind: [-30, -16, -6, -2, -1, -2, -6],
 };
 
 function normalize(rel: number[]): number[] {
@@ -98,6 +99,7 @@ export const SPECTRA: Record<SpectrumId, number[]> = {
   fan: normalize(RAW_SPECTRA.fan),
   rumble: normalize(RAW_SPECTRA.rumble),
   quiet: normalize(RAW_SPECTRA.quiet),
+  grind: normalize(RAW_SPECTRA.grind),
 };
 
 export const SPECTRUM_LABEL: Record<SpectrumId, string> = {
@@ -106,7 +108,8 @@ export const SPECTRUM_LABEL: Record<SpectrumId, string> = {
   air: '고주파 바람 소리',
   fan: '화이트노이즈 팬',
   rumble: '드럼 저주파 진동',
-  quiet: '열판·모터 없음 (거의 무음)',
+  quiet: '모터 없음 (거의 무음)',
+  grind: '그라인더 분쇄음 (중고음)',
 };
 
 /** 벽을 통과하기 전, 옆집 1 m 지점의 대표 소음도에 대한 밴드별 기여 dB */
@@ -197,7 +200,7 @@ export function verdictOf(db: number): Verdict {
       id: 'silent',
       label: '거의 들리지 않음',
       stamp: 'SILENT',
-      description: '기준선(40 dB)은커녕 귀에 닿지 않는 수준입니다.',
+      description: db <= 0 ? '0 dB 미만 — 계산 하한 아래, 사실상 들리지 않음' : '20 dB대 아래 — 거의 들리지 않음',
     };
   }
   if (db < 31) {
@@ -205,7 +208,7 @@ export function verdictOf(db: number): Verdict {
       id: 'below',
       label: '기준 아래',
       stamp: 'BELOW',
-      description: '야간 공기전달 기준 40 dB(A)에 여유가 있습니다.',
+      description: '야간 기준 40 dB(A) 아래',
     };
   }
   if (db <= NIGHT_AIR_LEQ_DB) {
@@ -213,15 +216,34 @@ export function verdictOf(db: number): Verdict {
       id: 'edge',
       label: '기준선 부근',
       stamp: 'EDGE',
-      description: '야간 공기전달 기준 40 dB(A) 이하이지만, 조용한 밤엔 들릴 수 있습니다.',
+      description: '야간 기준 40 dB(A) 부근',
     };
   }
   return {
     id: 'over',
     label: '야간 기준 초과',
     stamp: 'OVER',
-    description: '환경부 야간 공기전달 기준 40 dB(A)를 넘습니다.',
+    description: '야간 기준 40 dB(A) 초과',
   };
+}
+
+/**
+ * 화면 표기용 dB 문자열.
+ * 0은 "소리가 정확히 0"이 아니라 계산 하한(에너지 합산 −3 dB 보정 후 0 미만)이라
+ * "0 미만"으로 쓴다.
+ */
+export function formatDb(db: number): string {
+  return db <= 0 ? '0 미만' : db.toFixed(1);
+}
+
+/**
+ * 짧게 작동하는 소음(커피머신 그라인더·스팀 등)을 5분 등가소음도(Leq)로 환산한 값.
+ * 5분(300초) 중 dutySec초만 같은 크기로 울리고 나머지는 무음이라고 놓으면
+ * Leq = L + 10·log10(dutySec / 300) 만큼 낮아진다.
+ */
+export function leq5MinDb(db: number, dutySec?: number): number {
+  if (!dutySec || dutySec <= 0 || dutySec >= 300) return db;
+  return Math.max(0, Math.round((db + 10 * Math.log10(dutySec / 300)) * 10) / 10);
 }
 
 /** 0~100% 게이지 위치 (20~60 dB 스케일) */
