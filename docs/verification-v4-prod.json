@@ -1,0 +1,1251 @@
+{
+ "base": "https://beyond-the-wall-eta.vercel.app",
+ "ranAt": "2026-12-29T01:36:25.694Z",
+ "checks": [
+  {
+   "name": "SSR / status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR / visible text >= 2500",
+   "ok": true,
+   "detail": "7363"
+  },
+  {
+   "name": "SSR / GenRank original links >= 15",
+   "ok": true,
+   "detail": "78"
+  },
+  {
+   "name": "SSR / unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까\",\"descLen\":319,\"canonical\":\"<base>\"}"
+  },
+  {
+   "name": "SSR / OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 \",\"ogImg\":\"<base>/api/og?page=home\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /meter status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /meter visible text >= 2000",
+   "ok": true,
+   "detail": "2240"
+  },
+  {
+   "name": "SSR /meter GenRank original links >= 15",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "name": "SSR /meter unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머\",\"descLen\":140,\"canonical\":\"<base>/meter\"}"
+  },
+  {
+   "name": "SSR /meter OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머\",\"ogImg\":\"<base>/api/og?page=meter\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /compare?c=coffee&i=1&w=gypsum&t=10 status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /compare?c=coffee&i=1&w=gypsum&t=10 visible text >= 1500",
+   "ok": true,
+   "detail": "4848"
+  },
+  {
+   "name": "SSR /compare?c=coffee&i=1&w=gypsum&t=10 GenRank original links >= 15",
+   "ok": true,
+   "detail": "60"
+  },
+  {
+   "name": "SSR /compare?c=coffee&i=1&w=gypsum&t=10 unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 · 옆집 벽 너머\",\"descLen\":136,\"canonical\":\"<base>/compare\"}"
+  },
+  {
+   "name": "SSR /compare?c=coffee&i=1&w=gypsum&t=10 OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 ·\",\"ogImg\":\"<base>/api/og?page=compare\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /items status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /items visible text >= 3500",
+   "ok": true,
+   "detail": "10128"
+  },
+  {
+   "name": "SSR /items GenRank original links >= 15",
+   "ok": true,
+   "detail": "240"
+  },
+  {
+   "name": "SSR /items unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"상위 50개 — 소음원 dB 확인 23개 · 벽 통과 예상 초과 6개 · 옆집 벽 너머\",\"descLen\":238,\"canonical\":\"<base>/items\"}"
+  },
+  {
+   "name": "SSR /items OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"상위 50개 — 소음원 dB 확인 23개 · 벽 통과 예상 초과 6개 ·\",\"ogImg\":\"<base>/api/og?page=items\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /watch status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /watch visible text >= 2000",
+   "ok": true,
+   "detail": "3854"
+  },
+  {
+   "name": "SSR /watch GenRank original links >= 10",
+   "ok": true,
+   "detail": "27"
+  },
+  {
+   "name": "SSR /watch unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"내 벽 · 주간 변화 — 내 벽 기준 초과/통과를 매주 비교 · 옆집 벽 너머\",\"descLen\":214,\"canonical\":\"<base>/watch\"}"
+  },
+  {
+   "name": "SSR /watch OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"내 벽 · 주간 변화 — 내 벽 기준 초과/통과를 매주 비교\",\"ogImg\":\"<base>/api/og?page=watch\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /method status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /method visible text >= 5000",
+   "ok": true,
+   "detail": "17160"
+  },
+  {
+   "name": "SSR /method GenRank original links >= 10",
+   "ok": true,
+   "detail": "22"
+  },
+  {
+   "name": "SSR /method unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"계산 방법과 출처 — 어떻게 계산했고 무엇이 한계인가 · 옆집 벽 너머\",\"descLen\":177,\"canonical\":\"<base>/method\"}"
+  },
+  {
+   "name": "SSR /method OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"계산 방법과 출처 · 옆집 벽 너머\",\"ogImg\":\"<base>/api/og?page=method\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /item/coffee--breville-barista-express status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /item/coffee--breville-barista-express visible text >= 1500",
+   "ok": true,
+   "detail": "2611"
+  },
+  {
+   "name": "SSR /item/coffee--breville-barista-express GenRank original links >= 10",
+   "ok": true,
+   "detail": "17"
+  },
+  {
+   "name": "SSR /item/coffee--breville-barista-express unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"Breville Barista Express — AI 2위, 밤 11시 벽 너머 48.3 dB(A) · 옆집\",\"descLen\":186,\"canonical\":\"<base>/item/coffee--breville-barista-express\"}"
+  },
+  {
+   "name": "SSR /item/coffee--breville-barista-express OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"Breville Barista Express — AI 2위, 밤 11시 \",\"ogImg\":\"<base>/api/og?item=coffee--breville-barista-express\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /category/coffee status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /category/coffee visible text >= 1500",
+   "ok": true,
+   "detail": "2041"
+  },
+  {
+   "name": "SSR /category/coffee GenRank original links >= 10",
+   "ok": true,
+   "detail": "32"
+  },
+  {
+   "name": "SSR /category/coffee unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"커피머신 — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 26.5 dB(A) · 옆\",\"descLen\":161,\"canonical\":\"<base>/category/coffee\"}"
+  },
+  {
+   "name": "SSR /category/coffee OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"커피머신 — GenRank 2026-W52 AI 상위 10개, 밤 11시\",\"ogImg\":\"<base>/api/og?page=category&c=coffee\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /question/home-coffee-machines-best-fully-automatic status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /question/home-coffee-machines-best-fully-automatic visible text >= 1200",
+   "ok": true,
+   "detail": "1883"
+  },
+  {
+   "name": "SSR /question/home-coffee-machines-best-fully-automatic GenRank original links >= 10",
+   "ok": true,
+   "detail": "34"
+  },
+  {
+   "name": "SSR /question/home-coffee-machines-best-fully-automatic unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"&quot;관리 쉬운 전자동 커피머신 추천해 줘&quot; — 커피머신 AI 추천 1위 Breville Ba\",\"descLen\":176,\"canonical\":\"<base>/question/home-coffee-machines-best-fully-automatic\"}"
+  },
+  {
+   "name": "SSR /question/home-coffee-machines-best-fully-automatic OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"&quot;관리 쉬운 전자동 커피머신 추천해 줘&quot; — 커피머신 \",\"ogImg\":\"<base>/api/og?page=question&q=home-coffee-machines-best-fully-automatic\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "SSR /brand/lg status 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "SSR /brand/lg visible text >= 1200",
+   "ok": true,
+   "detail": "2059"
+  },
+  {
+   "name": "SSR /brand/lg GenRank original links >= 10",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "SSR /brand/lg unique title + description + canonical",
+   "ok": true,
+   "detail": "{\"title\":\"LG전자 — GenRank 2026-W52 상위 50개 중 9개, 밤 11시 벽 너머 · 옆집 벽 너머\",\"descLen\":165,\"canonical\":\"<base>/brand/lg\"}"
+  },
+  {
+   "name": "SSR /brand/lg OG + Twitter + JSON-LD",
+   "ok": true,
+   "detail": "{\"og\":\"LG전자 — GenRank 2026-W52 상위 50개 중 9개, 밤 1\",\"ogImg\":\"<base>/api/og?page=brand&b=lg\",\"tw\":\"summary_large_image\",\"ld\":2}"
+  },
+  {
+   "name": "10 routes have 10 distinct titles",
+   "ok": true,
+   "detail": "{\"/\":\"옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까\",\"/meter\":\"밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머\",\"/compare?c=coffee&i=1&w=gypsum&t=10\":\"지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 · 옆집 벽 너머\",\"/items\":\"상위 50개 — 소음원 dB 확인 23개 · 벽 통과 예상 초과 6개 · 옆집 벽 너머\",\"/watch\":\"내 벽 · 주간 변화 — 내 벽 기준 초과/통과를 매주 비교 · 옆집 벽 너머\",\"/method\":\"계산 방법과 출처 — 어떻게 계산했고 무엇이 한계인가 · 옆집 벽 너머\",\"/item/coffee--breville-barista-express\":\"Breville Barista Express — AI 2위, 밤 11시 벽 너머 48.3 dB(A) · 옆집 벽 너머\",\"/category/coffee\":\"커피머신 — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 26.5 dB(A) · 옆집 벽 너머\",\"/question/home-coffee-machines-best-fully-automatic\":\"&quot;관리 쉬운 전자동 커피머신 추천해 줘&quot; — 커피머신 AI 추천 1위 Breville Bambino Plus, 밤 11시 벽 너머 26.5 dB(A) · 옆집 벽 너머\",\"/brand/lg\":\"LG전자 — GenRank 2026-W52 상위 50개 중 9개, 밤 11시 벽 너머 · 옆집 벽 너머\"}"
+  },
+  {
+   "name": "home SSR has measured headline: 소음원 dB 확인 23개 중 6개 예상 + 추정 27개 분리",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR has magazine sheet (.home-mag) with stats/cats/questions/FAQ/watch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR has 5 stat cells incl. 실측 6/23 and 추정 포함 21/50",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "name": "home SSR has zero silent-question stat 0/25 and 6-way AI split",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR wording is scoped: 수집한 상위 질문 / 공동 1위 포함",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR has weekly collection text (수집 예약·검토 후 반영) + /watch link + sample knock button",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR no sr-only hidden SEO text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home SSR AI split names are dynamic + GenRank original links beside leaders",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "items SSR: measured-first h1 (소음원 dB 확인 23개 · 통과 예상 초과 6개) + estimate split section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "items SSR: 23 measured rows / 27 estimate rows",
+   "ok": true,
+   "detail": "23 / 27"
+  },
+  {
+   "name": "items SSR: estimate note with 추정 포함 21/50 + 예상 초과 0/6 wording",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "watch SSR: 요약 + 다음 측정 주 2026-W53 + 2027-01-04 (월) 09:00 KST + 내 벽 저장 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "watch SSR: measured headline + 주간 변화 + .ics text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "watch SSR: data-ready=false before hydration",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sitemap 111 locs incl /compare + /watch + /brand/ (25 brands)",
+   "ok": true,
+   "detail": "111"
+  },
+  {
+   "name": "robots has sitemap",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/compare with unknown params falls back to 200 default",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "/compare fallback shows 지금 선택 vs 대안",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home first screen: .gate ends within 100.8% of viewport (847/844)",
+   "ok": true,
+   "detail": "{\"top\":55,\"bottom\":847,\"h\":792}"
+  },
+  {
+   "name": "home knock pad still fills the screen (>=400px)",
+   "ok": true,
+   "detail": "{\"top\":150,\"bottom\":604,\"h\":454}"
+  },
+  {
+   "name": "home magazine sheet starts below the first screen",
+   "ok": true,
+   "detail": "{\"gate\":{\"top\":55,\"bottom\":847,\"h\":792},\"pad\":{\"top\":150,\"bottom\":604,\"h\":454},\"foot\":{\"top\":732,\"bottom\":837,\"h\":105},\"mag\":{\"top\":847,\"bottom\":5984,\"h\":5137},\"docH\":6446,\"vh\":844,\"vw\":390}"
+  },
+  {
+   "name": "home sample-knock button + tap, tap copy visible on first screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sample knock result: 샘플 예시 badge + 석고보드 label + honest note + CTA",
+   "ok": true,
+   "detail": "{\"badge\":\"샘플 예시\",\"label\":\"속이 빈 경량벽 (석고보드 계열)\",\"note\":\"체험용 샘플입니다 — 실제 마이크 진단이 아니라 두드림 체험이 어떤 결과를 주는지 보여 주는 예시(석고보드 계열)입니다.\",\"cta\":\"이 벽으로 계측기 열기 →\",\"gateBottom\":847,\"again\":[\"이 벽으로 계측기 열기 →\",\"샘플 다시 보기\"]}"
+  },
+  {
+   "name": "sample knock result keeps first screen within viewport",
+   "ok": true,
+   "detail": "847"
+  },
+  {
+   "name": "sample CTA stores wall in btw.wall.v1 and opens /meter?w=gypsum&t=10",
+   "ok": true,
+   "detail": "{\"wallId\":\"gypsum\",\"cm\":10} :: https://beyond-the-wall-eta.vercel.app/meter?w=gypsum&t=10"
+  },
+  {
+   "name": "mag stats 5 cells: 실측 6/23, 추정 포함 21/50, 1/5곳, 0/25, 6종",
+   "ok": true,
+   "detail": "소음원 DB 확인(제조사 공식·제3자) · 석고보드 10 CM 통과 예상 · 야간 40 DB(A) 초과 6/23 제조사 공식 8개(예상 초과 0) · 제3자 실측 15개(예상 초과 6) · 청소기 3/5 · 커피머신 3/10 · 공기청정·냉난방 0/3 · 대형 가전 0/5 || 추정 포함 참고(통과 예상) 추정 21/50 제조사 dB가 공개되지 않은 추정 27개(석고 10 cm 초과 15개) 포함 · 추정은 별도 배지로 분리 · 벽 두께별 전체 석고 21 → ALC 2 → RC 0 || AI 1위가 밤에도 1위 1/5곳 대형 가전 "
+  },
+  {
+   "name": "mag measured stat cell mentions 공식 8(예상 초과 0) + 제3자 15(예상 초과 6)",
+   "ok": true,
+   "detail": "소음원 DB 확인(제조사 공식·제3자) · 석고보드 10 CM 통과 예상 · 야간 40 DB(A) 초과 6/23 제조사 공식 8개(예상 초과 0) · 제3자 실측 15개(예상 초과 6) · 청소기 3/5 · 커피머신 3/10 · 공기청정·냉난방 0/3 · 대형 가전 0/5"
+  },
+  {
+   "name": "mag shows 5 category rows with 10 GenRank links + basis badges",
+   "ok": true,
+   "detail": "{\"catCount\":5,\"catLinks\":10}"
+  },
+  {
+   "name": "mag category rows: 47.2 / 26.5 dB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mag watch section links to /watch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mag questions: 5 questions each with GenRank q link",
+   "ok": true,
+   "detail": "{\"qCount\":5,\"qLinks\":5}"
+  },
+  {
+   "name": "mag FAQ has 5 items",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mag AI-split section lists 6 surfaces",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mag FAQ mentions measured 23개 중 6개 예상 + estimate 27개 + 수집 예약",
+   "ok": true,
+   "detail": "자주 묻는 것 왜 AI 1위가 밤 순위에서 밀리나요? GenRank.com AI 순위는 AI 답변에서 얼마나 많이 추천받았는지이고, 밤 11시 벽 너머 dB는 제품의 소음원 dB와 스펙트럼을 내 벽(질량법칙 근사)으로 통과시킨 값입니다. 이번 주 AI 1위 5개 중 밤에도 1위를 지킨 카테고리는 1곳뿐이고, 대형 가전 AI 1위 LG전자(37.0 dB)는 밤 9위로 내려갑니다. 벽 너머 dB"
+  },
+  {
+   "name": "site footer: 수집 예약·검토 후 병합 + GenRank category links + 내 벽 link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow mobile home",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "meter next-step block exists right after result",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meter compare CTA (speakers, 0 pass): 이 벽 통과 스피커 0개 — 가장 조용한 스피커와 비교",
+   "ok": true,
+   "detail": "{\"exists\":true,\"ctaText\":\"이 벽 통과 스피커 0개 — 가장 조용한 스피커와 비교 →\",\"ctaHref\":\"/compare?c=speakers&i=1&w=gypsum&t=10\",\"alts\":2,\"flags\":[\"같은 카테고리 · 최근접\",\"같은 카테고리 · 최근접\"]}"
+  },
+  {
+   "name": "meter default (speakers gypsum) → 2 same-category closest rows + 다른 카테고리 참고 note",
+   "ok": true,
+   "detail": "[\"같은 카테고리 · 최근접\",\"같은 카테고리 · 최근접\"]"
+  },
+  {
+   "name": "closest rows show 기준까지 −X dB 부족 + 필요한 조건(두께/벽)",
+   "ok": true,
+   "detail": "기준까지 −7.2 dB 부족 · 아파트 RC 20 cm면 15.3 dB로 통과 || 기준까지 −7.2 dB 부족 · 아파트 RC 20 cm면 15.3 dB로 통과"
+  },
+  {
+   "name": "meter external spec/price search links (naver + danawa, new tab)",
+   "ok": true,
+   "detail": "[{\"href\":\"https://search.naver.com/search.naver?query=%EC%98%A4%EB%94%94%EC%98%A4%ED%85%8C%ED%81%AC%EB%8B%88%EC%B9%B4%20AT-LP60X%20%ED%84%B4%ED%85%8C%EC%9D%B4%EB%B8%94\",\"target\":\"_blank\"},{\"href\":\"https://search.danawa.com/dsearch.php?query=%EC%98%A4%EB%94%94%EC%98%A4%ED%85%8C%ED%81%AC%EB%8B%88%EC%B9%B4%20AT-LP60X%20%ED%84%B4%ED%85%8C%EC%9D%B4%EB%B8%94\",\"target\":\"_blank\"}]"
+  },
+  {
+   "name": "meter inst-meta has GenRank category ranking link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "meter default readout 47.2 dB(A) for AT-LP60X",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "speakers meter: 실측만 보기 0/10 (10개 모두 제조사 dB 미공개 → 추정)",
+   "ok": true,
+   "detail": "실측만 보기\n0/10"
+  },
+  {
+   "name": "실측만 보기 empty state: 실측 0/10 + 전부 추정 안내 + 끄기 버튼",
+   "ok": true,
+   "detail": "이 카테고리 상위 10개는 모두 제조사 dB가 공개되지 않아 실측 0/10 — 전부 추정으로 계산했습니다. 실측만 보기를 끄면 추정 결과를 볼 수 있고, 추정에는 ‘추정’ 배지가 붙습니다. 실측만 보기 끄기 전체 50개 중 통과 대안 보기 →"
+  },
+  {
+   "name": "turn off 실측만 보기 restores 10 speaker rows",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "speaker rows carry 추정 basis badges (10)",
+   "ok": true,
+   "detail": "추정,추정,추정,추정,추정,추정,추정,추정,추정,추정"
+  },
+  {
+   "name": "tray button stores slug in localStorage btw.compare.v1",
+   "ok": true,
+   "detail": "[\"speakers--at-lp60xbt\"]"
+  },
+  {
+   "name": "tray bar appears with 나란히 비교 link",
+   "ok": true,
+   "detail": "내 비교함 1/3 비우기 AT-LP60XBT 비교함 1개 나란히 비교 → 지금 선택 vs 40 dB 이하 대안 비교 →"
+  },
+  {
+   "name": "tray bar link encodes slug + wall",
+   "ok": true,
+   "detail": "/compare?items=speakers--at-lp60xbt&w=gypsum&t=10"
+  },
+  {
+   "name": "coffee meter CTA: 지금 선택 vs 40 dB 이하 커피머신 대안 6개 비교 + href c=coffee&i=1",
+   "ok": true,
+   "detail": "지금 선택 vs 40 dB 이하 커피머신 대안 6개 비교 →"
+  },
+  {
+   "name": "coffee meter alternatives: same category, AI rank order (필립스 1200 · 에센자 미니 · 지니오S)",
+   "ok": true,
+   "detail": "[{\"name\":\"필립스 1200 시리즈\",\"db\":\"23.5 dB\",\"flag\":\"같은 카테고리\"},{\"name\":\"네스프레소 에센자 미니\",\"db\":\"38.5 dB\",\"flag\":\"같은 카테고리\"},{\"name\":\"네스카페 돌체구스토 지니오S\",\"db\":\"38.5 dB\",\"flag\":\"같은 카테고리\"}]"
+  },
+  {
+   "name": "coffee meter: 실측만 보기 10/10",
+   "ok": true,
+   "detail": "실측만 보기 10/10"
+  },
+  {
+   "name": "coffee 실측만 보기: 10 rows, 공식/제3자 badges only, no 추정",
+   "ok": true,
+   "detail": "제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정,제3자 측정"
+  },
+  {
+   "name": "block-note states 실측 10개 · 추정 0개 · 실측만 표시 중",
+   "ok": true,
+   "detail": "이 벽(구축 원룸 10 cm)에서 순위가 바뀐 제품 5/10 (같은 dB 공동 순위는 제외) · 실측 dB 10개(제조사 공식·제3자) · 추정 0개 · 실측 10개만 표시 중"
+  },
+  {
+   "name": "both filters on: intersection = 7 rows and block-note says 동시 조건 7개",
+   "ok": true,
+   "detail": "{\"rows\":7,\"note\":\"이 벽(구축 원룸 10 cm)에서 순위가 바뀐 제품 5/10 (같은 dB 공동 순위는 제외) · 실측 dB 10개(제조사 공식·제3자) · 추정 0개 · 실측 + 40 dB 이하 동시 조건 7개만 표시 중\"}"
+  },
+  {
+   "name": "compare URL from coffee CTA",
+   "ok": true,
+   "detail": "/compare?c=coffee&i=1&w=gypsum&t=10"
+  },
+  {
+   "name": "compare h1: 지금 선택 Breville Bambino Plus vs 40 dB 이하 대안 6개",
+   "ok": true,
+   "detail": "지금 선택 Breville Bambino Plus vs 40 dB 이하 대안 6개"
+  },
+  {
+   "name": "compare table has 3 product columns (지금 선택 + 대안 1·2)",
+   "ok": true,
+   "detail": "[\"지금 선택 Breville Bambino Plus 커피머신 · 반자동 에스프레소 머신\",\"대안 1 · 같은 카테고리 필립스 1200 시리즈 커피머신 · 전자동 커피머신\",\"대안 2 · 같은 카테고리 네스프레소 에센자 미니 커피머신 · 캡슐 커피머신\"]"
+  },
+  {
+   "name": "compare row labels include dB/기준/5분환산/순위/근거/검색/GenRank",
+   "ok": true,
+   "detail": "[\"밤 11시 벽 너머\",\"야간 기준 40 DB(A)\",\"5분 등가 환산 (단편 소음)\",\"AI 순위 → 밤 순위\",\"GENRANK 점수 · 언급 (2026-W52)\",\"소음원 DB · 근거\",\"스펙\",\"공식 스펙·가격 검색\",\"GENRANK.COM 원문\",\"이어서 하기\"]"
+  },
+  {
+   "name": "compare 5-min Leq row present with 5분 환산 통과/초과 badge",
+   "ok": true,
+   "detail": "5분 등가 환산 (단편 소음) 1회 추출 21초 → 5분 등가 15.0 dB(A) 5분 환산 통과 1회 추출(가정) 25초 → 5분 등가 12.7 dB(A) 5분 환산 통과 1회 추출(가정) 25초 → 5분 등가 27.7 dB(A) 5분 환산 통과"
+  },
+  {
+   "name": "compare caption has week label + 측정일",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "compare dB row shows 26.5 / 23.5 values",
+   "ok": true,
+   "detail": "밤 11시 벽 너머 26.5dB(A) 기준 아래 23.5dB(A) 기준 아래 38.5dB(A) 기준선 부근"
+  },
+  {
+   "name": "compare table has Naver + Danawa links for each column (>=3 each)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "compare table has GenRank entity + category links per column",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "compare same-category pass list: 6 rows",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "compare other-category passes separated as 참고 (용도 다름)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow mobile compare",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "compare wall chip → /compare?c=coffee&i=1&w=rc&t=20 (대안 9개, 0 dB 미만)",
+   "ok": true,
+   "detail": "{\"h1\":\"지금 선택 Breville Bambino Plus vs 40 dB 이하 대안 9개\",\"db\":\"0 미만dB(A) 미만\",\"url\":\"?c=coffee&i=1&w=rc&t=20\"}"
+  },
+  {
+   "name": "compare alternative → becomes 지금 선택 (필립스 1200 i=4 + h1 + url)",
+   "ok": true,
+   "detail": "/compare?c=coffee&i=4&w=gypsum&t=10 :: 지금 선택 필립스 1200 시리즈 vs 40 dB 이하 대안 6개"
+  },
+  {
+   "name": "tray compare: h1 내 비교함 + 2 product columns",
+   "ok": true,
+   "detail": "[\"비교함 1 Breville Bambino Plus 커피머신 · 반자동 에스프레소 머신\",\"비교함 2 Breville Barista Express 커피머신 · 반자동 에스프레소 머신 (내장 그라인더)\"]"
+  },
+  {
+   "name": "tray compare shows 26.5 (통과) and 48.3 (초과) side by side",
+   "ok": true,
+   "detail": "밤 11시 벽 너머 26.5dB(A) 기준 아래 48.3dB(A) 야간 기준 초과 야간 기준 40 DB(A) 통과 · 기준보다 13.5 dB 낮음 초과 · 기준보다 +8.3 dB 5분 등가 환산 (단편 소음) 1회 추출 21초 → 5분 등가 15.0 dB(A) 5분 환산 통과 1회 그라인딩 17초 → 5분 등가 35.8 dB(A) 5분 환산 통과 AI 순위"
+  },
+  {
+   "name": "empty filter state: 0/10 message + 벽 바꾸기 + 대안 보기",
+   "ok": true,
+   "detail": "이 벽에서 40 dB 이하로 들리는 제품이 없습니다 (0/10). 벽 구조를 바꾸거나 더 두껍게 해 보세요. 벽 바꾸기 전체 50개 중 통과 대안 보기 →"
+  },
+  {
+   "name": "empty state 벽 바꾸기 opens wall sheet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connection status ok: 저장 데이터 정상 + 스냅샷 주 + 다음 자동 수집",
+   "ok": true,
+   "detail": "저장 데이터 정상 · 스냅샷 2026-W52 · 50개 항목 (2026-12-27 측정) · 다음 수집 예약 매주 월 09:00 KST · 검토 후 반영"
+  },
+  {
+   "name": "verdict card opens from next-step 판정 카드 저장·공유",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connection error state: 상태 확인 실패 + 스냅샷 유지 + 다시 확인",
+   "ok": true,
+   "detail": "상태 확인 실패 — 마지막 스냅샷(2026-W52, 2026-12-27 측정) 값으로 표시 중 다시 확인"
+  },
+  {
+   "name": "meter still shows numbers while connection failed (47.2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connection retry recovers to ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "connection slow state: 응답이 느립니다 + 스냅샷으로 계속",
+   "ok": true,
+   "detail": "응답이 느립니다 — 저장된 스냅샷 숫자로 계속 표시 중…"
+  },
+  {
+   "name": "slow then resolves to ok",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "watch: defaults to gypsum 10 cm, all 5 categories, snapshot recorded for 2026-12-27",
+   "ok": true,
+   "detail": "{\"count\":50,\"over\":21,\"pass\":29,\"measuredCount\":23,\"measuredOver\":6}"
+  },
+  {
+   "name": "watch: category 1위 speakers snapshot has 10 over / 0 measured; coffee 3 over",
+   "ok": true,
+   "detail": "{\"count\":10,\"over\":10,\"pass\":0,\"measuredCount\":0,\"measuredOver\":0}"
+  },
+  {
+   "name": "watch: no previous snapshot → honest \"아직 비교할 지난 저장 스냅샷이 없습니다\" + next week 2026-W53 + 지난주/마지막 저장 주 안내",
+   "ok": true,
+   "detail": "아직 비교할 지난 저장 스냅샷이 없습니다. 이번 주(2026-W52 · 2026-12-27 측정) 내 벽 상태를 이 기기에 저장해 두었습니다.다음 측정 주(2026-W53 · 2027-01-03 측정) 스냅샷이 수집·검토 후 사이트에 반영되면 이 화면이 직전 주면 지난주 대비, 건너뛴 경우엔 마지막 저장 주 대비 초과/통과 변화와 새로 기준을 넘은 제품을 보여줍니다. 저장된 주차 1개 · 저장 위치 이 브라우저(localStorage btw.watch.v1) · 계정·서버 전송 없음"
+  },
+  {
+   "name": "watch: next-week badge 2026-W53 · 2027-01-03 측정 · 수집 예약 2027-01-04 (월) 09:00 KST · 검토 후 병합·반영",
+   "ok": true,
+   "detail": "다음 측정 주 2026-W53 · 2027-01-03 측정 → 수집 예약 2027-01-04 (월) 09:00 KST · 검토 후 병합·반영"
+  },
+  {
+   "name": "watch: h1 내 벽 · 주간 변화",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "watch: each personalized category row has GenRank original link + 측정일",
+   "ok": true,
+   "detail": "[{\"href\":\"https://www.genrank.com/ko-kr/c/products-electronics-speakers\",\"text\":\"GenRank.com 스피커 원문 ↗ 2026-12-27 측정\"},{\"href\":\"https://www.genrank.com/ko-kr/c/products-home-vacuums\",\"text\":\"GenRank.com 청소기 원문 ↗ 2026-12-27 측정\"}]"
+  },
+  {
+   "name": "watch: unchecking 커피머신 → 관심 카테고리 4곳, 이번 주 상태 40개로 계산",
+   "ok": true,
+   "detail": "3. 이번 주 내 벽 상태 — 2026-W52 (2026-12-27 측정) 내 벽 구축 원룸 석고보드 10 cm · 관심 카테고리 4곳 · 밤 11시 옆집 1 m → 내 방 1 m 기준 · 야간 기준 40 dB(A) 관심 카테고리 전체 40개 이 벽 통과 22 · 초과 18 제조사 공식·제3자 실측만 3/13 실측 dB가 확인된 제품 중 야간 기준 초과 다"
+  },
+  {
+   "name": "watch: RC 20 cm preset + 내 벽 저장 → btw.wall.v1 = rc/20, flash shown",
+   "ok": true,
+   "detail": "{\"wallId\":\"rc\",\"cm\":20}"
+  },
+  {
+   "name": "watch: RC 20 snapshot → over 0, measuredOver 0",
+   "ok": true,
+   "detail": "{\"count\":50,\"over\":0,\"pass\":50,\"measuredCount\":23,\"measuredOver\":0}"
+  },
+  {
+   "name": "watch: back to gypsum 10 → snapshot over 21 again",
+   "ok": true,
+   "detail": "{\"count\":50,\"over\":21,\"pass\":29,\"measuredCount\":23,\"measuredOver\":6}"
+  },
+  {
+   "name": "watch compare: shows 지난주 2026-W51 → 이번 주 2026-W52 comparison view + GenRank link",
+   "ok": true,
+   "detail": "지난주 2026-W51 (2026-12-20 측정) → 이번 주 2026-W52 (2026-12-27 측정) · 내 벽 구축 원룸 석고보드 10 cm · 출처: GenRank.com ↗"
+  },
+  {
+   "name": "watch compare: 초과 22 → 21 (−1개 줄어듦) · 통과 28 → 29 (+1개 늘어남)",
+   "ok": true,
+   "detail": "야간 기준 초과 22 → 21 -1개 줄어듦 | 통과 (40 dB 이하) 28 → 29 +1개 늘어남"
+  },
+  {
+   "name": "watch compare: per-category deltas 청소기 +1, 공기청정 −1, 커피머신 −1",
+   "ok": true,
+   "detail": "스피커 초과 10 → 10 (0) | 청소기 초과 7 → 8 (+1) | 커피머신 초과 4 → 3 (-1) | 공기청정·냉난방 초과 1 → 0 (-1) | 대형 가전 초과 0 → 0 (0)"
+  },
+  {
+   "name": "watch compare: newlyOver Dyson + newlyPass LG전자·Breville Bambino Plus",
+   "ok": true,
+   "detail": "새로 기준 초과: Dyson / 새로 통과: LG전자 · Breville Bambino Plus"
+  },
+  {
+   "name": "no-horizontal-overflow mobile watch compare",
+   "ok": true,
+   "detail": "{\"scrollW\":390,\"innerW\":390,\"offenders\":[]}"
+  },
+  {
+   "name": "watch compare: different-wall previous snapshot is not compared (다른 벽 안내)",
+   "ok": true,
+   "detail": "4. 주간 변화 확인 — 지난주 대비 초과/통과 지난 저장 스냅샷(2026-W51 · 2026-12-20)은 다른 벽(아파트 20 cm) 기준이라 지금 벽(구축 원룸 10 cm)과 비교하지 않습니다. 이번 주 기준을 새로 저장했습니다 — 다음 측정 주(2026-W53 · 2027-01-03 측정)부터 같은 벽 기준으로 비교합니다."
+  },
+  {
+   "name": "watch compare: non-adjacent older snapshot is labelled 마지막 저장 주 (not 지난주)",
+   "ok": true,
+   "detail": "{\"delta\":\"마지막 저장 주 2026-W50 (2026-12-13 측정) → 이번 주 2026-W52 (2026-12-27 측정) · 내 벽 구축 원룸 석고보드 10 cm · 출처: GenRank.com ↗\",\"title\":\"4. 주간 변화 확인 — 마지막 저장 주 대비 초과/통과\"}"
+  },
+  {
+   "name": ".ics download: filename beyond-the-wall-weekly-2027-01-03.ics",
+   "ok": true,
+   "detail": "beyond-the-wall-weekly-2027-01-03.ics"
+  },
+  {
+   "name": ".ics download: VCALENDAR + DTSTART 20270104T090000 Asia/Seoul + RRULE weekly + stable UID + URL /watch",
+   "ok": true,
+   "detail": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Beyond the Wall//Night Wall Meter//KO\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nBEGIN:VEVENT\r\nUID:beyond-the-wall-weekly-reminder@beyond-the-wall\r\nDTSTAMP:20261229T013705Z\r\nDTSTART;TZID=Asia/Seoul:20270104T090000\r\nDTEND;TZID=Asia/Seoul:20270104T093000\r\nRRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=12\r\nSUMMARY:옆집 벽 너머 — GenRank 새 측정 주 확인 (내 벽 주간 변화)\r\nDESCRIPTION:GenRank.com 20"
+  },
+  {
+   "name": ".ics button shows downloaded confirmation",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow 320 /",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow 320 /compare",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow 320 /meter",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow 320 /watch",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow 320 /items",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow 320 /brand/lg",
+   "ok": true,
+   "detail": "{\"scrollW\":320,\"innerW\":320,\"offenders\":[]}"
+  },
+  {
+   "name": "desktop 1280×720: first screen gate ends at viewport bottom (<=726)",
+   "ok": true,
+   "detail": "{\"gateBottom\":723,\"vh\":720,\"docH\":4204}"
+  },
+  {
+   "name": "no-horizontal-overflow desktop home mag",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow desktop items",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "desktop items: measured split 2 columns",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "desktop next-step alternative rows are compact (<=100px)",
+   "ok": true,
+   "detail": "96"
+  },
+  {
+   "name": "no-horizontal-overflow desktop meter next",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "no-horizontal-overflow desktop compare",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "desktop compare table: 3 columns",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no-horizontal-overflow desktop watch",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "brand page /brand/lg: h1 LG전자 + 9 rows + GenRank original link per row",
+   "ok": true,
+   "detail": "{\"h1\":\"LG전자 LG Electronics\",\"rows\":9,\"genrank\":9,\"text\":\"홈 / 상위 50개 / 브랜드 LG전자 BRAND · AI 순위 2026-12-27 측정 · GENRANK 2026-W52 · 상위 50개 중 9개 LG전자 LG Electronics GenRank.com 2026-W52 (2026-12-27 측정) 상위 50개 항목 중 9개 소음원 dB 확인 4 · 추정 5 석고보드 10 cm 벽 통과 예상 초과 2/9 가장 조용한 항목(소음원 dB 확인) LG 스타일러 21.5 dB(A) · 제3자 측정 ← 상위 50개 전체\"}"
+  },
+  {
+   "name": "no-horizontal-overflow desktop brand",
+   "ok": true,
+   "detail": "{\"scrollW\":1280,\"innerW\":1280,\"offenders\":[]}"
+  },
+  {
+   "name": "item page links to brand page (브랜드 Breville 페이지 →)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "method page: 소음원 dB 확인 기반 메인 발견 (23개 중 6개 예상) + 공식 8(예상 초과 0) + 제3자 15(예상 초과 6)",
+   "ok": true,
+   "detail": "소음원 dB 확인 기반 메인 발견 — GenRank 상위 50개 중 소음원 dB가 확인된 23개(제조사 공식 8·제3자 실측 15)를 석고보드 10 cm 벽에 통과시켜 보면 6개가 야간 40 dB(A)를 넘을 것으로 예상됩니다 — 청소기 3/5 · 커피머신 3/10 · 공기청정·냉난방 0/3 · 대형 가전 0/5. 스피커 10개는 모두 제조사 dB가 공개되지 않아 소음원 dB 확인 0개라 실측만으로는 판정하지 않으며, 추정 27개(예상 초과 15개)까지 넓혀 참"
+  },
+  {
+   "name": "method page: additional verification note (9 candidates)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "method page: AI surface split + 0 noise keyword questions + sensitivity 21 → 18 with −3 dB",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "method page: auto-refresh cron + workflow link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "method page: next actions & states section",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "errors": [],
+ "pageErrors": [],
+ "failed": [],
+ "screenshots": [
+  "v4-mobile-home.png",
+  "v4-mobile-home-sample.png",
+  "v4-mobile-home-mag.png",
+  "v4-mobile-home-cats.png",
+  "v4-mobile-meter-next.png",
+  "v4-mobile-measured-empty.png",
+  "v4-mobile-meter.png",
+  "v4-mobile-meter-coffee-next.png",
+  "v4-mobile-meter-measured.png",
+  "v4-mobile-compare.png",
+  "v4-mobile-compare-table.png",
+  "v4-mobile-empty.png",
+  "v4-mobile-card.png",
+  "v4-mobile-conn-error.png",
+  "v4-mobile-conn-slow.png",
+  "v4-mobile-watch.png",
+  "v4-mobile-watch-compare.png",
+  "v4-mobile-watch-ics.png",
+  "v4-mobile320-home.png",
+  "v4-desktop-home.png",
+  "v4-desktop-home-mag.png",
+  "v4-desktop-items.png",
+  "v4-desktop-meter-next.png",
+  "v4-desktop-compare.png",
+  "v4-desktop-watch.png",
+  "v4-desktop-brand.png",
+  "v4-desktop-method.png"
+ ],
+ "notes": {
+  "ssr": {
+   "/": {
+    "status": 200,
+    "chars": 7363,
+    "genrankLinks": 78,
+    "title": "옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까",
+    "descLen": 319,
+    "canonical": "<base>",
+    "og": "옆집 벽 너머 — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까",
+    "ogDescLen": 319,
+    "ogImg": "<base>/api/og?page=home",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=home",
+    "ld": 2
+   },
+   "/meter": {
+    "status": 200,
+    "chars": 2240,
+    "genrankLinks": 17,
+    "title": "밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머",
+    "descLen": 140,
+    "canonical": "<base>/meter",
+    "og": "밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머",
+    "ogDescLen": 83,
+    "ogImg": "<base>/api/og?page=meter",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=meter",
+    "ld": 2
+   },
+   "/compare?c=coffee&i=1&w=gypsum&t=10": {
+    "status": 200,
+    "chars": 4848,
+    "genrankLinks": 60,
+    "title": "지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 · 옆집 벽 너머",
+    "descLen": 136,
+    "canonical": "<base>/compare",
+    "og": "지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 · 옆집 벽 너머",
+    "ogDescLen": 75,
+    "ogImg": "<base>/api/og?page=compare",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=compare",
+    "ld": 2
+   },
+   "/items": {
+    "status": 200,
+    "chars": 10128,
+    "genrankLinks": 240,
+    "title": "상위 50개 — 소음원 dB 확인 23개 · 벽 통과 예상 초과 6개 · 옆집 벽 너머",
+    "descLen": 238,
+    "canonical": "<base>/items",
+    "og": "상위 50개 — 소음원 dB 확인 23개 · 벽 통과 예상 초과 6개 · 옆집 벽 너머",
+    "ogDescLen": 73,
+    "ogImg": "<base>/api/og?page=items",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=items",
+    "ld": 2
+   },
+   "/watch": {
+    "status": 200,
+    "chars": 3854,
+    "genrankLinks": 27,
+    "title": "내 벽 · 주간 변화 — 내 벽 기준 초과/통과를 매주 비교 · 옆집 벽 너머",
+    "descLen": 214,
+    "canonical": "<base>/watch",
+    "og": "내 벽 · 주간 변화 — 내 벽 기준 초과/통과를 매주 비교",
+    "ogDescLen": 214,
+    "ogImg": "<base>/api/og?page=watch",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=watch",
+    "ld": 2
+   },
+   "/method": {
+    "status": 200,
+    "chars": 17160,
+    "genrankLinks": 22,
+    "title": "계산 방법과 출처 — 어떻게 계산했고 무엇이 한계인가 · 옆집 벽 너머",
+    "descLen": 177,
+    "canonical": "<base>/method",
+    "og": "계산 방법과 출처 · 옆집 벽 너머",
+    "ogDescLen": 89,
+    "ogImg": "<base>/api/og?page=method",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=method",
+    "ld": 2
+   },
+   "/item/coffee--breville-barista-express": {
+    "status": 200,
+    "chars": 2611,
+    "genrankLinks": 17,
+    "title": "Breville Barista Express — AI 2위, 밤 11시 벽 너머 48.3 dB(A) · 옆집 벽 너머",
+    "descLen": 186,
+    "canonical": "<base>/item/coffee--breville-barista-express",
+    "og": "Breville Barista Express — AI 2위, 밤 11시 벽 너머 48.3 dB(A)",
+    "ogDescLen": 186,
+    "ogImg": "<base>/api/og?item=coffee--breville-barista-express",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?item=coffee--breville-barista-express",
+    "ld": 2
+   },
+   "/category/coffee": {
+    "status": 200,
+    "chars": 2041,
+    "genrankLinks": 32,
+    "title": "커피머신 — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 26.5 dB(A) · 옆집 벽 너머",
+    "descLen": 161,
+    "canonical": "<base>/category/coffee",
+    "og": "커피머신 — GenRank 2026-W52 AI 상위 10개, 밤 11시 벽 너머 26.5 dB(A)",
+    "ogDescLen": 161,
+    "ogImg": "<base>/api/og?page=category&c=coffee",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=category&c=coffee",
+    "ld": 2
+   },
+   "/question/home-coffee-machines-best-fully-automatic": {
+    "status": 200,
+    "chars": 1883,
+    "genrankLinks": 34,
+    "title": "&quot;관리 쉬운 전자동 커피머신 추천해 줘&quot; — 커피머신 AI 추천 1위 Breville Bambino Plus, 밤 11시 벽 너머 26.5 dB(A) · 옆집 벽 너머",
+    "descLen": 176,
+    "canonical": "<base>/question/home-coffee-machines-best-fully-automatic",
+    "og": "&quot;관리 쉬운 전자동 커피머신 추천해 줘&quot; — 커피머신 AI 추천 1위 Breville Bambino Plus, 밤 11시 벽 너머 26.5 dB(A)",
+    "ogDescLen": 176,
+    "ogImg": "<base>/api/og?page=question&q=home-coffee-machines-best-fully-automatic",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=question&q=home-coffee-machines-best-fully-automatic",
+    "ld": 2
+   },
+   "/brand/lg": {
+    "status": 200,
+    "chars": 2059,
+    "genrankLinks": 24,
+    "title": "LG전자 — GenRank 2026-W52 상위 50개 중 9개, 밤 11시 벽 너머 · 옆집 벽 너머",
+    "descLen": 165,
+    "canonical": "<base>/brand/lg",
+    "og": "LG전자 — GenRank 2026-W52 상위 50개 중 9개, 밤 11시 벽 너머",
+    "ogDescLen": 165,
+    "ogImg": "<base>/api/og?page=brand&b=lg",
+    "tw": "summary_large_image",
+    "twImg": "<base>/api/og?page=brand&b=lg",
+    "ld": 2
+   }
+  },
+  "home390": {
+   "gate": {
+    "top": 55,
+    "bottom": 847,
+    "h": 792
+   },
+   "pad": {
+    "top": 150,
+    "bottom": 604,
+    "h": 454
+   },
+   "foot": {
+    "top": 732,
+    "bottom": 837,
+    "h": 105
+   },
+   "mag": {
+    "top": 847,
+    "bottom": 5984,
+    "h": 5137
+   },
+   "docH": 6446,
+   "vh": 844,
+   "vw": 390
+  },
+  "sample": {
+   "badge": "샘플 예시",
+   "label": "속이 빈 경량벽 (석고보드 계열)",
+   "note": "체험용 샘플입니다 — 실제 마이크 진단이 아니라 두드림 체험이 어떤 결과를 주는지 보여 주는 예시(석고보드 계열)입니다.",
+   "cta": "이 벽으로 계측기 열기 →",
+   "gateBottom": 847,
+   "again": [
+    "이 벽으로 계측기 열기 →",
+    "샘플 다시 보기"
+   ]
+  },
+  "meterNextDefault": {
+   "exists": true,
+   "ctaText": "이 벽 통과 스피커 0개 — 가장 조용한 스피커와 비교 →",
+   "ctaHref": "/compare?c=speakers&i=1&w=gypsum&t=10",
+   "alts": 2,
+   "flags": [
+    "같은 카테고리 · 최근접",
+    "같은 카테고리 · 최근접"
+   ]
+  },
+  "meterNextCoffee": {
+   "ctaText": "지금 선택 vs 40 dB 이하 커피머신 대안 6개 비교 →",
+   "href": "/compare?c=coffee&i=1&w=gypsum&t=10",
+   "alts": [
+    {
+     "name": "필립스 1200 시리즈",
+     "db": "23.5 dB",
+     "flag": "같은 카테고리"
+    },
+    {
+     "name": "네스프레소 에센자 미니",
+     "db": "38.5 dB",
+     "flag": "같은 카테고리"
+    },
+    {
+     "name": "네스카페 돌체구스토 지니오S",
+     "db": "38.5 dB",
+     "flag": "같은 카테고리"
+    }
+   ]
+  },
+  "compareCoffee": {
+   "h1": "지금 선택 Breville Bambino Plus vs 40 dB 이하 대안 6개",
+   "cols": [
+    "지금 선택 Breville Bambino Plus 커피머신 · 반자동 에스프레소 머신",
+    "대안 1 · 같은 카테고리 필립스 1200 시리즈 커피머신 · 전자동 커피머신",
+    "대안 2 · 같은 카테고리 네스프레소 에센자 미니 커피머신 · 캡슐 커피머신"
+   ],
+   "rows": [
+    "밤 11시 벽 너머",
+    "야간 기준 40 DB(A)",
+    "5분 등가 환산 (단편 소음)",
+    "AI 순위 → 밤 순위",
+    "GENRANK 점수 · 언급 (2026-W52)",
+    "소음원 DB · 근거",
+    "스펙",
+    "공식 스펙·가격 검색",
+    "GENRANK.COM 원문",
+    "이어서 하기"
+   ],
+   "firstDbRow": "밤 11시 벽 너머 26.5dB(A) 기준 아래 23.5dB(A) 기준 아래 38.5dB(A) 기준선 부근",
+   "url": "/compare?c=coffee&i=1&w=gypsum&t=10"
+  },
+  "watchInitial": {
+   "wall": {
+    "wallId": "gypsum",
+    "cm": 10
+   },
+   "cats": [
+    "speakers",
+    "vacuums",
+    "coffee",
+    "air",
+    "major"
+   ],
+   "snapCount": 1,
+   "totals": {
+    "count": 50,
+    "over": 21,
+    "pass": 29,
+    "measuredCount": 23,
+    "measuredOver": 6
+   },
+   "byCat": {
+    "speakers": {
+     "count": 10,
+     "over": 10,
+     "pass": 0,
+     "measuredCount": 0,
+     "measuredOver": 0
+    },
+    "vacuums": {
+     "count": 10,
+     "over": 8,
+     "pass": 2,
+     "measuredCount": 5,
+     "measuredOver": 3
+    },
+    "coffee": {
+     "count": 10,
+     "over": 3,
+     "pass": 7,
+     "measuredCount": 10,
+     "measuredOver": 3
+    },
+    "air": {
+     "count": 10,
+     "over": 0,
+     "pass": 10,
+     "measuredCount": 3,
+     "measuredOver": 0
+    },
+    "major": {
+     "count": 10,
+     "over": 0,
+     "pass": 10,
+     "measuredCount": 5,
+     "measuredOver": 0
+    }
+   },
+   "nowText": "3. 이번 주 내 벽 상태 — 2026-W52 (2026-12-27 측정) 내 벽 구축 원룸 석고보드 10 cm · 관심 카테고리 5곳 · 밤 11시 옆집 1 m → 내 방 1 m 기준 · 야간 기준 40 dB(A) 관심 카테고리 전체 50개 이 벽 통과 29 · 초과 21 제조사 공식·제3자 실측만 6/23 실측 dB가 확인된 제품 중 야간 기준 초과 다음 측정 주 2026-W53 2027-01-03 측정 · 수집 예약 2027-01-04 (월) 09:00 KST · 검토 후 반영 스피커 초과 10/10 · 통과 0 · 실측 없음",
+   "noPrev": true,
+   "noPrevText": "아직 비교할 지난 저장 스냅샷이 없습니다. 이번 주(2026-W52 · 2026-12-27 측정) 내 벽 상태를 이 기기에 저장해 두었습니다.다음 측정 주(2026-W53 · 2027-01-03 측정) 스냅샷이 수집·검토 후 사이트에 반영되면 이 화면이 직전 주면 지난주 대비, 건너뛴 경우엔 마지막 저장 주 대비 초과/통과 변화와 새로 기준을 넘은 제품을 보여줍니다. 저장된 주차 1개 · 저장 위치 이 브라우저(localStorage btw.watch.v1) · 계정·서버 전송 없음",
+   "nextBadge": "다음 측정 주 2026-W53 · 2027-01-03 측정 → 수집 예약 2027-01-04 (월) 09:00 KST · 검토 후 병합·반영",
+   "headTitle": "내 벽 · 주간 변화"
+  },
+  "watchCompare": {
+   "delta": "지난주 2026-W51 (2026-12-20 측정) → 이번 주 2026-W52 (2026-12-27 측정) · 내 벽 구축 원룸 석고보드 10 cm · 출처: GenRank.com ↗",
+   "stats": [
+    "야간 기준 초과 22 → 21 -1개 줄어듦",
+    "통과 (40 dB 이하) 28 → 29 +1개 늘어남"
+   ],
+   "cats": [
+    "스피커 초과 10 → 10 (0)",
+    "청소기 초과 7 → 8 (+1)",
+    "커피머신 초과 4 → 3 (-1)",
+    "공기청정·냉난방 초과 1 → 0 (-1)",
+    "대형 가전 초과 0 → 0 (0)"
+   ],
+   "newlyOver": "새로 기준 초과: Dyson",
+   "newlyPass": "새로 통과: LG전자 · Breville Bambino Plus",
+   "hasNoPrev": false
+  },
+  "icsFile": {
+   "suggested": "beyond-the-wall-weekly-2027-01-03.ics",
+   "lines": 22,
+   "sample": [
+    "DTSTART;TZID=Asia/Seoul:20270104T090000",
+    "DTEND;TZID=Asia/Seoul:20270104T093000",
+    "RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=12",
+    "SUMMARY:옆집 벽 너머 — GenRank 새 측정 주 확인 (내 벽 주간 변화)",
+    "DESCRIPTION:GenRank.com 2026-W53 (2027-01-03 측정) 스냅샷 주간 수집이 예약된 날(월요일 09:00 KST)입니다. 수집 후 PR을 검토·병합하면 사이트에 반영되며\\, https://beyond-the-wall-eta.vercel.app/watch 에서 내 벽 기준 마지막 저장 주 대비 초과/통과 변화를 확인하세요. (이번 기준: 2026-W52 · 2026-12-27 측정)",
+    "URL:https://beyond-the-wall-eta.vercel.app/watch",
+    "BEGIN:VALARM",
+    "TRIGGER:-PT10M"
+   ]
+  }
+ },
+ "summary": {
+  "total": 175,
+  "passed": 175,
+  "failed": [],
+  "consoleErrors": 0,
+  "consoleErrorList": [],
+  "pageErrors": 0,
+  "pageErrorList": [],
+  "failedRequests": 0,
+  "failedRequestList": []
+ }
+}

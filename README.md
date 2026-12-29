@@ -29,7 +29,7 @@ npm test                     # Vitest 70개
 
 `{key}` 5개: `products-electronics-speakers` · `products-home-vacuums` · `products-home-coffee-machines` · `products-home-air` · `products-home-appliances-major`. 런타임 페이지는 API를 호출하지 않고 이 스냅샷만 읽습니다.
 
-## 실화면 증빙 — 휴대폰 390×844 · 데스크톱 1280×720 (Playwright, 실제 빌드 캡처)
+## 실화면 증빙 — 휴대폰 390×844 · 데스크톱 1280×720 (Playwright, 프로덕션 URL 캡처)
 
 | 1. 모바일 홈 `/` — 콘크리트 두드림 패드 + `샘플 두드림 체험` | 2. 모바일 계측기 `/meter` — 커피머신 AI 1위 | 3. 모바일 3열 비교 `/compare` |
 | --- | --- | --- |
@@ -260,6 +260,7 @@ npm test                     # Vitest 70개
 
 - **단위 테스트**: Vitest **70/70** — `tests/acoustics.test.ts` 9 · `tests/data.test.ts` 15 · `tests/review.test.ts` 18 · `tests/v3.test.ts` 12 · **`tests/v4.test.ts` 16** (실측 23개 중 6개·공식 8(예상 초과 0)·제3자 15(예상 초과 6)·추정 27(예상 초과 15)·포함 21/50 · 주차 라벨 `2026-W52`→다음 주 `2026-W53`(2027-01-03 측정·2027-01-04(월) 09:00 KST) · 주간 스냅샷 생성·기록·이전 주 조회 · 비교(새로 초과/통과·관심 카테고리 범위·다른 벽 거부·**직전 주가 아니면 `isPreviousWeek=false`**) · localStorage 파싱/클램프 · **저장 실패 시 `saveWatchStore`가 false** · `.ics`(DTSTART 20270104T090000 Asia/Seoul·RRULE·**주마다 같은 안정 UID**·URL /watch) · **브랜드 25개에 50개 항목이 빠짐없이 정확히 한 번 묶임** · LG전자 9·삼성전자 11·Breville 4).
 - **타입·린트·빌드**: `tsc --noEmit` 0 · `eslint .` 0 errors(0 warning) · `next build` 성공(**119 정적 페이지**: `/item/[slug]` 50 · `/brand/[id]` 25 · `/category/[id]` 5 · `/question/[slug]` 25 · `/items` · `/watch` · `/method` · `/api/health` · `/robots.txt` · `/sitemap.xml` + 동적 `/` · `/meter` · `/compare` · `/api/og`).
+- **프로덕션 배포**: 커밋 `e765bcc` → Vercel 프로덕션 https://beyond-the-wall-eta.vercel.app (CLI `vercel deploy --prod`, Ready 60s). 프로덕션에서 핵심 경로 13개 200 · OG 786/786 · Playwright 175/175 재확인 · `v4-*.png` 27장도 프로덕션 URL로 재촬영(카드·OG의 주소가 `beyond-the-wall-eta.vercel.app`).
 - **Playwright 전수 검증**: **175/175 통과** — 로컬 `docs/verification-v4-local.json` · 프로덕션 `docs/verification-v4-prod.json`. 콘솔 에러 0 · 페이지 에러 0 · 실패 요청 0 · 가로 넘침 0.
   - 홈: 첫 화면 `.gate` 847/844(100.4%) 유지 · `샘플 두드림 체험 →` 클릭 → `1/2`→`2/2` → `샘플 예시` 배지·석고보드 결과·“체험용 샘플입니다” 문장 → `이 벽으로 계측기 열기 →` → `btw.wall.v1` 저장 + `/meter?w=gypsum&t=10`.
   - 매거진(SSR): 통계 5칸(실측 **6/23**, 추정 포함 **21/50**, AI 1위 1/5, 소음 질문 0/25, AI 표면 최다 언급 6종) · 카테고리 5행·GenRank 링크 · 질문 5 · FAQ 5(수집 예약·검토 후 반영 문구) · AI 표면 6곳 최다 언급 옆 GenRank 원문 링크 + 동적 제품명 · 내 벽 주간 변화 링크(`/watch`, 다음 주 2026-W53).
