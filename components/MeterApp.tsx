@@ -58,6 +58,8 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
   stateRef.current = state;
   const [sortMode, setSortMode] = useState<'ai' | 'night'>('ai');
   const [onlyPass, setOnlyPass] = useState(false);
+  /** 제조사 공식·제3자 실측 dB만 보기 (추정 제외) */
+  const [onlyMeasured, setOnlyMeasured] = useState(false);
   const [audioMode, setAudioMode] = useState<AudioMode>('wall');
   const [playing, setPlaying] = useState(false);
   const [audioNotice, setAudioNotice] = useState<string | null>(null);
@@ -122,7 +124,12 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
     return rows.sort((a, b) => a.item.rank - b.item.rank);
   }, [nightRows, sortMode]);
 
-  const listRows = onlyPass ? sortedRows.filter((r) => r.db <= NIGHT_AIR_LEQ_DB) : sortedRows;
+  const listRows = sortedRows.filter(
+    (r) => (!onlyPass || r.db <= NIGHT_AIR_LEQ_DB) && (!onlyMeasured || r.item.spec.basis !== 'estimate'),
+  );
+  const measuredRows = sortedRows.filter((r) => r.item.spec.basis !== 'estimate');
+  const estimateRows = sortedRows.filter((r) => r.item.spec.basis === 'estimate');
+  const bothFilters = onlyPass && onlyMeasured;
 
   const bandSource = useMemo(() => sourceBandLevels(item.spec.sourceDb, item.spec.spectrum), [item]);
   const bandThrough = useMemo(
@@ -197,6 +204,7 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
       applyState({ categoryId: next.id, itemSlug: nextItem.slug, wallId, cm });
       setSortMode('ai');
       setOnlyPass(false);
+      setOnlyMeasured(false);
     },
     [applyState, categories, cm, item.rank, wallId],
   );
@@ -586,6 +594,15 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
             >
               40 dB 이하만 보기 <b>{passRows.length}/{nightRows.length}</b>
             </button>
+            <button
+              type="button"
+              className={`act-btn ${onlyMeasured ? 'on' : ''}`}
+              aria-pressed={onlyMeasured}
+              onClick={() => setOnlyMeasured((v) => !v)}
+              data-testid="only-measured"
+            >
+              실측만 보기 <b>{measuredRows.length}/{nightRows.length}</b>
+            </button>
             <button type="button" className="act-btn" onClick={() => setCardOpen(true)} aria-haspopup="dialog">
               판정 카드
             </button>
@@ -640,26 +657,70 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
         <p className="block-note">
           이 벽({wall.name} {cm} cm)에서 순위가 바뀐 제품 <b>{flips}/10</b>{' '}
           <small>(같은 dB 공동 순위는 제외)</small>
-          {onlyPass ? ` · 40 dB 이하 ${passRows.length}개만 표시 중` : ''}
+          {' · '}실측 dB <b>{measuredRows.length}</b>개(제조사 공식·제3자) · 추정 <b>{estimateRows.length}</b>개
+          {bothFilters
+            ? ` · 실측 + 40 dB 이하 동시 조건 ${listRows.length}개만 표시 중`
+            : onlyPass
+              ? ` · 40 dB 이하 ${passRows.length}개만 표시 중`
+              : onlyMeasured
+                ? ` · 실측 ${measuredRows.length}개만 표시 중`
+                : ''}
         </p>
         <p className="pick-note">
           옆 숫자는 밤 11시 {wall.name} {wall.short} {cm} cm 벽 너머 벽 통과 예상 dB(A)입니다. 10개는 모델·시리즈·브랜드 항목을 포함한 GenRank AI
-          상위 10개 항목이고, ↗는 GenRank.com 원문입니다. 벽 통과 dB는 질량법칙 근사 추정치입니다.
+          상위 10개 항목이고, ↗는 GenRank.com 원문입니다. 각 행의 배지는 소음원 dB 근거(공식·제3자 실측·추정)입니다. 벽 통과 dB는 질량법칙 근사 추정치입니다.
         </p>
         <div className="pick-body">
           {listRows.length === 0 ? (
-            <div className="plist-empty" role="status">
-              <p>
-                이 벽에서 40 dB 이하로 들리는 제품이 없습니다 ({passRows.length}/{nightRows.length}). 벽 구조를 바꾸거나 더 두껍게 해 보세요.
-              </p>
-              <div className="next-primary-row">
-                <button type="button" className="act-btn" onClick={() => setWallOpen(true)} aria-haspopup="dialog">
-                  벽 바꾸기
-                </button>
-                <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })} className="link-line">
-                  전체 50개 중 통과 대안 보기 →
-                </Link>
-              </div>
+            <div className="plist-empty" role="status" data-testid="plist-empty">
+              {onlyMeasured && measuredRows.length === 0 ? (
+                <>
+                  <p>
+                    이 카테고리 상위 {nightRows.length}개는 모두 제조사 dB가 공개되지 않아 <b>실측 0/{nightRows.length}</b> — 전부 추정으로 계산했습니다. 실측만 보기를
+                    끄면 추정 결과를 볼 수 있고, 추정에는 ‘추정’ 배지가 붙습니다.
+                  </p>
+                  <div className="next-primary-row">
+                    <button type="button" className="act-btn" onClick={() => setOnlyMeasured(false)}>
+                      실측만 보기 끄기
+                    </button>
+                    <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })} className="link-line">
+                      전체 50개 중 통과 대안 보기 →
+                    </Link>
+                  </div>
+                </>
+              ) : bothFilters ? (
+                <>
+                  <p>
+                    조건을 둘 다 켜면 이 벽에서 표시할 제품이 없습니다 — 실측(제조사 공식·제3자) {measuredRows.length}개 · 40 dB 이하 {passRows.length}개 중{' '}
+                    <b>동시에 만족하는 제품 0개</b>. 필터를 하나만 켜 보세요.
+                  </p>
+                  <div className="next-primary-row">
+                    <button type="button" className="act-btn" onClick={() => setOnlyPass(false)}>
+                      40 dB 이하만 보기 끄기
+                    </button>
+                    <button type="button" className="act-btn" onClick={() => setOnlyMeasured(false)}>
+                      실측만 보기 끄기
+                    </button>
+                    <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })} className="link-line">
+                      전체 50개 중 통과 대안 보기 →
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>
+                    이 벽에서 40 dB 이하로 들리는 제품이 없습니다 ({passRows.length}/{nightRows.length}). 벽 구조를 바꾸거나 더 두껍게 해 보세요.
+                  </p>
+                  <div className="next-primary-row">
+                    <button type="button" className="act-btn" onClick={() => setWallOpen(true)} aria-haspopup="dialog">
+                      벽 바꾸기
+                    </button>
+                    <Link href={compareHref({ c: catId, i: item.rank, w: wallId, t: cm })} className="link-line">
+                      전체 50개 중 통과 대안 보기 →
+                    </Link>
+                  </div>
+                </>
+              )}
             </div>
           ) : (
             <ol className="plist">
@@ -678,7 +739,8 @@ export function MeterApp({ initial, categories, weekLabel, weekStart, hasExplici
                         {row.item.spec.kind} · AI {row.item.rank}위
                         {row.delta !== 0
                           ? ` · 밤 ${row.nightRank}위${row.tied ? '(공동)' : ''} ${row.delta > 0 ? `▲${row.delta}` : `▼${-row.delta}`}`
-                          : ''}
+                          : ''}{' '}
+                        <span className={`basis basis--${row.item.spec.basis} prow-basis`}>{BASIS_LABEL[row.item.spec.basis]}</span>
                       </span>
                     </span>
                     <span className="prow-db">

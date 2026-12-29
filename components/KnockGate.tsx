@@ -76,7 +76,15 @@ export function KnockGate() {
   const [weakWarn, setWeakWarn] = useState(false);
   const [result, setResult] = useState<KnockResult | null>(null);
   const [saved, setSaved] = useState<SavedWall | null>(null);
+  /** 마이크 없이 체험하는 샘플 두드림인지 (결과에 '샘플 예시' 배지를 달고 실제 진단과 구분) */
+  const [sample, setSample] = useState(false);
   const runtimeRef = useRef<Runtime | null>(null);
+  const sampleTimers = useRef<number[]>([]);
+
+  const clearSampleTimers = useCallback(() => {
+    for (const t of sampleTimers.current) window.clearTimeout(t);
+    sampleTimers.current = [];
+  }, []);
 
   const persist = useCallback((wallId: WallId, cm: number) => {
     const storage = typeof window !== 'undefined' ? window.localStorage : null;
@@ -112,10 +120,13 @@ export function KnockGate() {
   }, []);
 
   useEffect(() => {
-    return () => release();
-  }, [release]);
+    return () => {
+      release();
+      clearSampleTimers();
+    };
+  }, [release, clearSampleTimers]);
 
-  const analyze = useCallback((samples: KnockSample[]) => {
+  const analyze = useCallback((samples: KnockSample[], fromSample = false) => {
     const avg = (key: keyof KnockSample) => samples.reduce((sum, s) => sum + s[key], 0) / samples.length;
     const freqHz = avg('freqHz');
     const decayMs = avg('decayMs');
@@ -137,6 +148,7 @@ export function KnockGate() {
 
     const wall = WALLS[wallId];
     const isHollow = wallId === 'gypsum';
+    setSample(fromSample);
     setResult({
       wallId,
       cm: wall.defaultCm,
@@ -152,9 +164,47 @@ export function KnockGate() {
     setPhase('result');
   }, []);
 
-  const start = useCallback(async () => {
+  /**
+   * 마이크 없이 바로 눌러 보는 샘플 두드림 체험 — 같은 듣기 카운트·펄스·결과 화면을 거치되
+   * 결과 배지에 '샘플 예시'를 달아 실제 마이크 진단과 구분한다. (소리·가속도 데이터 전송 없음)
+   */
+  const runSample = useCallback(() => {
+    release();
+    clearSampleTimers();
     setError(null);
     setResult(null);
+    setWeakWarn(false);
+    setSample(true);
+    setKnockCount(0);
+    setPhase('listening');
+    setPulse((p) => p + 1);
+    const sampleKnocks: KnockSample[] = [
+      { freqHz: 142, decayMs: 168, lowRatio: 0.52, peak: 0.21 },
+      { freqHz: 148, decayMs: 162, lowRatio: 0.5, peak: 0.2 },
+    ];
+    sampleTimers.current.push(
+      window.setTimeout(() => {
+        setKnockCount(1);
+        setPulse((p) => p + 1);
+        vibrate(28);
+      }, 420),
+      window.setTimeout(() => {
+        setKnockCount(2);
+        setPulse((p) => p + 1);
+        vibrate(28);
+        setPhase('analyzing');
+      }, 880),
+      window.setTimeout(() => {
+        analyze(sampleKnocks, true);
+      }, 1220),
+    );
+  }, [analyze, clearSampleTimers, release]);
+
+  const start = useCallback(async () => {
+    clearSampleTimers();
+    setError(null);
+    setResult(null);
+    setSample(false);
     setKnockCount(0);
     setWeakWarn(false);
     setPulse((p) => p + 1);
@@ -390,13 +440,15 @@ export function KnockGate() {
       setError('마이크를 여는 중 문제가 생겼어요. 아래에서 벽을 골라 주세요.');
       setPhase('error');
     }
-  }, [analyze, release]);
+  }, [analyze, release, clearSampleTimers]);
 
   const cancel = useCallback(() => {
     release();
+    clearSampleTimers();
     setPhase('idle');
     setKnockCount(0);
-  }, [release]);
+    setSample(false);
+  }, [release, clearSampleTimers]);
 
   const openMeter = useCallback(
     (wallId: WallId, cm: number) => {
@@ -438,8 +490,8 @@ export function KnockGate() {
           {phase === 'idle' && (
             <>
               <span className="gate-pad-kicker">TAP · TAP</span>
-              <span className="gate-pad-title">눌러서 마이크를 켠 뒤, 폰을 벽에 대고 톡, 톡 두드려 보세요</span>
-              <span className="gate-pad-sub">두 번 두드리면 울림으로 벽을 추정합니다</span>
+              <span className="gate-pad-title">폰을 벽에 대고 톡, 톡 — 두 번이면 벽이 나옵니다</span>
+              <span className="gate-pad-sub">눌러서 마이크를 켜면 최대 5초 동안 두드림을 듣습니다 · 소리는 기기 밖으로 나가지 않음</span>
             </>
           )}
           {phase === 'requesting' && <span className="gate-pad-title">마이크 권한을 기다리는 중…</span>}
@@ -448,14 +500,14 @@ export function KnockGate() {
               <span className="gate-pad-count" aria-live="polite">
                 {knockCount}/2
               </span>
-              <span className="gate-pad-title">듣는 중… 폰을 벽에 대고 톡 두드리세요</span>
-              <span className="gate-pad-sub">두 번 두드리면 바로 분석합니다</span>
+              <span className="gate-pad-title">{sample ? '샘플 두드림을 보내는 중…' : '듣는 중… 폰을 벽에 대고 톡 두드리세요'}</span>
+              <span className="gate-pad-sub">{sample ? '샘플 두드림 두 번이 끝나면 예시 결과가 나옵니다' : '두 번 두드리면 바로 분석합니다'}</span>
             </>
           )}
           {phase === 'analyzing' && <span className="gate-pad-title">벽 울림을 분석하는 중…</span>}
           {phase === 'result' && result && (
             <>
-              <span className="gate-badge">추정</span>
+              <span className={`gate-badge ${sample ? 'gate-badge--sample' : ''}`}>{sample ? '샘플 예시' : '추정'}</span>
               <span className="gate-pad-title gate-pad-title--result">{result.label}</span>
               <span className="gate-pad-conf">{result.level}</span>
             </>
@@ -485,6 +537,11 @@ export function KnockGate() {
 
       {phase === 'result' && result && (
         <div className="gate-result" role="status">
+          {sample && (
+            <p className="gate-sample-note" data-testid="sample-note">
+              체험용 샘플입니다 — 실제 마이크 진단이 아니라 두드림 체험이 어떤 결과를 주는지 보여 주는 예시(석고보드 계열)입니다.
+            </p>
+          )}
           <p className="gate-result-label">
             <b>
               {WALLS[result.wallId].name} · {result.material}
@@ -499,8 +556,8 @@ export function KnockGate() {
             <button type="button" className="gate-cta" onClick={applyResult}>
               이 벽으로 계측기 열기 →
             </button>
-            <button type="button" className="link-line link-btn" onClick={() => void start()}>
-              다시 두드리기
+            <button type="button" className="link-line link-btn" onClick={() => (sample ? runSample() : void start())}>
+              {sample ? '샘플 다시 보기' : '다시 두드리기'}
             </button>
           </div>
         </div>
@@ -525,7 +582,14 @@ export function KnockGate() {
 
       {(phase === 'idle' || phase === 'error' || phase === 'result') && (
         <div className="gate-presets">
-          <span className="gate-presets-label">{phase === 'result' ? '다른 벽으로 바꾸기' : '두드리기 어렵다면'}</span>
+          <div className="gate-presets-head">
+            <span className="gate-presets-label">{phase === 'result' ? '다른 벽으로 바꾸기' : '두드리기 어렵다면'}</span>
+            {phase !== 'result' && (
+              <button type="button" className="gate-sample-btn" onClick={runSample} data-testid="sample-knock">
+                마이크 없이 샘플 두드림 체험 →
+              </button>
+            )}
+          </div>
           <div className="gate-preset-row" role="group" aria-label="벽 프리셋">
             {WALL_ORDER.map((id) => presetLink(id))}
           </div>

@@ -4735,3 +4735,636 @@ code {
 .cmp-spec .cmp-pass {
   margin-top: 4px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v4 (2026-12-29) — 실측 우선 발견 · 샘플 두드림 체험 · 내 벽 주간 변화
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 첫 화면: 샘플 두드림 체험 버튼(프리셋 라벨 줄에 붙어 높이를 늘리지 않는다) */
+.gate-presets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.gate-sample-btn {
+  min-height: 30px;
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--amber);
+  border-bottom: 1px dashed rgba(227, 166, 58, 0.65);
+  white-space: nowrap;
+  line-height: 1.2;
+  text-align: right;
+}
+.gate-sample-btn:hover {
+  color: var(--amber-soft);
+  border-bottom-style: solid;
+}
+.gate-badge--sample {
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber);
+}
+.gate-sample-note {
+  margin: 0 0 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--amber-soft);
+}
+
+/* 계측기 목록 행 — 소음원 근거 배지 */
+.prow-basis {
+  font-size: 9px;
+  padding: 1px 5px;
+  vertical-align: 1px;
+}
+
+/* 매거진 통계 5칸 (실측 / 추정 포함 분리) */
+.mag-stat--measured {
+  border-left: 3px solid var(--amber);
+}
+.mag-stat--measured dd {
+  color: var(--amber);
+}
+.mag-stat--estimate dd {
+  color: var(--ink-2);
+}
+.mag-stat--estimate dt .basis,
+.items-page .disc-support .basis {
+  margin-left: 4px;
+}
+.mag-stat:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.disc-support--estimate {
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+.disc-support--estimate b {
+  color: var(--ink);
+}
+
+/* /items — 실측 확인 vs 추정 분리 */
+.measured-sec {
+  margin-top: 30px;
+}
+.measured-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 16px;
+}
+.measured-col {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 12px 12px 6px;
+  background: var(--bg-2);
+}
+.measured-col--ok {
+  border-top: 2px solid var(--amber);
+}
+.measured-col--est {
+  border-top: 2px dashed var(--line-strong);
+  background: transparent;
+}
+.measured-col h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+.measured-col h3 .basis {
+  font-size: 9px;
+  padding: 2px 5px;
+  vertical-align: 1px;
+}
+.measured-note {
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.measured-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.measured-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.measured-row--est {
+  color: var(--ink-2);
+}
+.measured-cat {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  color: var(--dim-2);
+}
+.measured-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.measured-row--est .measured-name {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.measured-basis {
+  flex: none;
+}
+.measured-basis .basis {
+  font-size: 9px;
+  padding: 1px 5px;
+}
+.measured-db {
+  margin-left: auto;
+  font-family: var(--cond);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.measured-db[data-verdict='over'] {
+  color: var(--amber);
+}
+.measured-verdict {
+  font-size: 10px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.measured-src {
+  font-size: 10px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.measured-src:hover {
+  color: var(--amber);
+}
+.index-name small .basis {
+  font-size: 9px;
+  padding: 0 4px;
+  margin-right: 3px;
+  vertical-align: 1px;
+}
+
+/* /watch — 내 벽 · 주간 변화 */
+.watch-page .item-head h1 em {
+  font-style: normal;
+  color: var(--amber);
+}
+.watch-ssr {
+  margin-top: 18px;
+}
+.watch-ssr-cats {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.watch-ssr-cats li {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+}
+.watch-ssr-cats a {
+  border-bottom: 1px solid var(--line-strong);
+}
+.watch-ssr-cats a:hover {
+  color: var(--amber);
+}
+.watch {
+  display: flex;
+  flex-direction: column;
+}
+.watch-panel {
+  margin-top: 22px;
+}
+.watch-panel p.item-p code,
+.watch-nochange code {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #e6d9bd;
+}
+.watch-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.watch-preset {
+  min-height: 82px;
+  cursor: pointer;
+  text-align: left;
+}
+.watch-thick {
+  margin-top: 14px;
+}
+.watch-thick .range {
+  width: 100%;
+  min-height: 44px;
+}
+.watch-save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.watch-save-row .btn-solid {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 14px;
+  white-space: normal;
+  text-align: center;
+}
+.watch-saved {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+.watch-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+.watch-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.watch-cat input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--amber);
+}
+.watch-cat small {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.watch-cat.on {
+  border-color: var(--amber);
+  color: var(--ink);
+  background: rgba(227, 166, 58, 0.09);
+}
+.watch-now-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 14px 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.watch-now-stats > div {
+  background: var(--bg-2);
+  padding: 10px 10px 9px;
+  min-width: 0;
+}
+.watch-now-stats dt {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+  line-height: 1.4;
+}
+.watch-now-stats dd {
+  margin: 4px 0 0;
+  font-family: var(--cond);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.watch-now-stats dd b {
+  font-size: 32px;
+}
+.watch-now-stats dd b.is-over {
+  color: var(--amber);
+}
+.watch-now-stats span {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--dim-2);
+}
+.watch-delta-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.watch-now-stats span.is-worse {
+  color: var(--red);
+}
+.watch-now-stats span.is-better {
+  color: var(--green);
+}
+.watch-cat-rows {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.watch-cat-row {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+}
+.watch-cat-row-name {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+.watch-cat-row-bar {
+  display: block;
+  height: 6px;
+  background: rgba(237, 232, 221, 0.1);
+  overflow: hidden;
+}
+.watch-cat-row-bar span {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+.watch-cat-row-num {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.watch-cat-row-num b {
+  color: var(--amber);
+}
+.watch-nochange p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.watch-nochange p b {
+  color: var(--ink);
+}
+.watch-delta-line {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.watch-delta-line b {
+  color: var(--amber);
+}
+.watch-delta-cats {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.watch-delta-cats li {
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.watch-delta-cats .is-worse {
+  color: var(--red);
+}
+.watch-delta-cats .is-better {
+  color: var(--green);
+}
+.watch-moved {
+  margin-top: 10px;
+}
+.watch-newly {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.watch-newly b {
+  color: var(--ink);
+}
+.watch-newly--over::before {
+  content: '▲ ';
+  color: var(--red);
+}
+.watch-newly--pass::before {
+  content: '▼ ';
+  color: var(--green);
+}
+.watch-unchanged {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--dim);
+}
+.watch-next-badge {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--amber);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.watch-next-badge b {
+  color: var(--amber);
+}
+
+@media (min-width: 760px) {
+  .mag-stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .mag-stat:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .measured-split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .watch-now-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .watch-delta-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watch-cat-row {
+    font-size: 11.5px;
+  }
+  .watch-panel {
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .watch-now-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watch-cat-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3px;
+  }
+  .watch-cat-row-bar {
+    display: none;
+  }
+}
+
+/* v4 보완: 320px 계측기 목록 행에서 근거 배지가 잘리지 않고 줄바꿈되게 */
+.pick .prow-sub {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.45;
+}
+
+/* v4 보완: 샘플 두드림 체험 버튼 — 라벨 줄 높이는 그대로 두고 히트 영역만 46px로 확장 */
+.gate-sample-btn {
+  position: relative;
+}
+.gate-sample-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px -8px;
+}
+
+/* v4 보완: 주간 변화 저장 차단 안내 · 카테고리 행 GenRank 원문 링크 */
+.watch-blocked {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--red);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.watch-blocked b {
+  color: var(--red);
+}
+.watch-cat-row-src {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+}
+.watch-cat-row-src:hover {
+  color: var(--amber);
+}
+.watch-cat-row-src small {
+  color: var(--dim-2);
+  font-size: 9.5px;
+}
+
+/* v4 보완: 브랜드 페이지 (/brand/[id]) · 매거진 AI 표면 원문 링크 */
+.brand-page .item-head h1 em {
+  font-style: normal;
+  color: var(--amber);
+}
+.brand-en {
+  font-size: 0.55em;
+  font-weight: 700;
+  color: var(--dim);
+  letter-spacing: -0.01em;
+}
+.brand-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.brand-row-cat {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--dim-2);
+}
+.brand-row-name {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+.brand-row-name:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.brand-row-db {
+  margin-left: auto;
+  font-family: var(--cond);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brand-row-db[data-verdict='over'] {
+  color: var(--amber);
+}
+.brand-row-meta {
+  flex: 1 1 100%;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.brand-row-links {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.brand-row-links a {
+  border-bottom: 1px solid var(--line);
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+}
+.brand-row-links a:hover {
+  color: var(--amber);
+}
+.brand-cat-links {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.mag-split-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.mag-split-item a:last-child {
+  font-size: 10px;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+}
+.mag-split-item a:last-child:hover {
+  color: var(--amber);
+}

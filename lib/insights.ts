@@ -129,6 +129,145 @@ export function getDiscovery(categories: CategoryView[] = getCategories()): Disc
   return { headline, support, total, over, byCategory, overByWall, aiTop: { total: tops.length, over: aiTopOver }, sharpest };
 }
 
+/**
+ * 실측 전용 메인 발견 — 제조사 공식(official)·제3자 실측(thirdparty) dB가 확인된 항목만 세어
+ * "추정에 기댄 계산"이 아닌 사실을 헤드라인으로 올린다. 추정(estimate)은 따로 분리한다.
+ * 모든 숫자는 snapshot.json + lib/specs.ts 에서 계산하며 하드코딩하지 않는다.
+ */
+export interface MeasuredCategoryRow {
+  id: string;
+  shortName: string;
+  total: number;
+  over: number;
+  measured: number;
+  measuredOver: number;
+  estimate: number;
+  estimateOver: number;
+}
+
+export interface MeasuredDiscovery {
+  /** 상위 50개 전체 */
+  total: number;
+  /** 제조사 공식 + 제3자 실측으로 dB가 확인된 항목 수 (예: 23) */
+  measuredTotal: number;
+  measuredOver: number;
+  measuredPass: number;
+  officialTotal: number;
+  officialOver: number;
+  thirdpartyTotal: number;
+  thirdpartyOver: number;
+  estimateTotal: number;
+  estimateOver: number;
+  /** 실측만 셀 때의 기준 초과 수 (기준 벽 석고보드 10 cm) */
+  measuredOverByWall: { gypsum: number; alc: number; rc: number };
+  byCategory: MeasuredCategoryRow[];
+  /** 실측 항목 중 기준을 넘은 제품 목록 (석고 10 cm) */
+  measuredOverItems: ItemView[];
+  /** 추정까지 포함한 참고 수치 (추정 기반임을 항상 함께 표기) */
+  overIncludingEstimates: number;
+  /** 소음원 dB 확인(제조사 공식·제3자) 기준 헤드라인 한 문장 — 벽 통과 값은 질량법칙 근사 예상치 */
+  headline: string;
+  /** 실측 전용 근거 한 줄 */
+  support: string;
+}
+
+export function getMeasuredDiscovery(categories: CategoryView[] = getCategories()): MeasuredDiscovery {
+  const byCategory: MeasuredCategoryRow[] = categories.map((c) => {
+    const order = nightOrder(c, 'gypsum', DEFAULT_CM);
+    const measuredRows = order.filter((r) => r.item.spec.basis !== 'estimate');
+    const estimateRows = order.filter((r) => r.item.spec.basis === 'estimate');
+    return {
+      id: c.id,
+      shortName: c.shortName,
+      total: order.length,
+      over: order.filter((r) => r.db > NIGHT_AIR_LEQ_DB).length,
+      measured: measuredRows.length,
+      measuredOver: measuredRows.filter((r) => r.db > NIGHT_AIR_LEQ_DB).length,
+      estimate: estimateRows.length,
+      estimateOver: estimateRows.filter((r) => r.db > NIGHT_AIR_LEQ_DB).length,
+    };
+  });
+
+  const countMeasuredOver = (wallId: 'gypsum' | 'alc' | 'rc') => {
+    let n = 0;
+    for (const c of categories) {
+      for (const r of nightOrder(c, wallId, WALLS[wallId].defaultCm)) {
+        if (r.item.spec.basis !== 'estimate' && r.db > NIGHT_AIR_LEQ_DB) n += 1;
+      }
+    }
+    return n;
+  };
+
+  const measuredOverItems: ItemView[] = [];
+  let officialTotal = 0;
+  let officialOver = 0;
+  let thirdpartyTotal = 0;
+  let thirdpartyOver = 0;
+  let estimateTotal = 0;
+  let estimateOver = 0;
+  for (const c of categories) {
+    for (const r of nightOrder(c, 'gypsum', DEFAULT_CM)) {
+      const over = r.db > NIGHT_AIR_LEQ_DB;
+      if (r.item.spec.basis === 'official') {
+        officialTotal += 1;
+        if (over) officialOver += 1;
+      } else if (r.item.spec.basis === 'thirdparty') {
+        thirdpartyTotal += 1;
+        if (over) thirdpartyOver += 1;
+      } else {
+        estimateTotal += 1;
+        if (over) estimateOver += 1;
+      }
+      if (over && r.item.spec.basis !== 'estimate') measuredOverItems.push(r.item);
+    }
+  }
+  measuredOverItems.sort((a, b) => (a.categoryId === b.categoryId ? a.rank - b.rank : 0));
+
+  const measuredTotal = officialTotal + thirdpartyTotal;
+  const measuredOver = officialOver + thirdpartyOver;
+  const overIncludingEstimates = measuredOver + estimateOver;
+
+  const catClause = byCategory
+    .filter((r) => r.measured > 0)
+    .map((r) => `${r.shortName} ${r.measuredOver}/${r.measured}`)
+    .join(' · ');
+  const zeroMeasured = byCategory.filter((r) => r.measured === 0).map((r) => r.shortName);
+  const zeroTotal = byCategory.find((r) => r.measured === 0)?.total ?? 0;
+  const grandTotal = categories.reduce((s, c) => s + c.items.length, 0);
+
+  const headline =
+    `GenRank 상위 ${grandTotal}개 중 소음원 dB가 확인된 ${measuredTotal}개(제조사 공식 ${officialTotal}·제3자 실측 ${thirdpartyTotal})를 석고보드 ${DEFAULT_CM} cm 벽에 통과시켜 보면 ${measuredOver}개가 야간 ${NIGHT_AIR_LEQ_DB} dB(A)를 넘을 것으로 예상됩니다 — ${catClause}. ` +
+    (zeroMeasured.length > 0
+      ? `${zeroMeasured.join('·')} ${zeroTotal}개는 모두 제조사 dB가 공개되지 않아 소음원 dB 확인 0개라 실측만으로는 판정하지 않으며, `
+      : '') +
+    `추정 ${estimateTotal}개(예상 초과 ${estimateOver}개)까지 넓혀 참고하면 상위 ${grandTotal}개 중 ${overIncludingEstimates}개가 넘을 것으로 예상됩니다(추정 포함 수치).`;
+
+  const support =
+    `소음원 dB 확인 ${measuredTotal} = 제조사 공식 ${officialTotal}(예상 초과 ${officialOver}) + 제3자 실측 ${thirdpartyTotal}(예상 초과 ${thirdpartyOver}) · ` +
+    `${byCategory.filter((r) => r.measured > 0).map((r) => `${r.shortName} ${r.measuredOver}/${r.measured}`).join(' · ')} · ` +
+    `벽 통과 예상 초과 석고 ${countMeasuredOver('gypsum')} → ALC ${countMeasuredOver('alc')} → RC ${countMeasuredOver('rc')}개 · ` +
+    `추정 ${estimateTotal}개는 추정 배지로 분리 표시(포함 시 예상 ${overIncludingEstimates}/${grandTotal}) · 소음원 dB는 제조사·제3자 자료이고 벽 통과 값은 질량법칙 근사 예상치`;
+
+  return {
+    total: categories.reduce((s, c) => s + c.items.length, 0),
+    measuredTotal,
+    measuredOver,
+    measuredPass: measuredTotal - measuredOver,
+    officialTotal,
+    officialOver,
+    thirdpartyTotal,
+    thirdpartyOver,
+    estimateTotal,
+    estimateOver,
+    measuredOverByWall: { gypsum: countMeasuredOver('gypsum'), alc: countMeasuredOver('alc'), rc: countMeasuredOver('rc') },
+    byCategory,
+    measuredOverItems,
+    overIncludingEstimates,
+    headline,
+    support,
+  };
+}
+
 export interface FlipHighlight {
   id: string;
   shortName: string;

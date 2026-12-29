@@ -24,6 +24,7 @@ import {
   throughDbFor,
 } from '@/lib/data';
 import { genrankCategoryUrl, genrankEntityUrl, genrankQuestionUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
+import { brandForItem, brandHref } from '@/lib/brands';
 
 export const dynamicParams = false;
 
@@ -84,6 +85,7 @@ export default async function ItemPage({ params }: PageProps) {
   const maxMentions = Math.max(1, ...item.cells.map((c) => c.mentions));
   const related = cat.items.filter((it) => it.slug !== item.slug).slice(0, 5);
 
+  const brand = brandForItem(item);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -151,6 +153,11 @@ export default async function ItemPage({ params }: PageProps) {
             <Link href={meterHref({ c: cat.id, i: item.rank, w: 'gypsum', t: 10 })} className="link-line">
               측정기에서 이 제품으로 보기 →
             </Link>
+            {brand && (
+              <Link href={brandHref(brand.id)} className="link-line">
+                브랜드 {brand.name} 페이지 →
+              </Link>
+            )}
           </p>
         </header>
 

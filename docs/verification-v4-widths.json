@@ -1,0 +1,132 @@
+{
+ "base": "http://127.0.0.1:3100",
+ "ranAt": "2026-12-29T01:30:33.932Z",
+ "widths": [
+  {
+   "w": 320,
+   "h": 844,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 11.5,
+   "gateBottom": 847,
+   "pad": 412
+  },
+  {
+   "w": 360,
+   "h": 844,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 11.5,
+   "gateBottom": 847,
+   "pad": 428
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 11.5,
+   "gateBottom": 847,
+   "pad": 454
+  },
+  {
+   "w": 768,
+   "h": 844,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 12,
+   "gateBottom": 847,
+   "pad": 536
+  },
+  {
+   "w": 1024,
+   "h": 720,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 12,
+   "gateBottom": 723,
+   "pad": 410
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "overflow": {
+    "home": 0,
+    "meter": 0,
+    "items": 0,
+    "category": 0,
+    "item": 0,
+    "compare": 0,
+    "watch": 0,
+    "method": 0,
+    "brand": 0
+   },
+   "gateRatio": 1.004,
+   "minControl": 13,
+   "minBody": 10,
+   "minInput": 12,
+   "gateBottom": 723,
+   "pad": 402
+  }
+ ]
+}

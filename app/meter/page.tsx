@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     description:
       'AI 추천 가전 5개 카테고리 상위 50개를 내 벽 너머로 통과시켜 밤 11시 dB(A)를 계산하는 계측기. 벽 두께 슬라이더와 원본↔벽 통과 소리.',
     url: '/meter',
-    images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 밤 11시 벽 너머 dB 계측기' }],
+    images: [{ url: '/api/og?page=meter', width: 1200, height: 630, alt: '옆집 벽 너머 — 밤 11시 벽 너머 dB 계측기' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '밤 11시 벽 너머 dB 계측기 · 옆집 벽 너머',
     description: 'AI 추천 가전을 내 벽 너머로 통과시켜 밤 11시 dB(A)를 재는 계측기.',
-    images: ['/api/og'],
+    images: ['/api/og?page=meter'],
   },
 };
 

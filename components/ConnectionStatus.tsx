@@ -62,7 +62,7 @@ export function ConnectionStatus({ weekLabel, weekStart }: Props) {
       {state === 'checking' && <span>저장 데이터 상태 확인 중…</span>}
       {state === 'ok' && (
         <span>
-          저장 데이터 정상 · 스냅샷 {detail} ({weekStart} 측정) · 다음 자동 수집 매주 월 09:00 KST
+          저장 데이터 정상 · 스냅샷 {detail} ({weekStart} 측정) · 다음 수집 예약 매주 월 09:00 KST · 검토 후 반영
         </span>
       )}
       {state === 'slow' && <span>응답이 느립니다 — 저장된 스냅샷 숫자로 계속 표시 중…</span>}

@@ -14,7 +14,7 @@ import {
   formatDb,
 } from '@/lib/acoustics';
 import { getAllItems, getCategories, getSnapshot, itemHref } from '@/lib/data';
-import { getQuestionNoiseGap, getSensitivity, getSurfaceSplit } from '@/lib/insights';
+import { getMeasuredDiscovery, getQuestionNoiseGap, getSensitivity, getSurfaceSplit } from '@/lib/insights';
 import { genrankCategoryUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 import type { SpecBasis, SpectrumId } from '@/lib/types';
 
@@ -31,13 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: '계산 방법과 출처 · 옆집 벽 너머',
       description: ogDesc,
       url: '/method',
-      images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 계산 방법과 출처' }],
+      images: [{ url: '/api/og?page=method', width: 1200, height: 630, alt: '옆집 벽 너머 — 계산 방법과 출처' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: '계산 방법과 출처 · 옆집 벽 너머',
       description: ogDesc,
-      images: ['/api/og'],
+      images: ['/api/og?page=method'],
     },
   };
 }
@@ -64,6 +64,7 @@ export default function MethodPage() {
   const splits = getSurfaceSplit(categories);
   const qgap = getQuestionNoiseGap(categories);
   const sens = getSensitivity(categories);
+  const measured = getMeasuredDiscovery(categories);
   const base = getSiteUrl();
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -449,16 +450,28 @@ export default function MethodPage() {
 
       <section className="item-panel" aria-labelledby="m-src">
         <h2 id="m-src">5. 소음원 dB — 공식·제3자·추정을 구분합니다</h2>
+        <p className="item-p" data-testid="method-measured">
+          <b>소음원 dB 확인 기반 메인 발견</b> — {measured.headline}
+        </p>
+        <p className="item-p">{measured.support}</p>
         <p className="item-p">
           50개 제품의 소음원 dB는 <b>제조사 공식 {basisCount.official}개</b>, <b>제3자 측정 {basisCount.thirdparty}개</b>, <b>추정 {basisCount.estimate}개</b>입니다. 각 숫자 옆에 한 줄
-          근거(모드·거리·대표 모델)를 붙였습니다.
+          근거(모드·거리·대표 모델)를 붙였습니다. 소음원 dB가 확인된 {measured.measuredTotal}개를 석고보드 10 cm 벽에 통과시켜 보면 야간 기준 초과 예상은 <b>{measured.measuredOver}개</b> — 제조사 공식{' '}
+          {measured.officialTotal}개(예상 초과 {measured.officialOver}) · 제3자 실측 {measured.thirdpartyTotal}개(예상 초과 {measured.thirdpartyOver})이고, 추정 {measured.estimateTotal}개는 추정 배지로 분리해
+          별도로 셉니다. 벽 통과 값은 질량법칙 근사 예상치입니다.
         </p>
         <p className="item-p">
           <b>오차 민감도</b> — 추정 {sens.estimateTotal}개 제품의 소음원 dB에 일괄 −{sens.deltaDb} dB를 적용해 다시 계산해도, 석고보드 10 cm 기준 상위{' '}
           {sens.over}개 중 <b>{sens.overWithMargins}개</b>가 여전히 야간 기준 {NIGHT_AIR_LEQ_DB} dB(A)를 넘습니다(추정 항목만: {sens.estimateOver}개 →{' '}
-          {sens.estimateOverWithMargins}개). “추정치라 결론이 흔들린다”는 우려를 숫자로 밝혀 두기 위해, 추정 항목만 값을 낮춰 본 값을 함께 적습니다.
+          {sens.estimateOverWithMargins}개). 이 {sens.over}개는 추정 {measured.estimateOver}개를 포함한 참고 수치이며, 소음원 dB 확인만 세면 예상 {measured.measuredOver}/{measured.measuredTotal}입니다. “추정치라 결론이
+          흔들린다”는 우려를 숫자로 밝혀 두기 위해, 추정 항목만 값을 낮춰 본 값을 함께 적습니다.
         </p>
         <ul className="law-notes-list">
+          <li>
+            <b>실측 비율을 더 높이려는 추가 검증(2026-12-29)</b>: 남은 추정 27개 중 제품이 특정되는 항목을 다시 확인했습니다 — LG 퓨리케어 AS305DWWA · LG 휘센 벽걸이 · 삼성
+            AR06D1150HZ · 삼성 비스포크 식기세척기 DW80F71Y1UEW · LG 디오스 DUE4BGL1E · LG 트롬 워시콤보 FH24WN · 파나소닉 MC-DC10W · 한경희 HEVS-D100 · 삼성 비스포크 AI 제트
+            VS90F40CRG. 공식 페이지·다나와·판매처 스펙에 모드별 소음 dB가 없거나(CA 인증 ‘55 dB 이하’ 같은 인증 조건만 있음), 모델이 달라 숫자를 옮길 수 없어 추정으로 유지했습니다. 검증되지 않은 숫자는 넣지 않았습니다.
+          </li>
           <li>
             <b>0 dB 미만 표기</b>: 위닉스 수면모드 25 dB처럼 벽을 통과하면 계산 하한 아래가 되는 값은 “0.0 dB”가 아니라 “0 dB 미만”으로 씁니다.
           </li>

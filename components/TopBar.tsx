@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 const NAV = [
   { href: '/meter', label: '계측기' },
   { href: '/items', label: '목록' },
+  { href: '/watch', label: '내 벽' },
   { href: '/method', label: '방법' },
 ];
 

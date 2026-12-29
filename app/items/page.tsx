@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFoot } from '@/components/SiteFoot';
-import { WALLS, formatDb, verdictOf } from '@/lib/acoustics';
+import { BASIS_LABEL, WALLS, formatDb, verdictOf } from '@/lib/acoustics';
 import {
   categoryHref,
   getCategories,
@@ -11,15 +11,18 @@ import {
   throughDbFor,
   weeklyMovers,
 } from '@/lib/data';
-import { getDiscovery, getFlipHighlights, topKeptCount } from '@/lib/insights';
+import { getDiscovery, getFlipHighlights, getMeasuredDiscovery, topKeptCount } from '@/lib/insights';
 import { genrankCategoryUrl, genrankEntityUrl, getSiteUrl, SITE_NAME } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = getSnapshot().meta;
-  const discovery = getDiscovery(getCategories());
-  const title = `상위 ${discovery.total}개 — AI 순위와 밤 11시 벽 너머 순위`;
-  const description = `GenRank.com ${meta.weekLabel}(${meta.weekStart} 측정) AI가 부른 가전 5개 카테고리 상위 ${discovery.total}개 항목. 석고보드 10 cm 벽 너머 밤 11시 기준 상위 ${discovery.total}개 중 ${discovery.over}개가 야간 기준 40 dB(A) 초과 — 카테고리별 AI 1위→밤 순위 뒤집기 표, 이번 주 오른 제품, ${discovery.total}개 전체 목록과 근거·GenRank 원문 링크.`;
-  const ogDesc = `석고보드 10 cm 벽 너머, 상위 ${discovery.total}개 중 ${discovery.over}개가 야간 기준 초과. AI 1위가 밤에도 1위인 카테고리는 5곳 중 1곳뿐.`;
+  const categories = getCategories();
+  const discovery = getDiscovery(categories);
+  const measured = getMeasuredDiscovery(categories);
+  const title = `상위 ${discovery.total}개 — 소음원 dB 확인 ${measured.measuredTotal}개 · 벽 통과 예상 초과 ${measured.measuredOver}개`;
+  const description = `GenRank.com ${meta.weekLabel}(${meta.weekStart} 측정) AI가 부른 가전 5개 카테고리 상위 ${discovery.total}개. 소음원 dB가 확인된 ${measured.measuredTotal}개(제조사 공식 ${measured.officialTotal}·제3자 실측 ${measured.thirdpartyTotal})를 석고보드 10 cm 벽에 통과시켜 보면 ${measured.measuredOver}개가 야간 기준 40 dB(A)를 넘을 것으로 예상 — 추정 ${measured.estimateTotal}개는 추정 배지로 분리(포함 시 예상 ${measured.overIncludingEstimates}/${discovery.total}). AI 순위→밤 순위 뒤집기 표, 이번 주 오른 제품, 전체 목록과 GenRank 원문 링크.`;
+  const ogDesc = `소음원 dB 확인 ${measured.measuredTotal}개 중 ${measured.measuredOver}개 — 석고보드 10 cm 벽 통과 시 야간 기준 초과 예상(추정 ${measured.estimateTotal}개 포함 시 예상 ${measured.overIncludingEstimates}/${discovery.total}).`;
+  const og = '/api/og?page=items';
   return {
     title,
     description,
@@ -28,13 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} · 옆집 벽 너머`,
       description: ogDesc,
       url: '/items',
-      images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 상위 50개와 밤 11시 벽 너머 순위' }],
+      images: [{ url: og, width: 1200, height: 630, alt: '옆집 벽 너머 — 상위 50개와 밤 11시 벽 너머 순위' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${title} · 옆집 벽 너머`,
       description: ogDesc,
-      images: ['/api/og'],
+      images: [og],
     },
   };
 }
@@ -49,6 +52,7 @@ export default function ItemsPage() {
   const base = getSiteUrl();
 
   const discovery = getDiscovery(categories);
+  const measured = getMeasuredDiscovery(categories);
   const flipRows = getFlipHighlights(categories);
   const movers = weeklyMovers(categories, 5);
   const kept = topKeptCount(categories);
@@ -103,14 +107,21 @@ export default function ItemsPage() {
             ALL {discovery.total} ITEMS · AI 순위 {meta.weekStart} 측정 · GenRank {meta.weekLabel}
           </p>
           <h1 className="items-title">
-            석고보드 {DEFAULT_CM} cm 벽 너머, 상위 {discovery.total}개 중 <em>{discovery.over}개</em>가 야간 기준 초과
+            소음원 dB 확인 {measured.measuredTotal}개 · 벽 통과 예상 초과 <em>{measured.measuredOver}개</em> — 석고보드 {DEFAULT_CM} cm 밤 11시
           </h1>
-          <p className="disc-line">{discovery.headline}</p>
+          <p className="disc-line">{measured.headline}</p>
           <p className="disc-support">
-            {discovery.support} ·{' '}
+            {measured.support} ·{' '}
             <Link href="/method" className="link-line">
               센 방법 →
             </Link>
+          </p>
+          <p className="disc-support disc-support--estimate" data-testid="estimate-note">
+            <span className="basis basis--estimate">추정 포함</span> 추정 {measured.estimateTotal}개(예상 초과 {measured.estimateOver}개)까지 넓힌 참고 수치{' '}
+            <b>
+              {measured.overIncludingEstimates}/{discovery.total}
+            </b>{' '}
+            — 추정은 제조사 dB가 공개되지 않아 유형·출력 기준으로 가정한 값이며, 소음원 dB 확인 수치({measured.measuredOver}/{measured.measuredTotal})와 분리해 표시합니다. 벽 통과 값은 질량법칙 근사 예상치입니다.
           </p>
         </header>
 
@@ -222,6 +233,90 @@ export default function ItemsPage() {
           </p>
         </section>
 
+        <section className="sec measured-sec" id="measured" aria-labelledby="measured-title">
+          <div className="sec-head">
+            <p className="eyebrow">
+              MEASURED FIRST · {meta.weekLabel} · {meta.weekStart} 측정 · 석고보드 {DEFAULT_CM} cm
+            </p>
+            <h2 id="measured-title">
+              소음원 dB 확인 {measured.measuredTotal}개 vs 추정 {measured.estimateTotal}개 — 숫자의 근거를 분리
+            </h2>
+            <p className="sec-lede">
+              <b>제조사 공식 {measured.officialTotal}개(예상 초과 {measured.officialOver}) · 제3자 실측 {measured.thirdpartyTotal}개(예상 초과 {measured.thirdpartyOver})</b>로 소음원 dB가 확인된{' '}
+              {measured.measuredTotal}개를 석고보드 {DEFAULT_CM} cm 벽에 통과시켜 보면 <b>{measured.measuredOver}개</b>가 야간 {40} dB(A)를 넘을 것으로 예상됩니다(질량법칙 근사). 제조사 dB가 공개되지 않은 추정{' '}
+              {measured.estimateTotal}개(예상 초과 {measured.estimateOver})는 아래 오른쪽에 분리했습니다.
+            </p>
+          </div>
+          <div className="measured-split">
+            <div className="measured-col measured-col--ok">
+              <h3>
+                소음원 dB 확인 <b>{measured.measuredTotal}</b>개 <span className="basis basis--official">공식 {measured.officialTotal}</span>{' '}
+                <span className="basis basis--thirdparty">제3자 {measured.thirdpartyTotal}</span>
+              </h3>
+              <ol className="measured-list">
+                {categories.flatMap((c) =>
+                  c.items
+                    .filter((it) => it.spec.basis !== 'estimate')
+                    .map((it) => {
+                      const db = throughDbFor(it, 'gypsum', DEFAULT_CM);
+                      const v = verdictOf(db);
+                      return (
+                        <li key={it.slug} className="measured-row">
+                          <span className="measured-cat">{c.shortName.replace(/·.*$/, '')}</span>
+                          <Link href={itemHref(it.slug)} className="measured-name">
+                            {it.name}
+                          </Link>
+                          <span className={`basis basis--${it.spec.basis}`}>{BASIS_LABEL[it.spec.basis]}</span>
+                          <span className="measured-db" data-verdict={v.id}>
+                            {formatDb(db)} dB
+                          </span>
+                          <span className="measured-verdict">{v.label}</span>
+                          <a href={genrankEntityUrl(it.entityId)} target="_blank" rel="noreferrer noopener" className="measured-src">
+                            GenRank 원문 ↗
+                          </a>
+                        </li>
+                      );
+                    }),
+                )}
+              </ol>
+            </div>
+            <div className="measured-col measured-col--est">
+              <h3>
+                추정 <b>{measured.estimateTotal}</b>개 <span className="basis basis--estimate">추정</span>
+              </h3>
+              <p className="measured-note">제조사·제3자 dB가 공개되지 않아 유형·출력 기준으로 가정한 값입니다. 이 숫자로 “새 사실”을 만들지 않고 참고로만 씁니다.</p>
+              <ol className="measured-list">
+                {categories.flatMap((c) =>
+                  c.items
+                    .filter((it) => it.spec.basis === 'estimate')
+                    .map((it) => {
+                      const db = throughDbFor(it, 'gypsum', DEFAULT_CM);
+                      const v = verdictOf(db);
+                      return (
+                        <li key={it.slug} className="measured-row measured-row--est">
+                          <span className="measured-cat">{c.shortName.replace(/·.*$/, '')}</span>
+                          <Link href={itemHref(it.slug)} className="measured-name">
+                            {it.name}
+                          </Link>
+                          <span className="measured-basis">
+                            <span className="basis basis--estimate">추정</span>
+                          </span>
+                          <span className="measured-db" data-verdict={v.id}>
+                            {formatDb(db)} dB
+                          </span>
+                          <span className="measured-verdict">{v.label}</span>
+                          <a href={genrankEntityUrl(it.entityId)} target="_blank" rel="noreferrer noopener" className="measured-src">
+                            GenRank 원문 ↗
+                          </a>
+                        </li>
+                      );
+                    }),
+                )}
+              </ol>
+            </div>
+          </div>
+        </section>
+
         <section className="sec index-sec" id="index" aria-labelledby="index-title">
           <div className="sec-head">
             <p className="eyebrow">
@@ -254,7 +349,9 @@ export default function ItemsPage() {
                           <span className="index-rank">{it.rank}</span>
                           <span className="index-name">
                             {it.name}
-                            <small>{it.evidence}</small>
+                            <small>
+                              <span className={`basis basis--${it.spec.basis}`}>{BASIS_LABEL[it.spec.basis]}</span> {it.evidence}
+                            </small>
                           </span>
                           <span className="index-db" data-verdict={v.id}>
                             {formatDb(db)}

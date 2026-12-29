@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     title: '지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 나란히 비교 · 옆집 벽 너머',
     description: '이 벽을 40 dB(A) 이하로 통과하는 대안과 지금 선택을 나란히 비교. GenRank 2026-W52 (2026-12-27 측정).',
     url: '/compare',
-    images: [{ url: '/api/og', width: 1200, height: 630, alt: '옆집 벽 너머 — 지금 선택 vs 대안 비교' }],
+    images: [{ url: '/api/og?page=compare', width: 1200, height: 630, alt: '옆집 벽 너머 — 지금 선택 vs 대안 비교' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '지금 선택 vs 대안 — 40 dB(A) 이하 통과 제품 비교 · 옆집 벽 너머',
     description: '이 벽을 40 dB(A) 이하로 통과하는 대안과 지금 선택을 나란히 비교.',
-    images: ['/api/og'],
+    images: ['/api/og?page=compare'],
   },
 };
 

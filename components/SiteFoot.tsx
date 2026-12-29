@@ -14,8 +14,8 @@ export function SiteFoot() {
           랭킹·점수·AI 언급 데이터: <b>출처: GenRank.com</b> ({meta.weekLabel}, {meta.weekStart} 측정, 방법론 {meta.methodologyVersion})
         </p>
         <p className="foot-auto">
-          주간 자동 수집: GitHub Actions가 <b>매주 월요일 09:00 (KST)</b>에 GenRank.com API v2에서 5개 카테고리의 랭킹·매트릭스·질문을 다시 받아{' '}
-          <code>lib/data/snapshot.json</code>을 갱신합니다(바뀐 게 있으면 PR 생성 → 검토 후 병합·반영).
+          주간 자동 수집: GitHub Actions가 <b>매주 월요일 09:00 (KST)</b>에 수집을 예약해 GenRank.com API v2에서 5개 카테고리의 랭킹·매트릭스·질문 스냅샷을 받아{' '}
+          <code>lib/data/snapshot.json</code>을 갱신할 PR을 만듭니다(사람이 검토 후 병합하면 반영 · 09:00은 수집 예약 시각).
         </p>
         <p className="foot-genrank">
           GenRank.com 원문:{' '}
@@ -35,6 +35,7 @@ export function SiteFoot() {
           <Link href="/meter">계측기</Link>
           <Link href="/compare">대안 비교</Link>
           <Link href="/items">상위 50</Link>
+          <Link href="/watch">내 벽 · 주간 변화</Link>
           {categories.map((c) => (
             <Link key={c.id} href={categoryHref(c.id)}>
               {c.shortName.replace(/·.*$/, '')}

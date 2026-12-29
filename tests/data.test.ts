@@ -16,6 +16,7 @@ import {
   throughDbFor,
 } from '@/lib/data';
 import sitemap from '@/app/sitemap';
+import { getBrands } from '@/lib/brands';
 import { SPECS, resolveSpec } from '@/lib/specs';
 import { WALLS } from '@/lib/acoustics';
 
@@ -206,16 +207,19 @@ describe('data — URL 상태 파싱', () => {
 });
 
 describe('화면 분리 — 라우트와 sitemap', () => {
-  it('sitemap은 홈·계측기·비교·목록·방법·카테고리 5·질문 25·제품 50 = 85 URL이다', () => {
+  it('sitemap은 홈·계측기·비교·목록·내 벽·방법·카테고리 5·질문 25·제품 50 + 브랜드 25 = 111 URL이다', () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(85);
+    expect(entries).toHaveLength(86 + getBrands().length);
+    expect(entries).toHaveLength(111);
     const urls = entries.map((e) => e.url);
     expect(urls.some((u) => /\/meter$/.test(u))).toBe(true);
     expect(urls.some((u) => /\/compare$/.test(u))).toBe(true);
     expect(urls.some((u) => /\/items$/.test(u))).toBe(true);
+    expect(urls.some((u) => /\/watch$/.test(u))).toBe(true);
     expect(urls.filter((u) => u.includes('/category/'))).toHaveLength(5);
     expect(urls.filter((u) => u.includes('/question/'))).toHaveLength(25);
     expect(urls.filter((u) => u.includes('/item/'))).toHaveLength(50);
     expect(urls.some((u) => u.includes('/category/hair'))).toBe(false);
+    expect(urls.filter((u) => u.includes('/brand/'))).toHaveLength(getBrands().length);
   });
 });

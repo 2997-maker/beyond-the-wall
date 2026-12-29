@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `"${q.text}" — ${q.category.name} AI 추천 1위 ${top.name}, 밤 11시 벽 너머 ${formatDb(db)} dB(A)`;
   const description = `GenRank.com이 실제 AI 답변에서 모은 질문 "${q.text}"의 카테고리(${q.category.name}) 상위 10개. AI 1위 ${top.name} — 구축 원룸 석고보드 10 cm 벽 너머 ${formatDb(db)} dB(A), ${verdictOf(db).label}. 제품별 근거와 GenRank 원문 링크.`;
   const canonical = questionHref(q.slug);
-  const og = `/api/og?c=${q.category.id}&i=1&w=gypsum&t=10`;
+  const og = `/api/og?page=question&q=${encodeURIComponent(q.slug)}`;
   return {
     title,
     description,

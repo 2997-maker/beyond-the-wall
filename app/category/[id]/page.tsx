@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${cat.name} — GenRank ${meta.weekLabel} AI 상위 10개, 밤 11시 벽 너머 ${formatDb(topDb)} dB(A)`;
   const description = `GenRank ${meta.weekLabel}(${meta.weekStart} 측정) ${cat.name} 카테고리 ${cat.brands}개 브랜드 중 AI가 가장 많이 부른 상위 10개. AI 1위 ${top.name} — 구축 원룸 석고보드 10 cm 벽 너머 ${formatDb(topDb)} dB(A). 제품별 공식 스펙과 벽별 통과 dB 비교.`;
   const canonical = `/category/${cat.id}`;
-  const og = `/api/og?c=${cat.id}&i=1&w=gypsum&t=10`;
+  const og = `/api/og?page=category&c=${cat.id}`;
   return {
     title,
     description,

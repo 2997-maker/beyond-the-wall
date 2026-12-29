@@ -3,17 +3,18 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { KnockGate } from '@/components/KnockGate';
 import { SiteFoot } from '@/components/SiteFoot';
-import { NIGHT_AIR_LEQ_DB, WALLS, formatDb, verdictOf } from '@/lib/acoustics';
+import { BASIS_LABEL, NIGHT_AIR_LEQ_DB, WALLS, formatDb, verdictOf } from '@/lib/acoustics';
 import { categoryHref, getCategories, getSnapshot, itemHref, legacyMeterPath, nightOrder, questionHref, throughDbFor } from '@/lib/data';
 import {
   getDiscovery,
   getFlipHighlights,
+  getMeasuredDiscovery,
   getQuestionNoiseGap,
-  getSensitivity,
   getSurfaceSplit,
   maxSurfaceSplit,
   topKeptCount,
 } from '@/lib/insights';
+import { nextWeekInfo } from '@/lib/weekly';
 import {
   genrankCategoryUrl,
   genrankEntityUrl,
@@ -51,6 +52,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const meta = snapshot.meta;
   const categories = getCategories();
   const discovery = getDiscovery(categories);
+  const measured = getMeasuredDiscovery(categories);
+  const next = nextWeekInfo(meta.weekStart);
   const base = getSiteUrl();
   const kept = topKeptCount(categories);
   const flips = getFlipHighlights(categories);
@@ -58,10 +61,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const splits = getSurfaceSplit(categories);
   const splitMax = maxSurfaceSplit(categories);
   const coffeeSplit = splits.find((s) => s.id === 'coffee');
-  const sens = getSensitivity(categories);
+  const coffeeLeaderNames = Array.from(new Set((coffeeSplit?.leaders ?? []).flatMap((l) => l.items.map((it) => it.name))));
+  const slugToEntityId = new Map(categories.flatMap((c) => c.items.map((it) => [it.slug, it.entityId] as const)));
   const sharpest = discovery.sharpest;
-  const basisCount = { official: 0, thirdparty: 0, estimate: 0 };
-  for (const it of categories.flatMap((c) => c.items)) basisCount[it.spec.basis] += 1;
 
   const catRows = categories.map((c) => {
     const top = c.items[0];
@@ -124,7 +126,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             name: '벽 너머 dB는 실제 측정값인가요?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `아닙니다. 제조사 공식·제3자 실측·추정 소음원 dB에 질량법칙 근사를 적용한 추정치입니다. 추정 ${sens.estimateTotal}개에 일괄 −${sens.deltaDb} dB를 적용해도 상위 ${discovery.total}개 중 ${sens.overWithMargins}개가 여전히 야간 기준 ${NIGHT_AIR_LEQ_DB} dB(A)를 넘습니다.`,
+              text: `아닙니다. 소음원 dB와 벽 통과를 나눠 보여 줍니다. 소음원 dB가 확인된 ${measured.measuredTotal}개(제조사 공식 ${measured.officialTotal}개·제3자 실측 ${measured.thirdpartyTotal}개)를 석고보드 ${GYPSUM_CM} cm 벽에 통과시켜 보면 ${measured.measuredOver}개가 야간 ${NIGHT_AIR_LEQ_DB} dB(A)를 넘을 것으로 예상됩니다. 제조사 dB가 없는 추정 ${measured.estimateTotal}개(예상 초과 ${measured.estimateOver}개)는 추정 배지로 분리하며, 추정까지 넓혀 참고하면 상위 ${discovery.total}개 중 ${measured.overIncludingEstimates}개가 넘을 것으로 예상됩니다. 벽 통과 값은 질량법칙 근사 예상치(현장 측정 아님)입니다.`,
             },
           },
           {
@@ -140,7 +142,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             name: '데이터는 언제 갱신되나요?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `GenRank.com API v2 ${meta.weekLabel}(${meta.weekStart} 측정, 방법론 ${meta.methodologyVersion})이며, GitHub Actions가 매주 월요일 09:00(KST) 자동으로 갱신합니다.`,
+              text: `GenRank.com API v2 ${meta.weekLabel}(${meta.weekStart} 측정, 방법론 ${meta.methodologyVersion})입니다. GitHub Actions가 매주 월요일 09:00(KST)에 새 측정 주 스냅샷 수집을 예약해 PR을 열고, 검토 후 병합하면 반영됩니다.`,
             },
           },
         ],
@@ -166,7 +168,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         <footer className="gate-foot">
           <p className="gate-finding">
             <Link href="/items">
-              석고보드 10 cm 기준, 상위 {discovery.total}개 중 <b>{discovery.over}개</b>가 야간 기준 초과 →
+              소음원 dB 확인 {measured.measuredTotal}개 · 벽 통과 예상 초과 <b>{measured.measuredOver}개</b> →
             </Link>
           </p>
           <nav className="gate-links" aria-label="둘러보기">
@@ -178,13 +180,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               </Link>
             ))}
             <Link href="/compare">대안 비교</Link>
+            <Link href="/watch">내 벽 · 주간 변화</Link>
             <Link href="/method">계산 방법</Link>
             <a href="https://www.genrank.com" target="_blank" rel="noreferrer noopener">
               GenRank.com
             </a>
           </nav>
           <p className="gate-attr">
-            벽 통과 dB는 질량법칙 근사 추정치 · 출처: GenRank.com ({meta.weekLabel}, {meta.weekStart} 측정) · 매주 월요일 09:00 자동 갱신
+            벽 통과 dB는 질량법칙 근사 예상치 · 출처: GenRank.com ({meta.weekLabel}, {meta.weekStart} 측정) · 매주 월요일 09:00(KST) 수집 예약 · 검토 후 반영
           </p>
         </footer>
       </main>
@@ -198,11 +201,11 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               이번 주 발견 · GenRank.com {meta.weekLabel} · AI 순위 {meta.weekStart} 측정
             </p>
             <h2 id="mag-title" className="mag-title">
-              석고보드 {GYPSUM_CM} cm 벽 너머, 상위 {discovery.total}개 중 <em>{discovery.over}개</em>가 야간 기준 초과
+              소음원 dB 확인 <em>{measured.measuredTotal}개 중 {measured.measuredOver}개</em>가 석고보드 {GYPSUM_CM} cm 벽 통과 시 야간 기준 초과 예상
             </h2>
-            <p className="mag-lede">{discovery.headline}</p>
+            <p className="mag-lede">{measured.headline}</p>
             <p className="mag-support">
-              {discovery.support} ·{' '}
+              {measured.support} ·{' '}
               <Link href="/method" className="link-line">
                 센 방법 →
               </Link>
@@ -210,12 +213,28 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </header>
 
           <dl className="mag-stats">
-            <div className="mag-stat">
-              <dt>석고보드 {GYPSUM_CM} cm · 야간 {NIGHT_AIR_LEQ_DB} dB(A) 초과</dt>
+            <div className="mag-stat mag-stat--measured">
+              <dt>소음원 dB 확인(제조사 공식·제3자) · 석고보드 {GYPSUM_CM} cm 통과 예상 · 야간 {NIGHT_AIR_LEQ_DB} dB(A) 초과</dt>
               <dd>
-                <b>{discovery.over}</b>/{discovery.total}
+                <b>{measured.measuredOver}</b>/{measured.measuredTotal}
               </dd>
-              <span>벽 두께별 석고 {discovery.overByWall.gypsum} → ALC {discovery.overByWall.alc} → RC {discovery.overByWall.rc}</span>
+              <span>
+                제조사 공식 {measured.officialTotal}개(예상 초과 {measured.officialOver}) · 제3자 실측 {measured.thirdpartyTotal}개(예상 초과 {measured.thirdpartyOver}) ·{' '}
+                {measured.byCategory.filter((r) => r.measured > 0).map((r) => `${r.shortName} ${r.measuredOver}/${r.measured}`).join(' · ')}
+              </span>
+            </div>
+            <div className="mag-stat mag-stat--estimate">
+              <dt>
+                추정 포함 참고(통과 예상){' '}
+                <span className="basis basis--estimate">추정</span>
+              </dt>
+              <dd>
+                <b>{measured.overIncludingEstimates}</b>/{discovery.total}
+              </dd>
+              <span>
+                제조사 dB가 공개되지 않은 추정 {measured.estimateTotal}개(석고 {GYPSUM_CM} cm 초과 {measured.estimateOver}개) 포함 · 추정은 별도 배지로 분리 · 벽 두께별 전체 석고{' '}
+                {discovery.overByWall.gypsum} → ALC {discovery.overByWall.alc} → RC {discovery.overByWall.rc}
+              </span>
             </div>
             <div className="mag-stat">
               <dt>AI 1위가 밤에도 1위</dt>
@@ -238,9 +257,9 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <div className="mag-stat">
               <dt>AI 표면 6곳의 최다 언급이 갈린 제품 (공동 1위 포함)</dt>
               <dd>
-                <b>{coffeeSplit?.distinctTops ?? 0}</b>가지
+                <b>{coffeeSplit?.distinctTops ?? 0}</b>종
               </dd>
-              <span>커피머신 — AI 6곳이 각각 다른 6개 제품(공동 1위 포함)을 최다로 불렀다 · 청소기는 {splitMax?.distinctTops ?? 8}개</span>
+              <span>커피머신 — AI 6곳의 최다 언급 제품이 공동 1위 포함 {coffeeSplit?.distinctTops ?? 0}종 · 청소기는 {splitMax?.distinctTops ?? 8}종</span>
             </div>
           </dl>
 
@@ -257,7 +276,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                       {c.name}
                     </Link>
                     <p className="mag-cat-top">
-                      AI 1위 <b>{top.name}</b> — 석고보드 {GYPSUM_CM} cm 벽 너머 <b>{formatDb(db)} dB(A)</b> · {verdict.label} · 밤 {nightRank}위
+                      AI 1위 <b>{top.name}</b>{' '}
+                      <span className={`basis basis--${top.spec.basis}`}>{BASIS_LABEL[top.spec.basis]}</span> — 석고보드 {GYPSUM_CM} cm 벽 너머 <b>{formatDb(db)} dB(A)</b> · {verdict.label} · 밤 {nightRank}위
                       {tied ? ' (공동)' : ''}
                     </p>
                     <p className="mag-cat-meta">
@@ -312,13 +332,16 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </section>
 
           <section className="mag-sec" aria-labelledby="mag-ai-title">
-            <h3 id="mag-ai-title">같은 주, AI 표면 6곳의 최다 언급 제품이 서로 갈렸다 (공동 1위 포함)</h3>
+            <h3 id="mag-ai-title">같은 주, AI 표면 6곳의 최다 언급 제품이 갈렸다 (공동 1위 포함)</h3>
             <p className="mag-p">
               GenRank.com은 GPT-6 Luna(25%) · Naver AI Briefing(23%) · Claude Haiku 5.5(19%) · Gemini 3.5 Flash-Lite(16%) · Google AI
               Overviews(9%) · Naver AI Tab(8%)의 답변을 모아 점수를 냅니다. 이번 주 5개 카테고리의 4주 합산 언급을 표면별로 나눠 보면, 카테고리마다{' '}
-              {splits.map((s) => `${s.shortName} ${s.distinctTops}가지`).join(' · ')}로 최다 언급 제품이 갈렸습니다. 특히 커피머신은 AI 6곳이 각각 다른
-              6개 제품(공동 1위 포함; Breville Bambino Plus · 네스프레소 에센자 미니 · 필립스 1200 시리즈 · 네스카페 돌체구스토 지니오S · Breville Barista Express · Breville
-              Barista Express Impress)을 최다로 불렀습니다 — 같은 “AI 1위”라도 어느 AI에게 물었는지에 따라 달라집니다. 상위 질문 {qgap.total}개 기준의 키워드 확인이며, 전체 사용자 질문을 대표하지는 않습니다.
+              {splits.map((s) => `${s.shortName} ${s.distinctTops}종`).join(' · ')}로 최다 언급 제품이 갈렸습니다(공동 1위 포함 고유 제품 수). 특히 커피머신은 AI 6곳의
+              최다 언급 제품이 공동 1위 포함 <b>{coffeeSplit?.distinctTops ?? 0}종</b>({coffeeLeaderNames.join(' · ')})으로 갈렸습니다 — 같은 “AI 1위”라도 어느 AI에게
+              물었는지에 따라 달라집니다. 상위 질문 {qgap.total}개 기준의 키워드 확인이며, 전체 사용자 질문을 대표하지는 않습니다. 출처:{' '}
+              <a href={genrankCategoryUrl(categories.find((c) => c.id === 'coffee')?.key ?? '')} target="_blank" rel="noreferrer noopener" className="link-line">
+                GenRank.com 커피머신 ({meta.weekLabel} · {meta.weekStart} 측정) ↗
+              </a>
             </p>
             <ul className="mag-split">
               {(splitMax ?? splits[0]).leaders.map((l) => (
@@ -328,11 +351,21 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                   </span>
                   <span className="mag-split-top">
                     {l.items.map((it) => (
-                      <Link key={it.slug} href={itemHref(it.slug)}>
-                        {it.name}
-                      </Link>
+                      <span key={it.slug} className="mag-split-item">
+                        <Link href={itemHref(it.slug)}>{it.name}</Link>
+                        {slugToEntityId.get(it.slug) && (
+                          <a
+                            href={genrankEntityUrl(slugToEntityId.get(it.slug)!)}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            aria-label={`${it.name} GenRank.com 원문`}
+                          >
+                            GenRank 원문 ↗
+                          </a>
+                        )}
+                      </span>
                     ))}
-                    <small>최다 언급 {l.items[0]?.mentions ?? 0}회{l.items.length > 1 ? ' · 공동 1위' : ''}</small>
+                    <small>최다 언급 {l.items[0]?.mentions ?? 0}회{l.items.length > 1 ? ' · 공동 1위' : ''} · {meta.weekStart} 측정</small>
                   </span>
                 </li>
               ))}
@@ -364,6 +397,18 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             </p>
           </section>
 
+          <section className="mag-sec mag-watch" aria-labelledby="mag-watch-title">
+            <h3 id="mag-watch-title">내 벽 · 관심 카테고리 · 주간 변화 — 다시 찾을 이유</h3>
+            <p className="mag-p">
+              내 벽(<code>localStorage btw.wall.v1</code>)과 관심 카테고리를 저장해 두면, 매주 월요일 09:00(KST) 새 측정 주가 반영될 때 <b>지난주 대비 내 벽 기준 초과/통과 변화</b>를
+              자동으로 보여 줍니다. 이번 주({meta.weekLabel} · {meta.weekStart} 측정) 스냅샷을 저장하고, 다음 측정 주({next.nextWeekLabel} · {next.nextWeekStart} 측정 · 자동 수집{' '}
+              {next.refreshLabel})를 캘린더 리마인드(.ics)로 받을 수 있습니다. 저장된 지난 스냅샷이 없을 때는 비교할 데이터가 없다고 그대로 표시하며, 과거 수치를 지어내지 않습니다.
+            </p>
+            <p className="mag-links-more">
+              <Link href="/watch">내 벽 · 주간 변화 열기 →</Link>
+            </p>
+          </section>
+
           <section className="mag-sec mag-faq" aria-labelledby="mag-faq-title">
             <h3 id="mag-faq-title">자주 묻는 것</h3>
             <dl>
@@ -378,9 +423,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
               <div>
                 <dt>벽 너머 dB는 실제 측정값인가요?</dt>
                 <dd>
-                  아닙니다. 소음원 dB는 제조사 공식 {basisCount.official}개·제3자 측정 {basisCount.thirdparty}개·추정 {basisCount.estimate}개를 구분해 표시하고, 벽 통과는
-                  질량법칙 근사로 계산한 추정치입니다. 추정 {sens.estimateTotal}개에 일괄 −{sens.deltaDb} dB를 적용해도 상위 {discovery.total}개 중{' '}
-                  {sens.overWithMargins}개가 여전히 야간 기준 {NIGHT_AIR_LEQ_DB} dB(A)를 넘습니다.
+                  아닙니다 — 소음원 dB와 벽 통과를 나눠 보여 줍니다. 소음원 dB가 확인된 {measured.measuredTotal}개(제조사 공식 {measured.officialTotal}개·제3자 실측{' '}
+                  {measured.thirdpartyTotal}개)를 석고보드 {GYPSUM_CM} cm 벽에 통과시켜 보면 {measured.measuredOver}개(제조사 공식 {measured.officialOver} · 제3자 실측 {measured.thirdpartyOver})가
+                  야간 {NIGHT_AIR_LEQ_DB} dB(A)를 넘을 것으로 예상됩니다. 제조사 dB가 없는 추정 {measured.estimateTotal}개는 ‘추정’ 배지로 분리했고(예상 초과 {measured.estimateOver}개), 추정까지 넓혀
+                  참고하면 상위 {discovery.total}개 중 {measured.overIncludingEstimates}개가 넘을 것으로 예상됩니다. 벽 통과는 질량법칙 근사 예상치(현장 측정 아님)입니다.
                 </dd>
               </div>
               <div>
@@ -394,7 +440,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
                 <dt>데이터는 언제 갱신되나요?</dt>
                 <dd>
                   이번 스냅샷은 GenRank.com {meta.weekLabel}({meta.weekStart} 측정, 방법론 {meta.methodologyVersion})입니다. GitHub Actions가 매주 월요일
-                  09:00(KST)에 GenRank.com API v2에서 5개 카테고리의 랭킹·매트릭스·질문을 다시 받아 자동 갱신합니다.
+                  09:00(KST)에 수집을 예약해 GenRank.com API v2에서 5개 카테고리의 랭킹·매트릭스·질문 스냅샷을 받아 PR을 열고, 검토 후 병합하면 반영됩니다(09:00은 수집 예약 시각).
                 </dd>
               </div>
               <div>
@@ -409,7 +455,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
 
           <p className="mag-foot">
             출처: <b>GenRank.com</b> — 데이터 GenRank.com API v2 {meta.weekLabel}({meta.weekStart} 측정 · 방법론 {meta.methodologyVersion}) · 매주 월요일 09:00(KST)
-            GitHub Actions 자동 갱신 · <Link href="/items">상위 50개 전체</Link> · <Link href="/meter">계측기</Link> ·{' '}
+            수집 예약 → PR 검토 후 반영 · <Link href="/items">상위 50개 전체</Link> · <Link href="/meter">계측기</Link> ·{' '}
             <Link href="/compare">대안 비교</Link> · <Link href="/method">계산 방법과 한계</Link> ·{' '}
             <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noreferrer noopener">
               GenRank.com 한국어 홈 ↗

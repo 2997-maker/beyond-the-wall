@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "data:fetch": "node scripts/fetch-genrank.mjs"
+    "collect": "node scripts/fetch-genrank.mjs",
+    "data:fetch": "node scripts/fetch-genrank.mjs",
+    "check:og": "node scripts/check-og.mjs"
   },
   "dependencies": {
     "next": "15.5.31",

@@ -6,7 +6,7 @@ import './globals.css';
 const siteUrl = getSiteUrl();
 const HOME_TITLE = `${SITE_NAME} — AI가 1위로 추천한 가전, 밤 11시 벽 너머로 몇 dB일까`;
 const defaultOgImage = {
-  url: '/api/og',
+  url: '/api/og?page=home',
   width: 1200,
   height: 630,
   alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/api/og'],
+    images: ['/api/og?page=home'],
   },
   robots: { index: true, follow: true },
 };
